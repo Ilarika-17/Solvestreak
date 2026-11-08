@@ -24,11 +24,41 @@
             </div>
         </header>
         <p class="muted">{{ run.created_at }}</p>
+        {% if run.focus_summary %}
+        <div class="meta-row">
+            <span class="badge">
+                <i data-lucide="eye"></i>
+                Focused {{ run.focus_summary.visible_seconds // 60 }}m {{ '%02d'|format(run.focus_summary.visible_seconds % 60) }}s
+            </span>
+            {% if run.focus_summary.away_count %}
+            <span class="badge">Tab-switched away {{ run.focus_summary.away_count }}×</span>
+            {% endif %}
+        </div>
+        {% endif %}
         <div class="cta-row">
+            {% if redo_endpoint %}
+            <a class="btn btn-secondary btn-sm" href="{{ url_for(redo_endpoint, run_id=run.id) }}">
+                <i data-lucide="rotate-ccw"></i>
+                Redo
+            </a>
+            {% endif %}
+            {% if pdf_plain_endpoint %}
+            <a class="btn btn-primary btn-sm" href="{{ url_for(pdf_plain_endpoint, run_id=run.id) }}">
+                <i data-lucide="download"></i>
+                Download
+            </a>
+            {% if pdf_with_solutions_endpoint and run.has_solutions %}
+            <a class="btn btn-primary btn-sm" href="{{ url_for(pdf_with_solutions_endpoint, run_id=run.id) }}">
+                <i data-lucide="download"></i>
+                Download with Solutions
+            </a>
+            {% endif %}
+            {% else %}
             <a class="btn btn-primary btn-sm" href="/history/{{ run.id }}/pdf">
                 <i data-lucide="download"></i>
                 Download PDF
             </a>
+            {% endif %}
             <form method="POST" action="{{ url_for(delete_endpoint, run_id=run.id) }}" class="delete-form" onsubmit="return confirm('Delete this from your history? This can\'t be undone.');">
                 <button type="submit" class="btn btn-danger btn-sm">
                     <i data-lucide="trash-2"></i>

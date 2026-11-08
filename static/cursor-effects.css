@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Solvestreak -- Premium Cursor Effects Customization System
+   Matches 3D Liquid Glass / Bubble UI & Colour Theme Selector
+   ========================================================================== */
+
+/* Fullscreen overlay canvas for active cursor effects */
+#solvestreak-cursor-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none !important;
+    z-index: 99999;
+    will-change: transform;
+}
+
+/* Cursor Settings Card (Full width inside container) */
+.cursor-settings-card {
+    max-width: 100% !important;
+    margin-top: 1.5rem;
+}
+
+/* Header row inside Cursor Effects card */
+.cursor-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Active effect status pill badge */
+.cursor-active-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    box-shadow: var(--glass-inner-bevel);
+}
+
+.cursor-active-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-strong, var(--accent));
+    box-shadow: 0 0 8px var(--accent-strong, var(--accent));
+    transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.cursor-active-badge.is-disabled .cursor-active-indicator {
+    background: var(--muted);
+    box-shadow: none;
+}
+
+/* Responsive 3-Column Grid for Effect Cards (matches theme-swatch-grid) */
+.cursor-effects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+}
+
+@media (max-width: 900px) {
+    .cursor-effects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 580px) {
+    .cursor-effects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Effect Card -- Exact match to .theme-swatch styling */
+.cursor-effect-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.85rem;
+    border-radius: var(--radius-md, 16px);
+    border: 2px solid var(--border);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: var(--text);
+    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    width: 100%;
+}
+
+.cursor-effect-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-hover, var(--border));
+}
+
+.cursor-effect-card[aria-pressed="true"] {
+    border-color: var(--accent-strong, var(--accent));
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Small circular checkmark in upper-right corner (matches .theme-swatch-check) */
+.cursor-card-check {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 20px;
+    height: 20px;
+    display: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-strong, var(--accent));
+    color: var(--accent-contrast, #fff);
+    z-index: 2;
+}
+
+.cursor-card-check svg {
+    width: 12px;
+    height: 12px;
+}
+
+.cursor-effect-card[aria-pressed="true"] .cursor-card-check {
+    display: grid;
+}
+
+/* Card Visual Preview Box */
+.cursor-card-preview {
+    display: block;
+    height: 74px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    background: rgba(0, 0, 0, 0.22);
+    box-shadow: var(--glass-inner-bevel, inset 0 1px 2px rgba(0, 0, 0, 0.15));
+}
+
+:root[data-theme="light"] .cursor-card-preview {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.cursor-preview-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+/* Card Info: Name & Category */
+.cursor-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.cursor-card-name {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--heading, var(--text));
+    line-height: 1.25;
+}
+
+.cursor-card-category {
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   Customize Effect Section & Controls
+   ========================================================================== */
+.cursor-customize-card {
+    margin-top: 1.25rem;
+}
+
+.cursor-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.cursor-control-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem;
+    border-radius: var(--radius-md, 16px);
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+    box-shadow: var(--glass-inner-bevel);
+    transition: opacity 180ms ease, border-color 180ms ease;
+}
+
+.cursor-control-item.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.cursor-control-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.cursor-control-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--heading, var(--text));
+}
+
+.cursor-control-desc {
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.3;
+}
+
+/* Segmented Button Group (Low / Medium / High, etc.) */
+.cursor-segmented-group {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 3px;
+    gap: 3px;
+    width: 100%;
+    max-width: 280px;
+    box-sizing: border-box;
+}
+
+:root[data-theme="light"] .cursor-segmented-group {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.cursor-segmented-btn {
+    flex: 1;
+    padding: 0.42rem 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 650;
+    font-family: inherit;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    text-align: center;
+    transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.cursor-segmented-btn:hover {
+    color: var(--text);
+}
+
+.cursor-segmented-btn.is-active {
+    background: var(--accent-strong, var(--accent));
+    color: var(--accent-contrast, #ffffff);
+    box-shadow: 0 2px 8px var(--accent-soft);
+}
+
+/* Click Effect Toggle Switch */
+.cursor-toggle-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.cursor-toggle-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 4px 14px 4px 5px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border);
+    background: rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: var(--muted);
+    transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+:root[data-theme="light"] .cursor-toggle-switch {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.cursor-toggle-switch .cursor-toggle-knob {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, box-shadow 180ms ease;
+}
+
+.cursor-toggle-switch.is-active {
+    border-color: var(--accent-strong, var(--accent));
+    background: var(--accent-soft);
+    color: var(--accent-strong, var(--accent));
+    box-shadow: 0 0 12px var(--accent-soft);
+}
+
+.cursor-toggle-switch.is-active .cursor-toggle-knob {
+    transform: translateX(4px);
+    background: var(--accent-strong, var(--accent));
+    box-shadow: 0 0 8px var(--accent-strong, var(--accent));
+}
+
+/* Subtle pulse for card hover preview indicator */
+.cursor-effect-card.is-previewing {
+    border-color: var(--accent-hover, var(--accent));
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}

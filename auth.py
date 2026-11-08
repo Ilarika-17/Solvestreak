@@ -128,6 +128,32 @@ def init_db():
         cursor.execute("ALTER TABLE users ADD COLUMN theme TEXT")
     if "palette" not in existing_columns:
         cursor.execute("ALTER TABLE users ADD COLUMN palette TEXT")
+    # Interface-effects prefs (hover glow / tilt / ripple on dock items,
+    # cards and buttons, plus the ripple's brightness and size) -- same
+    # per-account, nullable-means-default pattern as theme/palette above.
+    # fx_glow/fx_tilt/fx_ripple are "on"/"off"; the two ripple sliders are
+    # 0-100 / 0-250 percentages, applied via CSS custom properties set on
+    # <html> in base.html (see style.css's :root[data-fx-glow="off"] rules
+    # and .liquid-ripple's var(--fx-ripple-brightness)/var(--fx-ripple-size)).
+    if "fx_glow" not in existing_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN fx_glow TEXT")
+    if "fx_tilt" not in existing_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN fx_tilt TEXT")
+    if "fx_ripple" not in existing_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN fx_ripple TEXT")
+    if "fx_ripple_brightness" not in existing_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN fx_ripple_brightness INTEGER")
+    if "fx_ripple_size" not in existing_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN fx_ripple_size INTEGER")
+    if "fx_glow_brightness" not in existing_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN fx_glow_brightness INTEGER")
+    if "fx_glow_size" not in existing_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN fx_glow_size INTEGER")
+    # GeeksforGeeks username, alongside the existing LeetCode one -- both are
+    # optional and independent; see get_weak_topics_cached() in app.py for
+    # how having either (or both) set is handled.
+    if "gfg_username" not in existing_columns:
+        cursor.execute("ALTER TABLE users ADD COLUMN gfg_username TEXT")
     conn.commit()
     conn.close()
 
@@ -145,6 +171,14 @@ def _row_to_user(row):
         "last_seen_at": row[6],
         "theme": row[7],
         "palette": row[8],
+        "fx_glow": row[9],
+        "fx_tilt": row[10],
+        "fx_ripple": row[11],
+        "fx_ripple_brightness": row[12],
+        "fx_ripple_size": row[13],
+        "fx_glow_brightness": row[14],
+        "fx_glow_size": row[15],
+        "gfg_username": row[16],
     }
 
 
@@ -157,7 +191,10 @@ def get_all_users():
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute(
-        "SELECT id, google_sub, email, name, leetcode_username, created_at, last_seen_at, theme, palette FROM users ORDER BY id"
+        "SELECT id, google_sub, email, name, leetcode_username, created_at, last_seen_at, theme, palette, "
+        "fx_glow, fx_tilt, fx_ripple, fx_ripple_brightness, fx_ripple_size, fx_glow_brightness, fx_glow_size, "
+        "gfg_username "
+        "FROM users ORDER BY id"
     )
     rows = cursor.fetchall()
     conn.close()
@@ -168,7 +205,10 @@ def get_user(user_id):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute(
-        "SELECT id, google_sub, email, name, leetcode_username, created_at, last_seen_at, theme, palette FROM users WHERE id = ?",
+        "SELECT id, google_sub, email, name, leetcode_username, created_at, last_seen_at, theme, palette, "
+        "fx_glow, fx_tilt, fx_ripple, fx_ripple_brightness, fx_ripple_size, fx_glow_brightness, fx_glow_size, "
+        "gfg_username "
+        "FROM users WHERE id = ?",
         (user_id,),
     )
     row = cursor.fetchone()
@@ -213,6 +253,19 @@ def update_leetcode_username(user_id, leetcode_username):
     conn.close()
 
 
+def update_gfg_username(user_id, gfg_username):
+    """Same optional, independent-of-LeetCode pattern as
+    update_leetcode_username above -- either, neither, or both can be set."""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE users SET gfg_username = ? WHERE id = ?",
+        (gfg_username.strip() or None, user_id),
+    )
+    conn.commit()
+    conn.close()
+
+
 def update_theme_palette(user_id, theme=None, palette=None):
     """Persists this account's colour theme choice(s). Either argument can
     be left as None to leave that one column untouched -- the light/dark
@@ -230,6 +283,33 @@ def update_theme_palette(user_id, theme=None, palette=None):
         cursor.execute("UPDATE users SET theme = ? WHERE id = ?", (theme, user_id))
     else:
         cursor.execute("UPDATE users SET palette = ? WHERE id = ?", (palette, user_id))
+    conn.commit()
+    conn.close()
+
+
+def update_fx_settings(user_id, fx_glow=None, fx_tilt=None, fx_ripple=None,
+                        fx_ripple_brightness=None, fx_ripple_size=None,
+                        fx_glow_brightness=None, fx_glow_size=None):
+    """Persists the Interface Effects toggles/sliders (Settings page) to
+    this account, same partial-update pattern as update_theme_palette above
+    -- a left-out argument leaves that column untouched so each control can
+    be saved the moment it changes instead of only on a full form submit."""
+    fields = {
+        "fx_glow": fx_glow,
+        "fx_tilt": fx_tilt,
+        "fx_ripple": fx_ripple,
+        "fx_ripple_brightness": fx_ripple_brightness,
+        "fx_ripple_size": fx_ripple_size,
+        "fx_glow_brightness": fx_glow_brightness,
+        "fx_glow_size": fx_glow_size,
+    }
+    fields = {k: v for k, v in fields.items() if v is not None}
+    if not fields:
+        return
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    set_clause = ", ".join(f"{k} = ?" for k in fields)
+    cursor.execute(f"UPDATE users SET {set_clause} WHERE id = ?", (*fields.values(), user_id))
     conn.commit()
     conn.close()
 
@@ -441,6 +521,7 @@ def settings():
     saved = False
     if request.method == "POST":
         update_leetcode_username(user["id"], request.form.get("leetcode_username", ""))
+        update_gfg_username(user["id"], request.form.get("gfg_username", ""))
         user = get_user(user["id"])
         g.current_user = user
         saved = True
@@ -448,6 +529,7 @@ def settings():
         "settings.html",
         active_step="settings",
         leetcode_username=user["leetcode_username"] or "",
+        gfg_username=user["gfg_username"] or "",
         saved=saved,
         daily_run_time=scheduler.get_saved_time(),
     )
@@ -474,5 +556,72 @@ def settings_theme():
 
     user = current_user()
     update_theme_palette(user["id"], theme=theme, palette=palette)
+    g.current_user = get_user(user["id"])
+    return {"ok": True}
+
+
+@bp.route("/settings/effects", methods=["POST"])
+@login_required
+def settings_effects():
+    """Persists the Interface Effects card's toggles (glow/tilt/ripple
+    on-off) and sliders (ripple brightness/size) to this account, the same
+    fetch()-on-change, JSON-in/JSON-out way settings_theme above does --
+    see update_fx_settings and the matching fetch calls in app.js."""
+    data = request.get_json(silent=True) or {}
+    fx_glow = data.get("fx_glow")
+    fx_tilt = data.get("fx_tilt")
+    fx_ripple = data.get("fx_ripple")
+    fx_ripple_brightness = data.get("fx_ripple_brightness")
+    fx_ripple_size = data.get("fx_ripple_size")
+    fx_glow_brightness = data.get("fx_glow_brightness")
+    fx_glow_size = data.get("fx_glow_size")
+
+    for name, value in (("fx_glow", fx_glow), ("fx_tilt", fx_tilt), ("fx_ripple", fx_ripple)):
+        if value is not None and value not in ("on", "off"):
+            return {"ok": False, "error": f"invalid {name}"}, 400
+
+    if fx_ripple_brightness is not None:
+        try:
+            fx_ripple_brightness = int(fx_ripple_brightness)
+        except (TypeError, ValueError):
+            return {"ok": False, "error": "invalid fx_ripple_brightness"}, 400
+        if not (10 <= fx_ripple_brightness <= 100):
+            return {"ok": False, "error": "fx_ripple_brightness out of range"}, 400
+
+    if fx_ripple_size is not None:
+        try:
+            fx_ripple_size = int(fx_ripple_size)
+        except (TypeError, ValueError):
+            return {"ok": False, "error": "invalid fx_ripple_size"}, 400
+        if not (50 <= fx_ripple_size <= 250):
+            return {"ok": False, "error": "fx_ripple_size out of range"}, 400
+
+    if fx_glow_brightness is not None:
+        try:
+            fx_glow_brightness = int(fx_glow_brightness)
+        except (TypeError, ValueError):
+            return {"ok": False, "error": "invalid fx_glow_brightness"}, 400
+        if not (20 <= fx_glow_brightness <= 100):
+            return {"ok": False, "error": "fx_glow_brightness out of range"}, 400
+
+    if fx_glow_size is not None:
+        try:
+            fx_glow_size = int(fx_glow_size)
+        except (TypeError, ValueError):
+            return {"ok": False, "error": "invalid fx_glow_size"}, 400
+        if not (50 <= fx_glow_size <= 200):
+            return {"ok": False, "error": "fx_glow_size out of range"}, 400
+
+    user = current_user()
+    update_fx_settings(
+        user["id"],
+        fx_glow=fx_glow,
+        fx_tilt=fx_tilt,
+        fx_ripple=fx_ripple,
+        fx_ripple_brightness=fx_ripple_brightness,
+        fx_ripple_size=fx_ripple_size,
+        fx_glow_brightness=fx_glow_brightness,
+        fx_glow_size=fx_glow_size,
+    )
     g.current_user = get_user(user["id"])
     return {"ok": True}

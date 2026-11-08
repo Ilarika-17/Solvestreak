@@ -1,7 +1,20 @@
 <!doctype html>
 {%- set active_theme = ((current_user.theme if current_user else none) or 'dark') -%}
-{%- set active_palette = ((current_user.palette if current_user else none) or 'blue-moon') -%}
-<html lang="en" data-theme="{{ active_theme }}"{% if active_palette != 'classic' %} data-palette="{{ active_palette }}"{% endif %}>
+{%- set active_palette = ((current_user.palette if current_user else none) or 'electric-grape') -%}
+{#- Interface Effects (Settings): hover glow / tilt / ripple on dock items,
+   cards and buttons, plus the ripple's brightness and size. fx_glow/tilt/
+   ripple gate the effect entirely via data-fx-* (see style.css's
+   :root[data-fx-*="off"] rules and the early-returns in app.js); the two
+   sliders are percentages passed straight through as CSS custom properties
+   so the CSS/JS math (not Jinja) owns what "65% brightness" means. -#}
+{%- set fx_glow = ((current_user.fx_glow if current_user else none) or 'on') -%}
+{%- set fx_tilt = ((current_user.fx_tilt if current_user else none) or 'on') -%}
+{%- set fx_ripple = ((current_user.fx_ripple if current_user else none) or 'on') -%}
+{%- set fx_ripple_brightness = ((current_user.fx_ripple_brightness if current_user else none) or 30) -%}
+{%- set fx_ripple_size = ((current_user.fx_ripple_size if current_user else none) or 60) -%}
+{%- set fx_glow_brightness = ((current_user.fx_glow_brightness if current_user else none) or 60) -%}
+{%- set fx_glow_size = ((current_user.fx_glow_size if current_user else none) or 90) -%}
+<html lang="en" data-theme="{{ active_theme }}"{% if active_palette != 'classic' %} data-palette="{{ active_palette }}"{% endif %} data-fx-glow="{{ fx_glow }}" data-fx-tilt="{{ fx_tilt }}" data-fx-ripple="{{ fx_ripple }}" style="--fx-ripple-brightness: {{ fx_ripple_brightness }}; --fx-ripple-size: {{ fx_ripple_size }}; --fx-glow-brightness: {{ fx_glow_brightness }}; --fx-glow-size: {{ fx_glow_size }};">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='cursor-effects.css') }}">
     <!-- No pre-paint localStorage script needed here anymore: the theme and
          colour palette are now rendered straight from THIS account's saved
          choice (current_user.theme / current_user.palette, see auth.py),
@@ -115,6 +129,16 @@
                                             </span>
                                         </div>
                                         <div class="account-menu-divider"></div>
+                                        <a class="account-menu-item" href="{{ url_for('badges') }}" role="menuitem">
+                                            <i data-lucide="trophy"></i>
+                                            Achievement Gallery
+                                        </a>
+                                        <div class="account-menu-divider"></div>
+                                        <a class="account-menu-item" href="{{ url_for('themes') }}" role="menuitem">
+                                            <i data-lucide="palette"></i>
+                                            Themes & Effects
+                                        </a>
+                                        <div class="account-menu-divider"></div>
                                         <a class="account-menu-item" href="{{ url_for('auth.settings') }}" role="menuitem">
                                             <i data-lucide="settings"></i>
                                             Settings
@@ -150,7 +174,7 @@
                     <a class="icon-btn" href="/" aria-label="Refresh dashboard">
                         <i data-lucide="refresh-cw"></i>
                     </a>
-                    {% if current_user %}
+                    {% if current_user and request.path in ('/', '/settings') %}
                     <button type="button" class="icon-btn" id="feedback-btn" aria-haspopup="dialog" aria-label="Send feedback or a suggestion">
                         <i data-lucide="message-square-plus"></i>
                     </button>
@@ -264,5 +288,8 @@
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script src="{{ url_for('static', filename='cursor-effects.js') }}"></script>
+    <script src="{{ url_for('static', filename='streak-badges.js') }}"></script>
+    <script src="{{ url_for('static', filename='achievements.js') }}"></script>
 </body>
 </html>

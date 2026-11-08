@@ -1,0 +1,182 @@
+{#- Solvestreak 6-Badge Master Achievement Collection -#}
+<div class="achievements-section" id="achievements-hub" role="region" aria-label="Solvestreak Achievements">
+    <!-- The 6 Achievements Grid -->
+    <div class="achievements-grid" id="achievements-grid">
+        {% for a in user_achievements if a.id != 'the-chosen-one' %}
+        <article class="card achievement-card {{ a.rarity_class }} {{ 'is-earned' if a.earned else 'is-locked' }}"
+                 data-achievement-id="{{ a.id }}"
+                 data-achievement-name="{{ a.name }}"
+                 data-achievement-subtitle="{{ a.subtitle }}"
+                 data-achievement-rarity="{{ a.rarity }}"
+                 data-achievement-desc="{{ a.description }}"
+                 data-achievement-svg="{{ a.svg }}"
+                 data-achievement-earned="{{ 'true' if a.earned else 'false' }}"
+                 data-achievement-date="{{ a.earned_date or '' }}"
+                 data-achievement-progress="{{ a.progress_pct }}"
+                 data-achievement-label="{{ a.progress_label }}"
+                 data-achievement-hint="{{ a.animation_hint }}"
+                 tabindex="0"
+                 role="button"
+                 aria-label="{{ a.name }} ({{ a.rarity }}): {{ 'Unlocked' if a.earned else 'Locked' }} - {{ a.description }}">
+
+            <!-- Ambient Glow & Specular Sheen -->
+            <div class="achieve-ambient-glow" aria-hidden="true"></div>
+            <div class="achieve-shimmer-sweep" aria-hidden="true"></div>
+
+            <!-- Card Header: Rarity & Status -->
+            <div class="achieve-card-header">
+                <span class="achieve-rarity-pill {{ a.rarity_class }}">
+                    <span class="achieve-rarity-dot" aria-hidden="true"></span>
+                    {{ a.rarity|upper }}
+                </span>
+
+                {% if a.earned %}
+                <span class="achieve-status-pill is-earned" title="Unlocked on {{ a.earned_date }}">
+                    <i data-lucide="check" class="status-icon"></i> Unlocked
+                </span>
+                {% else %}
+                <span class="achieve-status-pill is-locked">
+                    <i data-lucide="lock" class="status-icon"></i> Locked
+                </span>
+                {% endif %}
+            </div>
+
+            <!-- 3D Medal Stage with Floating Breathing Animation -->
+            <div class="achieve-emblem-stage" style="animation-delay: {{ loop.index0 * 0.4 }}s;">
+                <div class="achieve-emblem-wrap">
+                    <img src="{{ url_for('static', filename='badges/' ~ a.svg) }}"
+                         alt="{{ a.name }} Badge"
+                         class="achieve-emblem-img"
+                         loading="lazy">
+
+                    {% if not a.earned %}
+                    <div class="achieve-lock-overlay" aria-hidden="true">
+                        <div class="achieve-lock-orb">
+                            <i data-lucide="lock" class="achieve-lock-icon"></i>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Typography & Concept Details -->
+            <div class="achieve-card-body">
+                <h4 class="achieve-title">{{ a.name }}</h4>
+                <p class="achieve-subtitle">{{ a.subtitle }}</p>
+                <p class="achieve-desc">{{ a.description }}</p>
+
+                <!-- Progress / Unlock Date Footer -->
+                <div class="achieve-card-footer">
+                    {% if a.earned %}
+                    <div class="achieve-earned-stamp">
+                        <i data-lucide="sparkles"></i>
+                        <span>Unlocked {{ a.earned_date }}</span>
+                    </div>
+                    {% else %}
+                    <div class="achieve-progress-box">
+                        <div class="achieve-progress-bar">
+                            <div class="achieve-progress-fill" style="width: {{ [a.progress_pct, 4]|max }}%;"></div>
+                        </div>
+                        <span class="achieve-progress-label">{{ a.progress_label }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Inspect & View Details Button -->
+                <button type="button" class="btn btn-secondary btn-sm achieve-inspect-btn" aria-label="Inspect {{ a.name }} badge in 3D">
+                    <i data-lucide="maximize-2"></i> Inspect Badge
+                </button>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Interactive High-Res 3D Achievement Detail & Animation Modal -->
+<div class="achievement-modal-backdrop" id="achievement-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-achieve-title">
+    <div class="achievement-modal-card card" id="achievement-modal-card">
+        <button type="button" class="achievement-modal-close" id="achievement-modal-close" aria-label="Close badge inspection view">
+            <i data-lucide="x"></i>
+        </button>
+
+        <div class="achievement-modal-layout">
+            <!-- Modal 3D Medal Stage -->
+            <div class="achievement-modal-stage" id="achievement-modal-stage">
+                <div class="modal-celestial-rays" id="modal-celestial-rays" aria-hidden="true"></div>
+                <div class="modal-shockwave-ring" id="modal-shockwave-ring" aria-hidden="true"></div>
+                <div class="modal-halo-glow" id="modal-halo-glow" aria-hidden="true"></div>
+
+                <img src="{{ url_for('static', filename='badges/badge-hello-world.svg') }}"
+                     alt="Achievement Emblem"
+                     id="modal-achieve-img"
+                     class="modal-achieve-img">
+            </div>
+
+            <!-- Modal Info Content -->
+            <div class="achievement-modal-content">
+                <div class="modal-meta-row">
+                    <span class="achieve-rarity-pill" id="modal-achieve-rarity">COMMON</span>
+                    <span class="achieve-status-pill is-earned" id="modal-achieve-status">Unlocked</span>
+                </div>
+
+                <h3 class="modal-achieve-title" id="modal-achieve-title">Hello, World!</h3>
+                <h5 class="modal-achieve-subtitle" id="modal-achieve-subtitle">First Session</h5>
+                <p class="modal-achieve-desc" id="modal-achieve-desc">Description</p>
+
+                <!-- Criteria & Progress Stats Box -->
+                <div class="modal-stats-panel">
+                    <div class="modal-stat-row">
+                        <span class="stat-name">Requirement</span>
+                        <span class="stat-val" id="modal-achieve-req">Complete first coding problem</span>
+                    </div>
+                    <div class="modal-stat-row">
+                        <span class="stat-name">Current Progress</span>
+                        <span class="stat-val" id="modal-achieve-progress">1 / 1 Solved (100%)</span>
+                    </div>
+                    <div class="modal-stat-row">
+                        <span class="stat-name">Earned Date</span>
+                        <span class="stat-val" id="modal-achieve-date">2026-10-30</span>
+                    </div>
+                </div>
+
+                <!-- Animation Feature Note -->
+                <div class="modal-animation-hint" id="modal-animation-hint">
+                    <i data-lucide="sparkles" class="hint-icon"></i>
+                    <span id="modal-hint-text">Screen scanline lights up with typing animation and a golden spark.</span>
+                </div>
+
+                <!-- Modal Actions -->
+                <div class="achievement-modal-actions">
+                    <button type="button" class="btn btn-primary" id="btn-play-achievement-anim">
+                        <i data-lucide="play"></i> Play Unlock Animation
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-close-achievement-modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas for Dynamic Celebratory Particles -->
+        <canvas id="achievement-particle-canvas" class="achievement-particle-canvas" aria-hidden="true"></canvas>
+    </div>
+</div>
+
+<!-- Floating Achievement Unlocked Toast Notification -->
+<div class="achievement-toast" id="achievement-toast" aria-live="polite" aria-atomic="true" hidden>
+    <div class="toast-card card">
+        <div class="toast-emblem">
+            <img src="{{ url_for('static', filename='badges/badge-hello-world.svg') }}" id="toast-img" alt="Unlocked Badge">
+        </div>
+        <div class="toast-info">
+            <span class="toast-eyebrow">
+                <i data-lucide="award"></i> ACHIEVEMENT UNLOCKED!
+            </span>
+            <h4 class="toast-title" id="toast-title">Hello, World!</h4>
+            <p class="toast-sub" id="toast-sub">First Session</p>
+        </div>
+        <button type="button" class="toast-close" id="toast-close-btn" aria-label="Dismiss notification">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+</div>

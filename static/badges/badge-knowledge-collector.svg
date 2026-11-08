@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg badge-knowledge-collector">
+  <defs>
+    <!-- Rare Tier Silver Beveled Rim -->
+    <linearGradient id="kc_silver_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#E2E8F0"/>
+      <stop offset="45%" stop-color="#94A3B8"/>
+      <stop offset="70%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+
+    <!-- Antique Gold Accents -->
+    <linearGradient id="kc_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2"/>
+      <stop offset="40%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#785C16"/>
+    </linearGradient>
+
+    <!-- Deep Emerald Field -->
+    <radialGradient id="kc_emerald_bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="65%" stop-color="#022C22"/>
+      <stop offset="100%" stop-color="#01140E"/>
+    </radialGradient>
+
+    <!-- Book Grimoire Leather Cover -->
+    <linearGradient id="kc_book_cover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="50%" stop-color="#064E3B"/>
+      <stop offset="100%" stop-color="#022C22"/>
+    </linearGradient>
+
+    <!-- Glowing Parchment Pages -->
+    <linearGradient id="kc_pages" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFF0"/>
+      <stop offset="70%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+
+    <filter id="kc_shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="kc_emerald_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#kc_shadow)">
+    <!-- 8-Point Faceted Starburst Shield (Silver Finish) -->
+    <polygon points="100,6 128,32 168,22 156,62 188,88 158,114 172,148 132,146 118,178 100,164 82,178 68,146 28,148 42,114 12,88 44,62 32,22 72,32"
+             fill="url(#kc_silver_rim)" stroke="#1E293B" stroke-width="1.8"/>
+
+    <!-- Inner Stepped Frame with Gold Inlay -->
+    <circle cx="100" cy="92" r="68" fill="#0F172A"/>
+    <circle cx="100" cy="92" r="64" fill="url(#kc_emerald_bg)" stroke="url(#kc_gold_accent)" stroke-width="1.6"/>
+
+    <!-- Decorative Classical Laurel Wreath Framing Book -->
+    <!-- Left Laurel Branch -->
+    <g fill="#10B981" stroke="#064E3B" stroke-width="0.6">
+      <path d="M48,126 C42,120 44,112 52,114 C56,122 54,128 48,126 Z"/>
+      <path d="M42,110 C36,104 38,96 46,98 C50,106 48,112 42,110 Z"/>
+      <path d="M40,94 C34,88 36,80 44,82 C48,90 46,96 40,94 Z"/>
+      <path d="M42,78 C36,72 40,64 48,66 C51,74 48,80 42,78 Z"/>
+      <path d="M50,62 C46,54 54,48 62,52 C63,60 58,64 50,62 Z"/>
+      <path d="M64,50 C46,64 36,90 42,122" fill="none" stroke="url(#kc_gold_accent)" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <!-- Right Laurel Branch -->
+    <g fill="#10B981" stroke="#064E3B" stroke-width="0.6">
+      <path d="M152,126 C158,120 156,112 148,114 C144,122 146,128 152,126 Z"/>
+      <path d="M158,110 C164,104 162,96 154,98 C150,106 152,112 158,110 Z"/>
+      <path d="M160,94 C166,88 164,80 156,82 C152,90 154,96 160,94 Z"/>
+      <path d="M158,78 C164,72 160,64 152,66 C149,74 152,80 158,78 Z"/>
+      <path d="M150,62 C154,54 146,48 138,52 C137,60 142,64 150,62 Z"/>
+      <path d="M136,50 C154,64 164,90 158,122" fill="none" stroke="url(#kc_gold_accent)" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Floating Elegant Open Book / Grimoire -->
+    <!-- Book Outer Cover Backing -->
+    <path d="M56,76 C68,74 88,72 98,78 L98,118 C88,112 68,114 56,116 Z"
+          fill="url(#kc_book_cover)" stroke="url(#kc_gold_accent)" stroke-width="1.4"/>
+    <path d="M144,76 C132,74 112,72 102,78 L102,118 C112,112 132,114 144,116 Z"
+          fill="url(#kc_book_cover)" stroke="url(#kc_gold_accent)" stroke-width="1.4"/>
+
+    <!-- Left Open Page -->
+    <path d="M60,74 C70,72 88,70 98,75 L98,114 C88,109 70,111 60,113 Z"
+          fill="url(#kc_pages)" stroke="#CBD5E1" stroke-width="0.8"/>
+    <!-- Right Open Page -->
+    <path d="M140,74 C130,72 112,70 102,75 L102,114 C112,109 130,111 140,113 Z"
+          fill="url(#kc_pages)" stroke="#CBD5E1" stroke-width="0.8"/>
+
+    <!-- Book Spine Rib & Gold Trim -->
+    <path d="M98,75 L102,75 L102,115 L98,115 Z" fill="url(#kc_gold_accent)"/>
+
+    <!-- Glowing Runes & Study Notes Lines on Pages -->
+    <g stroke="#059669" stroke-width="1" opacity="0.85" stroke-linecap="round">
+      <line x1="66" y1="82" x2="92" y2="81"/>
+      <line x1="66" y1="88" x2="92" y2="87"/>
+      <line x1="66" y1="94" x2="88" y2="93"/>
+      <line x1="66" y1="100" x2="90" y2="99"/>
+
+      <line x1="108" y1="81" x2="134" y2="82"/>
+      <line x1="108" y1="87" x2="134" y2="88"/>
+      <line x1="108" y1="93" x2="130" y2="94"/>
+      <line x1="108" y1="99" x2="132" y2="100"/>
+    </g>
+
+    <!-- Bookmark Ribbon with Emerald Jewel -->
+    <path d="M100,75 L100,126 L96,122 L100,126 L104,122 L100,126" fill="#047857" stroke="#047857" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="100,116 102.5,120 100,124 97.5,120" fill="#34D399" filter="url(#kc_emerald_glow)"/>
+
+    <!-- Floating Emerald Knowledge Particles -->
+    <circle cx="86" cy="62" r="1.6" fill="#34D399" filter="url(#kc_emerald_glow)"/>
+    <circle cx="114" cy="60" r="1.8" fill="#FDE047" filter="url(#kc_emerald_glow)"/>
+    <circle cx="100" cy="54" r="2.2" fill="#34D399" filter="url(#kc_emerald_glow)"/>
+    <circle cx="72" cy="66" r="1.2" fill="#6EE7B7"/>
+    <circle cx="128" cy="64" r="1.2" fill="#6EE7B7"/>
+
+    <!-- Silver & Antique Gold Plaque -->
+    <path d="M40,144 L160,144 C166,144 170,148 168,155 L162,173 C161,177 157,180 152,180 L48,180 C43,180 39,177 38,173 L32,155 C30,148 34,144 40,144 Z"
+          fill="url(#kc_silver_rim)" stroke="url(#kc_gold_accent)" stroke-width="1.6" filter="url(#kc_shadow)"/>
+
+    <text x="100" y="162" font-family="'Manrope', sans-serif" font-size="10" font-weight="900"
+          fill="#0F172A" text-anchor="middle" letter-spacing="1.1">KNOWLEDGE COLLECTOR</text>
+
+    <text x="100" y="173" font-family="'JetBrains Mono', sans-serif" font-size="6.5" font-weight="800"
+          fill="#065F46" text-anchor="middle" letter-spacing="1.8">KEEPER OF KNOWLEDGE</text>
+  </g>
+</svg>

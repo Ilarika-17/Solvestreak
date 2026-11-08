@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="streak-badge-svg badge-svg-500">
+  <defs>
+    <linearGradient id="b500_black_titanium" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#242833"/>
+      <stop offset="30%" stop-color="#12151B"/>
+      <stop offset="70%" stop-color="#07090D"/>
+      <stop offset="100%" stop-color="#020305"/>
+    </linearGradient>
+
+    <linearGradient id="b500_radiant_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="12%" stop-color="#FFE885"/>
+      <stop offset="30%" stop-color="#E5B22A"/>
+      <stop offset="50%" stop-color="#916B0B"/>
+      <stop offset="70%" stop-color="#E5B22A"/>
+      <stop offset="88%" stop-color="#FFF2A8"/>
+      <stop offset="100%" stop-color="#735205"/>
+    </linearGradient>
+
+    <linearGradient id="b500_diamond" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#E0F7FA"/>
+      <stop offset="75%" stop-color="#80DEEA"/>
+      <stop offset="100%" stop-color="#B2EBF2"/>
+    </linearGradient>
+
+    <linearGradient id="b500_cosmic_flame" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="25%" stop-color="#9333EA"/>
+      <stop offset="50%" stop-color="#EC4899"/>
+      <stop offset="75%" stop-color="#F59E0B"/>
+      <stop offset="90%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+
+    <linearGradient id="b500_flame_core" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#D946EF"/>
+      <stop offset="45%" stop-color="#F472B6"/>
+      <stop offset="80%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+
+    <linearGradient id="b500_cartouche" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5B8"/>
+      <stop offset="25%" stop-color="#CFA430"/>
+      <stop offset="60%" stop-color="#6B4F07"/>
+      <stop offset="85%" stop-color="#A8821E"/>
+      <stop offset="100%" stop-color="#3D2B02"/>
+    </linearGradient>
+
+    <radialGradient id="b500_radiant_aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD700" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#EC4899" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#6366F1" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="b500_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="b500_celestial_bloom" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#b500_shadow)">
+    <!-- Sunburst Rays -->
+    <g stroke="url(#b500_radiant_gold)" stroke-width="1.2" opacity="0.6">
+      <line x1="100" y1="2" x2="100" y2="22"/>
+      <line x1="130" y1="8" x2="124" y2="26"/>
+      <line x1="158" y1="24" x2="146" y2="38"/>
+      <line x1="180" y1="48" x2="164" y2="58"/>
+      <line x1="192" y1="78" x2="174" y2="82"/>
+      <line x1="70" y1="8" x2="76" y2="26"/>
+      <line x1="42" y1="24" x2="54" y2="38"/>
+      <line x1="20" y1="48" x2="36" y2="58"/>
+      <line x1="8" y1="78" x2="26" y2="82"/>
+    </g>
+
+    <!-- Outer Gold Flourish Trim -->
+    <path d="M100,10 C128,10 162,18 178,44 C192,68 188,108 176,134 C166,156 142,176 100,188 C58,176 34,156 24,134 C12,108 8,68 22,44 C38,18 72,10 100,10 Z"
+          fill="url(#b500_radiant_gold)" stroke="#2E1F03" stroke-width="1.8"/>
+
+    <!-- Wing Flourishes -->
+    <path d="M16,56 C6,76 10,106 24,124 C28,114 28,94 22,76 C20,70 18,62 16,56 Z"
+          fill="url(#b500_radiant_gold)" stroke="#523904" stroke-width="0.8"/>
+    <path d="M184,56 C194,76 190,106 176,124 C172,114 172,94 178,76 C180,70 182,62 184,56 Z"
+          fill="url(#b500_radiant_gold)" stroke="#523904" stroke-width="0.8"/>
+
+    <!-- Black Titanium Armor Plate -->
+    <path d="M100,16 C124,16 154,23 168,46 C180,68 176,102 166,126 C157,146 136,165 100,176 C64,165 43,146 34,126 C24,102 20,68 32,46 C46,23 76,16 100,16 Z"
+          fill="url(#b500_black_titanium)"/>
+
+    <!-- Beaded Inner Ring -->
+    <circle cx="100" cy="94" r="58" fill="none" stroke="url(#b500_radiant_gold)" stroke-width="1.8"/>
+    <circle cx="100" cy="94" r="54.5" fill="none" stroke="#FFEAA7" stroke-width="1" stroke-dasharray="2,2"/>
+    <circle cx="100" cy="94" r="51" fill="#0A0D13" stroke="url(#b500_radiant_gold)" stroke-width="1"/>
+
+    <circle cx="100" cy="94" r="48" fill="url(#b500_radiant_aura)"/>
+
+    <!-- IMPERIAL CROWN -->
+    <g filter="url(#b500_celestial_bloom)">
+      <path d="M82,24 C82,18 90,14 100,14 C110,14 118,18 118,24 Z" fill="#4A0E2E"/>
+      <path d="M74,27 L78,16 L88,23 L100,12 L112,23 L122,16 L126,27 Z"
+            fill="url(#b500_radiant_gold)" stroke="#3D2903" stroke-width="0.8"/>
+      <path d="M72,26 L128,26 C128,29 126,31 100,31 C74,31 72,29 72,26 Z"
+            fill="url(#b500_radiant_gold)" stroke="#FFE885" stroke-width="0.6"/>
+
+      <!-- 5 Diamonds on Crown -->
+      <polygon points="78,16 80,18.5 78,21 76,18.5" fill="url(#b500_diamond)"/>
+      <polygon points="88,23 90,25.5 88,28 86,25.5" fill="url(#b500_diamond)"/>
+      <polygon points="100,11 102.5,14 100,17 97.5,14" fill="url(#b500_diamond)"/>
+      <circle cx="100" cy="14" r="1.5" fill="#FFFFFF"/>
+      <polygon points="112,23 114,25.5 112,28 110,25.5" fill="url(#b500_diamond)"/>
+      <polygon points="122,16 124,18.5 122,21 120,18.5" fill="url(#b500_diamond)"/>
+    </g>
+
+    <!-- 4 Cardinal Diamonds -->
+    <g fill="#FFFFFF">
+      <polygon points="100,4 101.5,8 106,9.5 101.5,11 100,15 98.5,11 94,9.5 98.5,8"/>
+      <polygon points="184,44 185,47 188,48 185,49 184,52 183,49 180,48 183,47"/>
+      <polygon points="16,44 17,47 20,48 17,49 16,52 15,49 12,48 15,47"/>
+      <polygon points="100,189 101.5,192 105,193.5 101.5,195 100,198 98.5,195 95,193.5 98.5,192"/>
+    </g>
+
+    <!-- The Legendary Celestial Flame -->
+    <path d="M100,40 C110,54 128,68 128,92 C128,114 114,126 100,128 C86,126 72,114 72,92 C72,74 86,58 92,48 C94,60 97,68 100,68 C103,68 104,54 100,40 Z"
+          fill="url(#b500_cosmic_flame)" filter="url(#b500_celestial_bloom)"/>
+
+    <path d="M92,58 C84,70 76,82 76,98 C76,112 86,122 97,124 C89,119 84,110 84,99 C84,86 93,73 92,58 Z"
+          fill="#F59E0B" opacity="0.95"/>
+
+    <path d="M108,52 C116,64 124,76 124,93 C124,108 115,120 103,124 C111,119 116,109 116,98 C116,84 109,69 108,52 Z"
+          fill="#EC4899" opacity="0.95"/>
+
+    <path d="M100,62 C105,74 114,86 114,99 C114,112 107,120 100,122 C93,120 86,112 86,99 C86,86 94,76 96,68 C98,75 99,78 100,78 C101,78 102,70 100,62 Z"
+          fill="url(#b500_flame_core)"/>
+
+    <polygon points="100,88 103,94 110,97 103,100 100,106 97,100 90,97 97,94"
+             fill="#FFFFFF" filter="url(#b500_celestial_bloom)"/>
+    <circle cx="100" cy="97" r="3" fill="#FFFFFF"/>
+    <circle cx="100" cy="97" r="1.5" fill="#E0F7FA"/>
+
+    <!-- Plaque -->
+    <path d="M48,150 C38,150 40,162 46,170 L54,178 C70,186 130,186 146,178 L154,170 C160,162 162,150 152,150 C144,150 142,154 136,154 C120,152 80,152 64,154 C58,154 56,150 48,150 Z"
+          fill="url(#b500_cartouche)" stroke="#FFF4B8" stroke-width="1.8" filter="url(#b500_shadow)"/>
+
+    <path d="M54,154 C68,152 132,152 146,154 C151,155 153,160 149,166 L143,174 C132,180 68,180 57,174 L51,166 C47,160 49,155 54,154 Z"
+          fill="#0D0F14" stroke="url(#b500_radiant_gold)" stroke-width="1"/>
+
+    <circle cx="51" cy="162" r="1.8" fill="url(#b500_diamond)"/>
+    <circle cx="149" cy="162" r="1.8" fill="url(#b500_diamond)"/>
+    <circle cx="60" cy="174" r="1.8" fill="url(#b500_diamond)"/>
+    <circle cx="140" cy="174" r="1.8" fill="url(#b500_diamond)"/>
+
+    <!-- Text: "500" -->
+    <text x="100" y="169" font-family="'Manrope', 'Cinzel', 'Times New Roman', serif" font-size="21" font-weight="900"
+          fill="#FFFFFF" text-anchor="middle" letter-spacing="2"
+          stroke="#E5B22A" stroke-width="0.9" style="paint-order: stroke fill;">500</text>
+
+    <!-- Subtitle: "LEGENDARY" -->
+    <text x="100" y="178" font-family="'JetBrains Mono', 'Manrope', sans-serif" font-size="6.5" font-weight="900"
+          fill="#FFDF6D" text-anchor="middle" letter-spacing="2.5">LEGENDARY</text>
+
+    <polygon points="100,10 102,15 108,17 102,19 100,24 98,19 92,17 98,15" fill="#FFFFFF" opacity="0.95"/>
+    <polygon points="176,134 177.5,137 181,138.5 177.5,140 176,143 174.5,140 171,138.5 174.5,137" fill="#FFEAA7" opacity="0.9"/>
+  </g>
+</svg>

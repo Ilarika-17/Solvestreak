@@ -50,6 +50,9 @@
                     {% if u.leetcode_username %}
                     <span class="badge">LeetCode: {{ u.leetcode_username }}</span>
                     {% endif %}
+                    {% if u.gfg_username %}
+                    <span class="badge">GFG: {{ u.gfg_username }}</span>
+                    {% endif %}
                 </div>
             </header>
             <p class="muted">{{ u.email or "No email on file" }}</p>

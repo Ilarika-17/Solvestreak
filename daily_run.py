@@ -3,8 +3,9 @@ Fully automated daily Solvestreak run — no interactive input, no browser.
 
 This does the same work as clicking through Dashboard -> Notes -> Practice Paper
 -> Solutions in the Flask app once, but unattended: for every signed-in account
-that has a LeetCode username set in Settings, it fetches that person's LeetCode
-stats, picks their weakest topics, generates notes/paper/solutions with Gemini,
+that has a LeetCode and/or GeeksforGeeks username set in Settings, it fetches
+that person's stats from whichever platform(s) they've connected, picks their
+weakest topics, generates notes/paper/solutions with Gemini,
 saves the session to history.db under their account, and drops a PDF of the
 run into daily_pdfs/ so there's something to show for it even if they never
 open the app that day.
@@ -53,10 +54,26 @@ def log(msg):
 
 def run_for_user(user):
     label = user["name"] or user["email"] or f"user #{user['id']}"
-    log(f"--- {label} ({user['leetcode_username']}) ---")
+    profiles = ", ".join(filter(None, [user["leetcode_username"], user["gfg_username"]])) or "no profile"
+    log(f"--- {label} ({profiles}) ---")
     try:
-        log("Fetching LeetCode data...")
-        topics = ss.fetch_leetcode_data(user["leetcode_username"])
+        topic_lists = []
+        if user["leetcode_username"]:
+            log("Fetching LeetCode data...")
+            try:
+                topic_lists.append(ss.fetch_leetcode_data(user["leetcode_username"]))
+            except Exception as e:
+                log(f"LeetCode fetch failed for {label}: {e}")
+        if user["gfg_username"]:
+            log("Fetching GeeksforGeeks data...")
+            try:
+                topic_lists.append(ss.fetch_gfg_data(user["gfg_username"]))
+            except Exception as e:
+                # GFG has no official API (see fetch_gfg_data's docstring in
+                # solvestreak.py) -- a failure here shouldn't stop someone's
+                # LeetCode-derived run too.
+                log(f"GeeksforGeeks fetch failed for {label}: {e}")
+        topics = ss.merge_topic_lists(*topic_lists)
         ss.save_to_tracker(topics, user["id"])
         stored_topics = ss.get_topics_from_tracker(user["id"])
         weak_topics = ss.get_weak_topics(stored_topics, n=3)
@@ -104,12 +121,13 @@ def main():
     history.init_history_db()
     auth.init_db()
 
-    users = [u for u in auth.get_all_users() if u["leetcode_username"]]
+    users = [u for u in auth.get_all_users() if u["leetcode_username"] or u["gfg_username"]]
     if not users:
-        log("No accounts have a LeetCode username set yet (add one in Settings) -- nothing to do.")
+        log("No accounts have a LeetCode or GeeksforGeeks username set yet (add one in Settings) -- nothing to do.")
         return
 
-    log(f"Running for {len(users)} account(s): {', '.join(u['leetcode_username'] for u in users)}")
+    labels = ", ".join(u["leetcode_username"] or u["gfg_username"] for u in users)
+    log(f"Running for {len(users)} account(s): {labels}")
     for user in users:
         run_for_user(user)
 

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Plans · Solvestreak{% endblock %}
+{% block page_title %}Plans{% endblock %}
+{% block page_subtitle %}Every deadline study plan you've built, newest first{% endblock %}
+
+{% block header_actions %}
+<a class="btn btn-secondary btn-sm" href="/history">
+    <i data-lucide="arrow-left"></i>
+    Back to History
+</a>
+{% endblock %}
+
+{% block content %}
+{% if plans %}
+<div class="stack">
+    {% for plan in plans %}
+    <article class="card problem-card">
+        <header class="problem-head">
+            <span class="rank">{{ plan.name }}</span>
+            <div class="meta-row">
+                {% for topic in plan.topics %}
+                <span class="badge">{{ topic }}</span>
+                {% endfor %}
+            </div>
+        </header>
+        <p class="muted">Deadline {{ plan.deadline_date }} &middot; Created {{ plan.created_at }}</p>
+        <div class="plan-progress-row">
+            <div class="trophy-mini-progress plan-mini-progress">
+                <div class="trophy-mini-fill" style="width: {{ ((plan.done_days / plan.total_days * 100) if plan.total_days else 0)|round|int }}%;"></div>
+            </div>
+            <span class="trophy-progress-label">{{ plan.done_days }} / {{ plan.total_days }} days done</span>
+        </div>
+        <div class="cta-row">
+            <a class="btn btn-primary btn-sm" href="{{ url_for('view_study_plan', plan_id=plan.id) }}">
+                <i data-lucide="calendar-days"></i>
+                Open Plan
+            </a>
+            <form method="POST" action="{{ url_for('delete_history_plan', plan_id=plan.id) }}" class="delete-form" onsubmit="return confirm('Delete this plan? This can\'t be undone.');">
+                <button type="submit" class="btn btn-danger btn-sm">
+                    <i data-lucide="trash-2"></i>
+                    Delete
+                </button>
+            </form>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state card">
+    <i data-lucide="calendar-days"></i>
+    <h3>No plans yet.</h3>
+    <p class="muted">Build a deadline plan from the Planner tab to see it here.</p>
+    <a class="btn btn-primary" href="/deadline">Build a deadline plan</a>
+</div>
+{% endif %}
+{% endblock %}

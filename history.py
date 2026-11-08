@@ -69,6 +69,38 @@ def init_history_db():
             pdf BLOB
         )
     """)
+    # Migration: custom papers used to keep only the rendered PDF. Redoing
+    # a custom paper (see /history/custom-papers/<id>/redo in app.py) needs
+    # the actual structured questions/solutions, not just the PDF bytes, so
+    # every NEW custom paper now also stores those as JSON here. A custom
+    # paper saved before this migration has questions_json = NULL and the
+    # Redo button simply doesn't show for it (nothing to reconstruct from a
+    # PDF reliably) -- see get_all_custom_papers' has_redo flag.
+    cursor.execute("PRAGMA table_info(custom_papers)")
+    existing_custom_paper_columns = {row[1] for row in cursor.fetchall()}
+    if "questions_json" not in existing_custom_paper_columns:
+        cursor.execute("ALTER TABLE custom_papers ADD COLUMN questions_json TEXT")
+    if "solutions_json" not in existing_custom_paper_columns:
+        cursor.execute("ALTER TABLE custom_papers ADD COLUMN solutions_json TEXT")
+
+    # Named, saved deadline study plans (see /deadline in app.py and the
+    # "Name this plan" field on deadline_form.html). skeleton is the same
+    # day-by-day list build_day_skeleton/assign_topics_to_days/
+    # generate_deadline_plan_content already produce, with one added field
+    # per free day -- "done" -- toggled from plan_view.html's per-day
+    # checkbox. Editing a day's topic/task (plan_view.html's Edit button)
+    # also just rewrites this same stored skeleton.
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS study_plans (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER,
+            name TEXT,
+            created_at TEXT,
+            deadline_date TEXT,
+            topics TEXT,
+            skeleton TEXT
+        )
+    """)
 
     # Self-graded correct/incorrect marks on individual practice-paper
     # questions (see solutions.html's Correct/Incorrect buttons). This is
@@ -102,6 +134,32 @@ def init_history_db():
             duration_minutes INTEGER,
             elapsed_seconds INTEGER,
             within_time_limit INTEGER,
+            created_at TEXT
+        )
+    """)
+
+    # Focus/away time on a study session (Notes/Paper/Solutions/Redo --
+    # see FocusTracker in app.js and /focus/report in app.py). This is
+    # built entirely on the browser's Page Visibility API: it can only see
+    # whether SOLVESTREAK'S OWN TAB lost visibility/focus -- switching to
+    # another browser tab, minimizing the window, and switching to another
+    # application all look identical from here, and nothing outside the
+    # browser tab is ever observed. One row per "chunk" of time between
+    # visibility transitions (the client reports and resets its counters
+    # every time the tab is hidden, plus once more on pagehide as a
+    # safety net), so a single page visit with several away periods
+    # produces several rows here -- aggregate with SUM() per run_id, see
+    # get_focus_summary_for_run below, rather than expecting one row per
+    # visit.
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS focus_sessions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER,
+            run_id INTEGER,
+            page TEXT,
+            visible_seconds INTEGER,
+            away_seconds INTEGER,
+            away_count INTEGER,
             created_at TEXT
         )
     """)
@@ -147,6 +205,53 @@ def get_best_mock_test_attempt(user_id):
     if row is None:
         return None
     return {"elapsed_seconds": row[0], "duration_minutes": row[1], "created_at": row[2]}
+
+
+def record_focus_session(user_id, run_id, page, visible_seconds, away_seconds, away_count):
+    """One chunk of focus/away time for a Notes/Paper/Solutions/Redo page
+    visit -- see the focus_sessions table comment in init_history_db for
+    why this is append-only (several rows per visit) rather than a single
+    updated row."""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        INSERT INTO focus_sessions
+            (user_id, run_id, page, visible_seconds, away_seconds, away_count, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        (user_id, run_id, page, visible_seconds, away_seconds, away_count, datetime.now().isoformat()),
+    )
+    conn.commit()
+    new_id = cursor.lastrowid
+    conn.close()
+    return new_id
+
+
+def get_focus_summary_for_run(run_id, user_id):
+    """
+    Totals every focus_sessions chunk logged against this run (across
+    Notes/Paper/Solutions/Redo visits alike -- they all share the same
+    run_id) into {"visible_seconds", "away_seconds", "away_count"}, for
+    the "Focused Xm Ys" badge on History -> Practice Papers / Coding
+    Notes. Returns None when nothing's been logged yet (a run from before
+    this feature existed, or one the person hasn't actually opened), so
+    the caller can skip the badge entirely rather than show "0m 0s".
+    """
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        SELECT COALESCE(SUM(visible_seconds), 0), COALESCE(SUM(away_seconds), 0), COALESCE(SUM(away_count), 0), COUNT(*)
+        FROM focus_sessions WHERE run_id = ? AND user_id = ?
+        """,
+        (run_id, user_id),
+    )
+    row = cursor.fetchone()
+    conn.close()
+    if row is None or row[3] == 0:
+        return None
+    return {"visible_seconds": row[0], "away_seconds": row[1], "away_count": row[2]}
 
 
 def record_question_result(user_id, run_id, problem_id, topic, correct):
@@ -335,13 +440,24 @@ def get_runs_with(user_id, field):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute(
-        f"SELECT id, created_at, weak_topics FROM runs WHERE user_id = ? AND {field} IS NOT NULL ORDER BY id DESC",
+        f"SELECT id, created_at, weak_topics, solutions FROM runs WHERE user_id = ? AND {field} IS NOT NULL ORDER BY id DESC",
         (user_id,),
     )
     rows = cursor.fetchall()
     conn.close()
     return [
-        {"id": row[0], "created_at": row[1], "weak_topics": json.loads(row[2])}
+        {
+            "id": row[0],
+            "created_at": row[1],
+            "weak_topics": json.loads(row[2]),
+            # Only meaningful for the Practice Papers list -- whether this
+            # run also has solutions, so history_list.html knows whether to
+            # show the "Download with Solutions" button (see
+            # build_paper_pdf, which would otherwise silently degrade to
+            # paper-only anyway, but there's no reason to offer a button
+            # that can't do anything).
+            "has_solutions": row[3] is not None,
+        }
         for row in rows
     ]
 
@@ -548,15 +664,19 @@ def delete_custom_note(note_id, user_id):
 # Custom Practice Papers -- flat list (no folders), shown under History ->
 # Custom Papers.
 # =============================================================================
-def save_custom_paper(user_id, topics, counts, pdf_bytes):
+def save_custom_paper(user_id, topics, counts, pdf_bytes, paper_data=None, solutions_data=None):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute(
         """
-        INSERT INTO custom_papers (user_id, created_at, topics, counts, pdf)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO custom_papers (user_id, created_at, topics, counts, pdf, questions_json, solutions_json)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
         """,
-        (user_id, datetime.now().isoformat(), json.dumps(topics), json.dumps(counts), pdf_bytes),
+        (
+            user_id, datetime.now().isoformat(), json.dumps(topics), json.dumps(counts), pdf_bytes,
+            json.dumps(paper_data) if paper_data is not None else None,
+            json.dumps(solutions_data) if solutions_data is not None else None,
+        ),
     )
     conn.commit()
     paper_id = cursor.lastrowid
@@ -568,15 +688,45 @@ def get_all_custom_papers(user_id):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute(
-        "SELECT id, created_at, topics, counts FROM custom_papers WHERE user_id = ? ORDER BY id DESC",
+        "SELECT id, created_at, topics, counts, questions_json FROM custom_papers WHERE user_id = ? ORDER BY id DESC",
         (user_id,),
     )
     rows = cursor.fetchall()
     conn.close()
     return [
-        {"id": r[0], "created_at": r[1], "topics": json.loads(r[2]), "counts": json.loads(r[3])}
+        {
+            "id": r[0], "created_at": r[1], "topics": json.loads(r[2]), "counts": json.loads(r[3]),
+            # Only papers saved after the questions_json migration above can
+            # be redone -- see history_custom_papers.html's Redo button.
+            "has_redo": r[4] is not None,
+        }
         for r in rows
     ]
+
+
+def get_custom_paper(paper_id, user_id):
+    """Full structured record for redoing a custom paper (see
+    /history/custom-papers/<id>/redo in app.py) -- None for a paper saved
+    before the questions_json migration, same as a not-found paper, since
+    there's nothing to reconstruct from the PDF alone."""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT id, created_at, topics, counts, questions_json, solutions_json FROM custom_papers WHERE id = ? AND user_id = ?",
+        (paper_id, user_id),
+    )
+    row = cursor.fetchone()
+    conn.close()
+    if row is None or row[4] is None:
+        return None
+    return {
+        "id": row[0],
+        "created_at": row[1],
+        "topics": json.loads(row[2]),
+        "counts": json.loads(row[3]),
+        "paper": json.loads(row[4]),
+        "solutions": json.loads(row[5]) if row[5] else {"solutions": []},
+    }
 
 
 def count_custom_papers(user_id):
@@ -1400,56 +1550,152 @@ def build_pdf(run_data):
 
     # --------------------------------------------------------------- paper
     if run_data.get("paper"):
-        _section_header(pdf, "Practice Paper")
-        problems = run_data["paper"]["problems"]
-        for i, problem in enumerate(problems):
-            pdf.set_font(T.HEADING_FONT, "B", 13)
-            pdf.set_text_color(*T.FOREST)
-            _multi_cell(pdf, 0, 7, _pdf_safe(f"Problem {problem['id']}: {problem['title']}"))
-            pdf.set_text_color(*T.CHARCOAL)
-            pdf.ln(1)
-
-            _badge_row(pdf, [
-                (_pdf_safe(problem.get("topic", "")).upper(), T.PALE_GREEN, T.FOREST),
-                (_pdf_safe(problem.get("difficulty", "")).upper(), T.PALE_GREEN, T.FOREST),
-            ])
-            pdf.ln(5)
-
-            _render_statement(pdf, _pdf_safe(problem["statement"]))
-
-            if i < len(problems) - 1:
-                _divider(pdf)
-            else:
-                pdf.ln(2)
+        _render_paper_section(pdf, run_data["paper"])
 
     # ----------------------------------------------------------- solutions
     if run_data.get("solutions"):
-        _section_header(pdf, "Solutions")
-        sols = run_data["solutions"]["solutions"]
-        for i, s in enumerate(sols):
-            pdf.set_font(T.HEADING_FONT, "B", 13)
-            pdf.set_text_color(*T.FOREST)
-            _multi_cell(pdf, 0, 7, _pdf_safe(f"Solution {s['id']}"))
-            pdf.set_text_color(*T.CHARCOAL)
-            pdf.ln(1)
+        _render_solutions_section(pdf, run_data["solutions"])
 
-            pdf.set_font(T.HEADING_FONT, "B", 9)
-            pdf.set_text_color(*T.FOREST)
-            _multi_cell(pdf, 0, 5, "APPROACH")
-            pdf.set_text_color(*T.CHARCOAL)
-            pdf.set_font(T.BODY_FONT, "", 10.5)
-            _multi_cell(pdf, 0, 5.5, _pdf_safe(s["approach"]))
-            pdf.ln(3)
+    return bytes(pdf.output())
 
-            _code_block(pdf, _pdf_safe(s["code"]))
-            pdf.ln(4)
 
-            _badge_row(pdf, [(_pdf_safe(f"Complexity: {s['complexity']}").upper(), T.PALE_GREEN, T.FOREST)])
+def _render_paper_section(pdf, paper):
+    """Renders the "Practice Paper" section (header + every problem) --
+    shared by build_pdf's combined notes+paper+solutions report and
+    build_paper_pdf's standalone paper-only/paper-with-solutions download
+    (see History -> Practice Papers' two download buttons in app.py)."""
+    _section_header(pdf, "Practice Paper")
+    problems = paper["problems"]
+    for i, problem in enumerate(problems):
+        pdf.set_font(T.HEADING_FONT, "B", 13)
+        pdf.set_text_color(*T.FOREST)
+        _multi_cell(pdf, 0, 7, _pdf_safe(f"Problem {problem['id']}: {problem['title']}"))
+        pdf.set_text_color(*T.CHARCOAL)
+        pdf.ln(1)
 
-            if i < len(sols) - 1:
-                _divider(pdf, gap_before=5)
-            else:
-                pdf.ln(2)
+        _badge_row(pdf, [
+            (_pdf_safe(problem.get("topic", "")).upper(), T.PALE_GREEN, T.FOREST),
+            (_pdf_safe(problem.get("difficulty", "")).upper(), T.PALE_GREEN, T.FOREST),
+        ])
+        pdf.ln(5)
+
+        _render_statement(pdf, _pdf_safe(problem["statement"]))
+
+        if i < len(problems) - 1:
+            _divider(pdf)
+        else:
+            pdf.ln(2)
+
+
+def _render_solutions_section(pdf, solutions):
+    """Renders the "Solutions" section (header + every solution) -- shared
+    the same way as _render_paper_section above. Always rendered after the
+    paper section wherever it's used, so the solutions land at the end of
+    the PDF, never interleaved with the questions."""
+    _section_header(pdf, "Solutions")
+    sols = solutions["solutions"]
+    for i, s in enumerate(sols):
+        pdf.set_font(T.HEADING_FONT, "B", 13)
+        pdf.set_text_color(*T.FOREST)
+        _multi_cell(pdf, 0, 7, _pdf_safe(f"Solution {s['id']}"))
+        pdf.set_text_color(*T.CHARCOAL)
+        pdf.ln(1)
+
+        pdf.set_font(T.HEADING_FONT, "B", 9)
+        pdf.set_text_color(*T.FOREST)
+        _multi_cell(pdf, 0, 5, "APPROACH")
+        pdf.set_text_color(*T.CHARCOAL)
+        pdf.set_font(T.BODY_FONT, "", 10.5)
+        _multi_cell(pdf, 0, 5.5, _pdf_safe(s["approach"]))
+        pdf.ln(3)
+
+        _code_block(pdf, _pdf_safe(s["code"]))
+        pdf.ln(4)
+
+        _badge_row(pdf, [(_pdf_safe(f"Complexity: {s['complexity']}").upper(), T.PALE_GREEN, T.FOREST)])
+
+        if i < len(sols) - 1:
+            _divider(pdf, gap_before=5)
+        else:
+            pdf.ln(2)
+
+
+def build_paper_pdf(run_data, include_solutions):
+    """
+    Standalone Practice Paper PDF for History -> Practice Papers' two
+    download buttons (see history_paper_pdf in app.py): just the paper's
+    problems when include_solutions is False, or the problems followed by
+    their solutions (always at the end, never interleaved) when True.
+
+    Separate from build_pdf's combined notes+paper+solutions "session
+    report" above -- that one is still used by History -> Coding Notes'
+    download and is left untouched. This one deliberately leaves notes out
+    even if the same run has them, since it's specifically the Practice
+    Paper's own two downloads, not a kitchen-sink report.
+
+    include_solutions=True still comes back with no Solutions section if
+    this run never got solutions generated (run_data["solutions"] is None)
+    -- there's nothing to merge in that case, so it silently degrades to
+    the paper-only PDF rather than erroring.
+    """
+    pdf = SolveStreakPDF()
+    pdf.alias_nb_pages()
+    pdf.set_auto_page_break(auto=True, margin=20)
+
+    # ---------------------------------------------------------- cover page
+    pdf.chrome_enabled = False
+    pdf.add_page()
+
+    pdf.set_fill_color(*T.EMERALD)
+    pdf.rect(15, 18, 14, 1.4, style="F")
+    pdf.set_xy(15, 24)
+    pdf.set_font(T.HEADING_FONT, "B", 15)
+    pdf.set_text_color(*T.FOREST)
+    pdf.cell(0, 8, "SolveStreak", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_x(15)
+    pdf.set_font(T.BODY_FONT, "", 10)
+    pdf.set_text_color(*T.MUTED)
+    pdf.cell(0, 6, "AI Coding Coach", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.set_xy(15, 52)
+    pdf.set_font(T.HEADING_FONT, "B", 24)
+    pdf.set_text_color(*T.FOREST)
+    pdf.cell(0, 12, "Practice Paper", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.set_x(15)
+    pdf.set_font(T.BODY_FONT, "", 11)
+    pdf.set_text_color(*T.MUTED)
+    pdf.cell(0, 7, f"Generated {_pdf_safe(_format_date(run_data['created_at']))}", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(10)
+
+    pdf.set_x(15)
+    pdf.set_font(T.HEADING_FONT, "B", 10)
+    pdf.set_text_color(*T.MUTED)
+    pdf.cell(0, 6, "FOCUS TOPICS", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
+    pdf.set_x(15)
+    _badge_row(pdf, [(_pdf_safe(t).upper(), T.PALE_GREEN, T.FOREST) for t in run_data["weak_topics"]])
+    pdf.ln(12)
+
+    has_solutions = bool(include_solutions and run_data.get("solutions"))
+    pdf.set_x(15)
+    pdf.set_font(T.HEADING_FONT, "B", 10)
+    pdf.set_text_color(*T.MUTED)
+    pdf.cell(0, 6, "THIS DOWNLOAD INCLUDES", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
+    pdf.set_x(15)
+    _badge_row(pdf, [
+        (_pdf_safe("Practice Paper").upper(), T.PALE_GREEN, T.FOREST),
+        (_pdf_safe("Solutions").upper(), T.PALE_GREEN, T.FOREST) if has_solutions
+        else (_pdf_safe("No Solutions").upper(), T.SAGE_BORDER, T.MUTED),
+    ])
+    pdf.ln(12)
+
+    pdf.chrome_enabled = True
+
+    _render_paper_section(pdf, run_data["paper"])
+    if has_solutions:
+        _render_solutions_section(pdf, run_data["solutions"])
 
     return bytes(pdf.output())
 
@@ -2141,4 +2387,106 @@ def build_custom_notes_pdf(topics, notes_data):
             pdf.ln(2)
 
     return bytes(pdf.output())
+
+
+# =============================================================================
+# Named, saved Deadline study plans -- see /deadline, /history/plans* in
+# app.py and plan_view.html / deadline_form.html's "Name this plan" field.
+# =============================================================================
+def save_study_plan(user_id, name, deadline_date, topics, skeleton):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        INSERT INTO study_plans (user_id, name, created_at, deadline_date, topics, skeleton)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        (user_id, name, datetime.now().isoformat(), deadline_date, json.dumps(topics), json.dumps(skeleton)),
+    )
+    conn.commit()
+    plan_id = cursor.lastrowid
+    conn.close()
+    return plan_id
+
+
+def get_all_study_plans(user_id):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT id, name, created_at, deadline_date, topics, skeleton FROM study_plans WHERE user_id = ? ORDER BY id DESC",
+        (user_id,),
+    )
+    rows = cursor.fetchall()
+    conn.close()
+    plans = []
+    for r in rows:
+        skeleton = json.loads(r[5]) if r[5] else []
+        free_days = [d for d in skeleton if d.get("status") == "free"]
+        done_days = [d for d in free_days if d.get("done")]
+        plans.append({
+            "id": r[0],
+            "name": r[1] or f"Plan for {r[3]}",
+            "created_at": r[2],
+            "deadline_date": r[3],
+            "topics": json.loads(r[4]) if r[4] else [],
+            "total_days": len(free_days),
+            "done_days": len(done_days),
+        })
+    return plans
+
+
+def count_study_plans(user_id):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("SELECT COUNT(*) FROM study_plans WHERE user_id = ?", (user_id,))
+    count = cursor.fetchone()[0]
+    conn.close()
+    return count
+
+
+def get_study_plan(plan_id, user_id):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT id, name, created_at, deadline_date, topics, skeleton FROM study_plans WHERE id = ? AND user_id = ?",
+        (plan_id, user_id),
+    )
+    row = cursor.fetchone()
+    conn.close()
+    if row is None:
+        return None
+    return {
+        "id": row[0],
+        "name": row[1] or f"Plan for {row[3]}",
+        "created_at": row[2],
+        "deadline_date": row[3],
+        "topics": json.loads(row[4]) if row[4] else [],
+        "skeleton": json.loads(row[5]) if row[5] else [],
+    }
+
+
+def update_study_plan_skeleton(plan_id, user_id, skeleton):
+    """Overwrites the stored day-by-day skeleton. Both the per-day checkbox
+    toggle and the manual topic/task editor (see plan_view.html / app.js)
+    just read-modify-write this one list, so they share this helper."""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE study_plans SET skeleton = ? WHERE id = ? AND user_id = ?",
+        (json.dumps(skeleton), plan_id, user_id),
+    )
+    changed = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    return changed
+
+
+def delete_study_plan(plan_id, user_id):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM study_plans WHERE id = ? AND user_id = ?", (plan_id, user_id))
+    changed = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    return changed
 

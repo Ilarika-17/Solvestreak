@@ -8,15 +8,8 @@
     <a class="card history-box" href="/history/papers">
         <div class="history-box-icon"><i data-lucide="file-text"></i></div>
         <h3>Practice Papers</h3>
-        <p class="muted">Every practice paper you've generated.</p>
+        <p class="muted">Every practice paper you've generated, downloadable with or without solutions.</p>
         <span class="badge">{{ papers_count }} saved</span>
-    </a>
-
-    <a class="card history-box" href="/history/solutions">
-        <div class="history-box-icon"><i data-lucide="check-circle"></i></div>
-        <h3>Solutions</h3>
-        <p class="muted">Every solutions set you've generated.</p>
-        <span class="badge">{{ solutions_count }} saved</span>
     </a>
 
     <a class="card history-box" href="/history/notes">
@@ -26,11 +19,11 @@
         <span class="badge">{{ coding_notes_count }} saved</span>
     </a>
 
-    <a class="card history-box" href="/history/custom-notes">
-        <div class="history-box-icon"><i data-lucide="folder"></i></div>
-        <h3>Custom Notes</h3>
-        <p class="muted">Your own topic notes, organized into subject folders.</p>
-        <span class="badge">{{ custom_notes_count }} saved</span>
+    <a class="card history-box" href="/history/plans">
+        <div class="history-box-icon"><i data-lucide="calendar-days"></i></div>
+        <h3>Plans</h3>
+        <p class="muted">Every deadline study plan you've built, with day-by-day progress.</p>
+        <span class="badge">{{ plans_count }} saved</span>
     </a>
 
     <a class="card history-box" href="/history/custom-papers">
@@ -38,6 +31,13 @@
         <h3>Custom Papers</h3>
         <p class="muted">Every custom-topic practice paper you've generated.</p>
         <span class="badge">{{ custom_papers_count }} saved</span>
+    </a>
+
+    <a class="card history-box" href="/history/custom-notes">
+        <div class="history-box-icon"><i data-lucide="folder"></i></div>
+        <h3>Custom Notes</h3>
+        <p class="muted">Your own topic notes, organized into subject folders.</p>
+        <span class="badge">{{ custom_notes_count }} saved</span>
     </a>
 </div>
 {% endblock %}

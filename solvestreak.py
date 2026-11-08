@@ -159,6 +159,105 @@ def fetch_leetcode_data(username):
     return data["advanced"] + data["intermediate"] + data["fundamental"]
 
 
+# GeeksforGeeks has no official API, and -- unlike LeetCode's GraphQL
+# endpoint above, which hands back a ready-made tag-wise breakdown via
+# tagProblemCounts -- nothing in the unofficial ecosystem exposes topic/tag
+# data for GFG either; every community wrapper checked while building this
+# (including the one used below) only ever returns solved-problem TITLES
+# plus a difficulty bucket (school/basic/easy/medium/hard), never a topic.
+# No official uptime/rate-limit numbers are published for this wrapper, and
+# GFG has already changed its internal profile paths once before, so this
+# is best-effort: fetch_gfg_data() is expected to occasionally fail, and the
+# caller (see get_weak_topics_cached() in app.py) treats that as "no GFG
+# contribution this refresh," never a crash.
+#
+# To still produce LeetCode-shaped {"tagName", "problemsSolved"} data that
+# can be merged with LeetCode's own topics (merge_topic_lists() below) and
+# fed through the same save_to_tracker()/get_weak_topics() pipeline, each
+# solved problem's TITLE is classified into one of the topic names below by
+# keyword match. This is a heuristic, not real tag data -- good enough to be
+# a genuinely useful second signal once someone's connected both platforms,
+# but not as precise as LeetCode's own tags.
+GFG_STATS_API_BASE = "https://gfg-stats.tashif.codes"
+
+_GFG_TOPIC_KEYWORDS = (
+    ("Union Find", ("union find", "disjoint set")),
+    ("Binary Search Tree", ("binary search tree", " bst")),
+    ("Heap (Priority Queue)", ("heap", "priority queue")),
+    ("Trie", ("trie",)),
+    ("Linked List", ("linked list",)),
+    ("Stack", ("stack",)),
+    ("Queue", ("queue",)),
+    ("Dynamic Programming", (
+        "dynamic programming", " dp ", "knapsack", "subsequence", "subset sum",
+        "longest common subsequence", "edit distance", "coin change", "partition",
+    )),
+    ("Backtracking", ("backtrack", "n-queen", "n queen", "rat in a maze", "sudoku", "permutation")),
+    ("Greedy", ("greedy", "job sequencing", "activity selection")),
+    ("Sliding Window", ("sliding window",)),
+    ("Two Pointers", ("two pointer", "two-pointer")),
+    ("Divide and Conquer", ("divide and conquer",)),
+    ("Bit Manipulation", ("bit manipulation", "xor", "bitwise", "set bits")),
+    ("Binary Search", ("binary search",)),
+    # Checked before the generic "Sorting" bucket below, since "topological
+    # sort" and similar graph-algorithm names would otherwise match "sort"
+    # first and get misclassified as Sorting instead of Graph.
+    ("Graph", ("graph", "bfs", "dfs", "shortest path", "dijkstra", "spanning tree", "topological", "bipartite")),
+    ("Sorting", ("sort",)),
+    ("Matrix", ("matrix", "grid")),
+    ("Hash Table", ("hashing", "hash table", "frequency", "duplicate")),
+    ("Math", ("gcd", "lcm", "prime number", "fibonacci", "factorial")),
+    ("Recursion", ("recursion", "recursive", "tower of hanoi")),
+    ("Tree", ("tree",)),
+    ("String", ("string", "palindrome", "anagram", "substring")),
+    ("Array", ("array", "subarray", "kadane")),
+)
+
+
+def _classify_gfg_topic(title):
+    """Best-effort keyword match of a GFG solved-problem TITLE to a topic
+    name -- see the module comment above fetch_gfg_data for why this exists
+    and its limits. Returns None for a title that matches nothing, so it's
+    left out of the totals rather than mislabeled into the wrong topic."""
+    lowered = f" {title.lower()} "
+    for topic_name, keywords in _GFG_TOPIC_KEYWORDS:
+        if any(kw in lowered for kw in keywords):
+            return topic_name
+    return None
+
+
+def fetch_gfg_data(username):
+    """Same {"tagName", "problemsSolved"} shape as fetch_leetcode_data above,
+    built by keyword-classifying each solved problem's title (see the module
+    comment above) so it can be merged with LeetCode's topics via
+    merge_topic_lists() and fed through the same tracker/weak-topics
+    pipeline. Raises on failure (network error, GFG down, unknown username,
+    etc.) -- the caller decides whether that should be fatal."""
+    response = requests.get(f"{GFG_STATS_API_BASE}/{username}/solved-problems", timeout=15)
+    response.raise_for_status()
+    data = response.json()
+    counts = {}
+    for problem in data.get("problems", []):
+        topic = _classify_gfg_topic(problem.get("question", ""))
+        if topic:
+            counts[topic] = counts.get(topic, 0) + 1
+    return [{"tagName": name, "problemsSolved": n} for name, n in counts.items()]
+
+
+def merge_topic_lists(*topic_lists):
+    """Combines any number of {"tagName", "problemsSolved"} lists (e.g. one
+    from fetch_leetcode_data, one from fetch_gfg_data) into one, summing
+    problemsSolved wherever a tagName shows up in more than one list -- so
+    someone who's connected both LeetCode and GeeksforGeeks gets both
+    counted together per topic, instead of one overwriting the other in
+    save_to_tracker's upsert."""
+    totals = {}
+    for topics in topic_lists:
+        for t in topics:
+            totals[t["tagName"]] = totals.get(t["tagName"], 0) + t["problemsSolved"]
+    return [{"tagName": name, "problemsSolved": n} for name, n in totals.items()]
+
+
 def save_to_tracker(topics, user_id):
     # user_topics (not the older single-user "topics" table) so each
     # person's LeetCode tag counts are kept separate once multiple people
@@ -495,6 +594,122 @@ Respond with this exact structure:
       "complexity": "time and space complexity"
     }}
   ]
+}}"""
+    response = generate_with_retry(prompt)
+    return parse_json_response(response)
+
+
+def grade_attempt(problem, answer):
+    """
+    AI-judges one person's own "Try it yourself" attempt (free-form
+    approach, pseudocode, or code typed into paper.html) against its
+    practice-paper problem, and returns a verdict + short feedback.
+
+    There's no single correct-answer string for an open-ended coding
+    problem the way there is for an MCQ, so this is necessarily a judgment
+    call from the same AI that writes the rest of this app's content, not
+    exact-match grading -- the caller (see /paper/grade-attempt in app.py)
+    treats it the same as any other AI generation: it costs one of the
+    person's daily generations, and nothing about the attempt or verdict
+    is persisted anywhere, by design.
+    """
+    if DRY_RUN:
+        return {
+            "verdict": "correct",
+            "feedback": "[DRY RUN] Placeholder feedback for this attempt.",
+        }
+    prompt = f"""You are grading a learner's own attempt at a coding interview problem, for a practice app. Be encouraging but honest -- this is a learning tool, not a high-stakes exam.
+
+Problem ({problem.get("topic", "")}, {problem.get("difficulty", "")}): {problem.get("title", "")}
+{problem.get("statement", "")}
+
+The learner's submitted approach/pseudocode/code:
+\"\"\"
+{answer}
+\"\"\"
+
+Judge whether this attempt correctly solves the problem. The core algorithmic idea matters far more than syntax or completeness -- pseudocode, or an incomplete code sketch that clearly shows the right approach, should be marked "correct". Use "partial" when the approach is on the right track but has a real gap or error, and "incorrect" when the approach wouldn't solve the problem. Respond with this exact structure:
+{{
+  "verdict": "correct" or "partial" or "incorrect",
+  "feedback": "2-3 sentences, written directly to the learner: what's right, what's missing or wrong, and one concrete pointer to improve"
+}}"""
+    response = generate_with_retry(prompt)
+    return parse_json_response(response)
+
+
+def generate_hint(problem, answer, hint_number):
+    """
+    Gives one progressively-specific hint for a "Try it yourself" attempt
+    the learner just got marked wrong on, after they explicitly asked for
+    it (see the hint prompt in paper.html / app.js). At most 2 hints are
+    ever offered per problem -- hint_number is 1 or 2, and the second hint
+    is meant to narrow in further than the first rather than repeat it.
+
+    Same deliberately-ephemeral, same-shared-daily-quota pattern as
+    grade_attempt() above -- see /paper/hint in app.py for the caller.
+    """
+    if DRY_RUN:
+        return {
+            "hint": f"[DRY RUN] Placeholder hint #{hint_number} for this problem.",
+        }
+    specificity = (
+        "Give a gentle, high-level nudge toward the right idea or data structure -- do not give away the full approach or any code."
+        if hint_number <= 1
+        else "Give a more specific hint than a first hint would -- name the concrete technique, data structure, or key insight needed, but still stop short of the full solution or working code."
+    )
+    prompt = f"""A learner is stuck on a coding interview practice problem after getting their own attempt marked wrong. Give them hint #{hint_number} of at most 2 -- {specificity}
+
+Problem ({problem.get("topic", "")}, {problem.get("difficulty", "")}): {problem.get("title", "")}
+{problem.get("statement", "")}
+
+The learner's incorrect attempt:
+\"\"\"
+{answer}
+\"\"\"
+
+Respond with this exact structure:
+{{
+  "hint": "2-3 sentences, written directly to the learner, encouraging and specific to their mistake -- never the full solution or working code"
+}}"""
+    response = generate_with_retry(prompt)
+    return parse_json_response(response)
+
+
+def grade_custom_answer(question_text, model_answer, user_answer):
+    """
+    Judges a learner's own short/long-answer attempt at a REDONE custom
+    paper question (see /history/custom-papers/<id>/redo in app.py)
+    against the model answer that was already generated and saved
+    alongside that paper -- unlike grade_attempt() above, there's no need
+    to derive a fresh verdict from scratch here, since the correct answer
+    is already known; this just compares the learner's own wording/working
+    against it. MCQ questions on a redone custom paper are graded by exact
+    option comparison instead (see app.py), with no AI call at all.
+
+    Still costs one of the person's daily AI generations per submission,
+    same shared budget as grade_attempt, and nothing about the attempt is
+    persisted.
+    """
+    if DRY_RUN:
+        return {
+            "verdict": "correct",
+            "feedback": "[DRY RUN] Placeholder feedback for this custom-paper attempt.",
+        }
+    prompt = f"""You are grading a learner's own attempt at an exam question, for a practice app. Be encouraging but honest -- this is a learning tool, not a high-stakes exam. The correct model answer is already known, so judge the learner's attempt against it rather than re-deriving the answer yourself.
+
+Question: {question_text}
+
+Model answer: {model_answer}
+
+The learner's submitted answer:
+\"\"\"
+{user_answer}
+\"\"\"
+
+Judge whether the learner's answer captures the model answer's key point(s) -- wording doesn't need to match, and for a numeric answer the final value matters more than showing full working, though give credit for a correct method even with a small arithmetic slip. Respond with this exact structure:
+{{
+  "verdict": "correct" or "partial" or "incorrect",
+  "feedback": "2-3 sentences, written directly to the learner: what's right, what's missing or wrong, and one concrete pointer to improve"
 }}"""
     response = generate_with_retry(prompt)
     return parse_json_response(response)

@@ -1,0 +1,247 @@
+{#- Solvestreak Premium Achievement Badge Collection -#}
+{% set current_streak = user_streak.current if user_streak else 0 %}
+{% set longest_streak = user_streak.longest if user_streak else 0 %}
+{% set chosen_one = (user_achievements | selectattr('id', 'equalto', 'the-chosen-one') | first) if user_achievements else None %}
+
+{% include "_next_milestone_banner.html" %}
+
+<!-- The 5 Achievement Streak Badges Grid -->
+<div class="streak-trophy-grid" id="streak-trophy-grid">
+    {% for b in user_badges %}
+    {% set is_legendary = b.days == 500 %}
+    <article class="card streak-trophy-card tier-{{ b.tier }} {{ 'is-earned' if b.earned else 'is-locked' }} {{ 'is-target' if b.is_next else '' }} {{ 'is-legendary' if is_legendary else '' }}"
+             data-badge-days="{{ b.days }}"
+             data-badge-title="{{ b.title }}"
+             data-badge-tagline="{{ b.tagline }}"
+             data-badge-tier="{{ b.tier }}"
+             data-badge-earned="{{ 'true' if b.earned else 'false' }}"
+             data-badge-earned-date="{{ b.earned_date or '' }}"
+             data-badge-days-left="{{ b.days_to_go }}"
+             data-badge-progress="{{ b.progress_percent }}"
+             data-badge-desc="{{ b.description }}"
+             tabindex="0"
+             role="button"
+             aria-label="{{ b.days }} Days Badge: {{ b.title }} - {{ 'Earned' if b.earned else 'Locked' }}">
+        
+        <!-- Ambient Radial Glow Behind Card -->
+        <div class="trophy-ambient-glow" aria-hidden="true"></div>
+        <div class="trophy-shimmer-sweep" aria-hidden="true"></div>
+
+        <!-- Tier Header Pill -->
+        <div class="trophy-card-header">
+            <span class="trophy-tier-pill">
+                <span class="trophy-tier-dot" aria-hidden="true"></span>
+                {{ b.tier|upper }} &bull; {{ b.days }}D
+            </span>
+            {% if b.earned %}
+            <span class="trophy-status-pill is-unlocked" title="Unlocked on {{ b.earned_date }}">
+                <i data-lucide="check" class="status-icon"></i> Earned
+            </span>
+            {% elif b.is_next %}
+            <span class="trophy-status-pill is-target">
+                <i data-lucide="compass" class="status-icon"></i> Next Goal
+            </span>
+            {% else %}
+            <span class="trophy-status-pill is-locked">
+                <i data-lucide="lock" class="status-icon"></i> Locked
+            </span>
+            {% endif %}
+        </div>
+
+        <!-- 3D Medal Stage with Floating Animation -->
+        <div class="trophy-emblem-stage" style="animation-delay: {{ loop.index0 * 0.45 }}s;">
+            <div class="trophy-emblem-halo" aria-hidden="true"></div>
+            
+            <div class="trophy-emblem-wrap">
+                <img src="{{ url_for('static', filename='badges/badge-' ~ b.days ~ '.svg') }}"
+                     alt="{{ b.days }} Days {{ b.title }} Medal"
+                     class="trophy-emblem-img"
+                     loading="lazy">
+                
+                {% if not b.earned %}
+                <div class="trophy-lock-scrim" aria-hidden="true">
+                    <div class="trophy-lock-orb">
+                        <i data-lucide="lock" class="trophy-lock-svg"></i>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Typography & Milestone Details -->
+        <div class="trophy-card-body">
+            <h3 class="trophy-title">{{ b.title }}</h3>
+            <p class="trophy-tagline">{{ b.tagline }}</p>
+            <p class="trophy-desc">{{ b.description }}</p>
+
+            <div class="trophy-footer">
+                {% if b.earned %}
+                <div class="trophy-earned-stamp">
+                    <i data-lucide="award"></i>
+                    <span>Unlocked {{ b.earned_date }}</span>
+                </div>
+                {% else %}
+                <div class="trophy-progress-meta">
+                    <div class="trophy-mini-progress">
+                        <div class="trophy-mini-fill" style="width: {{ [b.progress_percent, 5]|max }}%;"></div>
+                    </div>
+                    <span class="trophy-progress-label">{{ b.days_to_go }} day{{ "s" if b.days_to_go != 1 else "" }} to go ({{ b.progress_percent }}%)</span>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Inspect / View Trophy Action Button -->
+            <button type="button" class="btn btn-secondary btn-sm trophy-inspect-btn" aria-label="Inspect {{ b.title }} medal in 3D">
+                <i data-lucide="maximize-2"></i> Inspect Medal
+            </button>
+        </div>
+    </article>
+    {% endfor %}
+
+    {% if chosen_one %}
+    <article class="card streak-trophy-card tier-legendary {{ 'is-earned' if chosen_one.earned else 'is-locked' }}"
+             data-badge-days="365"
+             data-badge-svg="{{ chosen_one.svg }}"
+             data-badge-title="{{ chosen_one.name }}"
+             data-badge-tagline="{{ chosen_one.subtitle }}"
+             data-badge-tier="legendary"
+             data-badge-earned="{{ 'true' if chosen_one.earned else 'false' }}"
+             data-badge-earned-date="{{ chosen_one.earned_date or '' }}"
+             data-badge-days-left="{{ chosen_one.progress_target - chosen_one.progress_current }}"
+             data-badge-progress="{{ chosen_one.progress_pct }}"
+             data-badge-desc="{{ chosen_one.description }}"
+             tabindex="0"
+             role="button"
+             aria-label="365 Days Badge: {{ chosen_one.name }} - {{ 'Earned' if chosen_one.earned else 'Locked' }}">
+
+        <!-- Ambient Radial Glow Behind Card -->
+        <div class="trophy-ambient-glow" aria-hidden="true"></div>
+        <div class="trophy-shimmer-sweep" aria-hidden="true"></div>
+
+        <!-- Tier Header Pill -->
+        <div class="trophy-card-header">
+            <span class="trophy-tier-pill">
+                <span class="trophy-tier-dot" aria-hidden="true"></span>
+                LEGENDARY &bull; 365D
+            </span>
+            {% if chosen_one.earned %}
+            <span class="trophy-status-pill is-unlocked" title="Unlocked on {{ chosen_one.earned_date }}">
+                <i data-lucide="check" class="status-icon"></i> Earned
+            </span>
+            {% else %}
+            <span class="trophy-status-pill is-locked">
+                <i data-lucide="lock" class="status-icon"></i> Locked
+            </span>
+            {% endif %}
+        </div>
+
+        <!-- 3D Medal Stage with Floating Animation -->
+        <div class="trophy-emblem-stage" style="animation-delay: {{ (user_badges|length) * 0.45 }}s;">
+            <div class="trophy-emblem-halo" aria-hidden="true"></div>
+
+            <div class="trophy-emblem-wrap">
+                <img src="{{ url_for('static', filename='badges/' ~ chosen_one.svg) }}"
+                     alt="365 Days {{ chosen_one.name }} Medal"
+                     class="trophy-emblem-img"
+                     loading="lazy">
+
+                {% if not chosen_one.earned %}
+                <div class="trophy-lock-scrim" aria-hidden="true">
+                    <div class="trophy-lock-orb">
+                        <i data-lucide="lock" class="trophy-lock-svg"></i>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Typography & Milestone Details -->
+        <div class="trophy-card-body">
+            <h3 class="trophy-title">{{ chosen_one.name }}</h3>
+            <p class="trophy-tagline">{{ chosen_one.subtitle }}</p>
+            <p class="trophy-desc">{{ chosen_one.description }}</p>
+
+            <div class="trophy-footer">
+                {% if chosen_one.earned %}
+                <div class="trophy-earned-stamp">
+                    <i data-lucide="award"></i>
+                    <span>Unlocked {{ chosen_one.earned_date }}</span>
+                </div>
+                {% else %}
+                <div class="trophy-progress-meta">
+                    <div class="trophy-mini-progress">
+                        <div class="trophy-mini-fill" style="width: {{ [chosen_one.progress_pct, 5]|max }}%;"></div>
+                    </div>
+                    {% set co_days_to_go = chosen_one.progress_target - chosen_one.progress_current %}
+                    <span class="trophy-progress-label">{{ co_days_to_go }} day{{ "s" if co_days_to_go != 1 else "" }} to go ({{ chosen_one.progress_pct }}%)</span>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Inspect / View Trophy Action Button -->
+            <button type="button" class="btn btn-secondary btn-sm trophy-inspect-btn" aria-label="Inspect {{ chosen_one.name }} medal in 3D">
+                <i data-lucide="maximize-2"></i> Inspect Medal
+            </button>
+        </div>
+    </article>
+    {% endif %}
+</div>
+
+<!-- Interactive High-Res 3D Badge Inspection & Unlock Modal -->
+<div class="badge-modal-backdrop" id="badge-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-badge-title">
+    <div class="badge-modal-card card" id="badge-modal-card">
+        <button type="button" class="badge-modal-close" id="badge-modal-close" aria-label="Close medal inspection view">
+            <i data-lucide="x"></i>
+        </button>
+
+        <div class="badge-modal-showcase">
+            <!-- Modal 3D Tilt Emblem Stage -->
+            <div class="badge-modal-stage" id="badge-modal-stage">
+                <div class="badge-modal-rays" id="badge-modal-rays" aria-hidden="true"></div>
+                <div class="badge-modal-shockwave" id="badge-modal-shockwave" aria-hidden="true"></div>
+                <div class="badge-modal-halo" id="badge-modal-halo" aria-hidden="true"></div>
+                
+                <img src="{{ url_for('static', filename='badges/badge-10.svg') }}"
+                     alt="Medal Inspection"
+                     id="badge-modal-img"
+                     class="badge-modal-img">
+            </div>
+
+            <!-- Modal Info Panel -->
+            <div class="badge-modal-info">
+                <div class="badge-modal-pill" id="badge-modal-pill">BRONZE &bull; 10 DAYS</div>
+                <h3 class="badge-modal-title" id="badge-modal-title">Getting Started</h3>
+                <h5 class="badge-modal-tagline" id="badge-modal-tagline">The Spark</h5>
+                <p class="badge-modal-desc" id="badge-modal-desc">Concept description</p>
+
+                <div class="badge-modal-stats-box" id="badge-modal-stats">
+                    <div class="badge-stat-item">
+                        <span class="stat-meta">Status</span>
+                        <span class="stat-data" id="badge-modal-status">Earned</span>
+                    </div>
+                    <div class="badge-stat-item">
+                        <span class="stat-meta">Milestone Target</span>
+                        <span class="stat-data" id="badge-modal-target">10 Days Streak</span>
+                    </div>
+                    <div class="badge-stat-item">
+                        <span class="stat-meta">Current Record</span>
+                        <span class="stat-data">{{ longest_streak }} Days</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Trigger to Play the Unlock Animation -->
+                <div class="badge-modal-actions">
+                    <button type="button" class="btn btn-primary" id="btn-play-unlock">
+                        <i data-lucide="sparkles"></i> Play Unlock Animation
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-close-modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas for Dynamic Celebratory Particles -->
+        <canvas id="badge-particle-canvas" class="badge-particle-canvas" aria-hidden="true"></canvas>
+    </div>
+</div>

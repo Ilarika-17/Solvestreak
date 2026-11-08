@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Achievements & Badges &bull; Solvestreak{% endblock %}
+{% block page_title %}Achievement Gallery{% endblock %}
+{% block page_subtitle %}Your prestigious achievement badges &bull; Permanent honors earned through coding mastery and study dedication.{% endblock %}
+
+{% block content %}
+<!-- Master 6-Badge Achievement Collection Section -->
+<section id="master-achievements" style="margin-bottom: 2.5rem;">
+    {% include "_achievement_grid.html" %}
+</section>
+
+<!-- Streak Milestone Trophies Section -->
+{% if user_badges %}
+<section id="streak-badges" class="trophy-hall-section">
+    <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem;">
+        <div>
+            <h3 style="margin: 0 0 0.3rem; font-size: 1.35rem;">Consecutive Streak Medals</h3>
+            <p class="muted" style="margin: 0; font-size: 0.9rem;">Permanent collectible medals earned as your study streak reaches major milestones.</p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="/" style="align-self: flex-start;">
+            <i data-lucide="layout-dashboard"></i> Dashboard
+        </a>
+    </div>
+
+    {% include "_badge_grid.html" %}
+</section>
+{% endif %}
+{% endblock %}

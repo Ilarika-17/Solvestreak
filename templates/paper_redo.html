@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Redo Paper · Solvestreak{% endblock %}
+{% block page_title %}Redo Practice Paper{% endblock %}
+{% block page_subtitle %}History / Session #{{ run_id }}{% endblock %}
+
+{% block header_actions %}
+<a class="btn btn-secondary btn-sm" href="{{ url_for('history_papers') }}">
+    <i data-lucide="arrow-left"></i>
+    Back to History
+</a>
+<a class="btn btn-secondary btn-sm" href="{{ url_for('history_paper_pdf', run_id=run_id) }}">
+    <i data-lucide="download"></i>
+    Download PDF
+</a>
+{% endblock %}
+
+{% block content %}
+<div data-redo-run-id="{{ run_id }}" data-focus-run-id="{{ run_id }}" data-focus-page="paper_redo">
+<section class="hero compact">
+    <div>
+        <p class="lede">Have another go at this saved paper -- your attempt isn't saved, only checked.</p>
+        <div class="meta-row">
+            <span class="badge">{{ problems|length }} problems</span>
+            {% set topics = problems|map(attribute='topic')|unique|list %}
+            {% for topic in topics %}
+            <span class="badge">{{ topic }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<div class="stack">
+    {% for problem in problems %}
+    {% set diff = (problem.difficulty or '')|lower %}
+    <article class="card problem-card" data-problem-id="{{ problem.id }}">
+        <header class="problem-head">
+            <span class="rank">Problem {{ '%02d'|format(problem.id) }}</span>
+            <div class="meta-row">
+                <span class="badge">{{ problem.topic }}</span>
+                <span class="badge badge-{{ diff }}">{{ problem.difficulty }}</span>
+            </div>
+        </header>
+        <h2>{{ problem.title }}</h2>
+        <p class="eyebrow">Problem statement</p>
+        <p class="statement">{{ problem.statement }}</p>
+        <div class="try-box">
+            <label class="eyebrow" for="scratch-redo-{{ problem.id }}">Try it yourself</label>
+            <textarea id="scratch-redo-{{ problem.id }}" rows="6" placeholder="Sketch an approach, pseudocode, or code here, then submit to see if you're on the right track."></textarea>
+            <div class="try-box-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-try-submit>
+                    <span data-btn-label>Submit Answer</span>
+                    <i data-lucide="send"></i>
+                </button>
+                <span class="try-box-status" data-try-status></span>
+            </div>
+            <div class="try-box-feedback" data-try-feedback hidden></div>
+            <div class="try-hint-prompt" data-try-hint-prompt hidden>
+                <span class="try-hint-prompt-text">Want a hint?</span>
+                <div class="try-hint-prompt-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" data-try-hint-yes>Yes, give me a hint</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-try-hint-no>No, I'll try again</button>
+                </div>
+            </div>
+            <div class="try-hint-box" data-try-hint-box hidden></div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

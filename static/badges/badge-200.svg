@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="streak-badge-svg badge-svg-200">
+  <defs>
+    <linearGradient id="b200_obsidian_body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222834"/>
+      <stop offset="25%" stop-color="#141822"/>
+      <stop offset="60%" stop-color="#0B0D13"/>
+      <stop offset="100%" stop-color="#040508"/>
+    </linearGradient>
+
+    <linearGradient id="b200_platinum_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#D7E0EB"/>
+      <stop offset="45%" stop-color="#7B8B9E"/>
+      <stop offset="65%" stop-color="#414D5C"/>
+      <stop offset="85%" stop-color="#C2CFDD"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+
+    <linearGradient id="b200_gold_inlay" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0A3"/>
+      <stop offset="30%" stop-color="#E5B238"/>
+      <stop offset="70%" stop-color="#9C731A"/>
+      <stop offset="100%" stop-color="#FCE07C"/>
+    </linearGradient>
+
+    <radialGradient id="b200_electric_glow" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.5"/>
+      <stop offset="35%" stop-color="#7928CA" stop-opacity="0.3"/>
+      <stop offset="75%" stop-color="#3B82F6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="b200_flame_core" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="30%" stop-color="#7C3AED"/>
+      <stop offset="60%" stop-color="#06B6D4"/>
+      <stop offset="85%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+
+    <linearGradient id="b200_plaque" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#C7D3E0"/>
+      <stop offset="60%" stop-color="#556475"/>
+      <stop offset="85%" stop-color="#8898AA"/>
+      <stop offset="100%" stop-color="#2D3642"/>
+    </linearGradient>
+
+    <filter id="b200_shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="b200_lightning_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#b200_shadow)">
+    <!-- Outer Platinum Chamfered Border -->
+    <polygon points="62,6 138,6 188,56 188,132 138,182 62,182 12,132 12,56"
+             fill="url(#b200_platinum_rim)" stroke="#0B0D13" stroke-width="1.5"/>
+
+    <polygon points="65,12 135,12 182,59 182,129 135,176 65,176 18,129 18,59"
+             fill="#2D3642"/>
+
+    <polygon points="68,16 132,16 177,61 177,127 132,172 68,172 23,127 23,61"
+             fill="url(#b200_obsidian_body)"/>
+
+    <!-- Armor Seams -->
+    <line x1="68" y1="16" x2="100" y2="88" stroke="#374151" stroke-width="1" opacity="0.6"/>
+    <line x1="132" y1="16" x2="100" y2="88" stroke="#374151" stroke-width="1" opacity="0.6"/>
+    <line x1="177" y1="61" x2="100" y2="88" stroke="#374151" stroke-width="1" opacity="0.6"/>
+    <line x1="177" y1="127" x2="100" y2="88" stroke="#374151" stroke-width="1" opacity="0.6"/>
+    <line x1="132" y1="172" x2="100" y2="88" stroke="#374151" stroke-width="1" opacity="0.6"/>
+    <line x1="68" y1="172" x2="100" y2="88" stroke="#374151" stroke-width="1" opacity="0.6"/>
+    <line x1="23" y1="127" x2="100" y2="88" stroke="#374151" stroke-width="1" opacity="0.6"/>
+    <line x1="23" y1="61" x2="100" y2="88" stroke="#374151" stroke-width="1" opacity="0.6"/>
+
+    <!-- Gold Inlay Corner Accents -->
+    <path d="M68,16 L62,22 L62,30 L74,18 Z" fill="url(#b200_gold_inlay)"/>
+    <path d="M132,16 L138,22 L138,30 L126,18 Z" fill="url(#b200_gold_inlay)"/>
+    <path d="M177,61 L171,67 L163,67 L175,55 Z" fill="url(#b200_gold_inlay)"/>
+    <path d="M177,127 L171,121 L163,121 L175,133 Z" fill="url(#b200_gold_inlay)"/>
+    <path d="M23,61 L29,67 L37,67 L25,55 Z" fill="url(#b200_gold_inlay)"/>
+    <path d="M23,127 L29,121 L37,121 L25,133 Z" fill="url(#b200_gold_inlay)"/>
+
+    <!-- 8 Platinum Hex Bolts -->
+    <polygon points="100,10 102.5,12 102.5,15 100,17 97.5,15 97.5,12" fill="#FFFFFF" stroke="#414D5C" stroke-width="0.5"/>
+    <polygon points="172,40 174.5,42 174.5,45 172,47 169.5,45 169.5,42" fill="#FFFFFF" stroke="#414D5C" stroke-width="0.5"/>
+    <polygon points="184,94 186.5,96 186.5,99 184,101 181.5,99 181.5,96" fill="#FFFFFF" stroke="#414D5C" stroke-width="0.5"/>
+    <polygon points="172,148 174.5,150 174.5,153 172,155 169.5,153 169.5,150" fill="#FFFFFF" stroke="#414D5C" stroke-width="0.5"/>
+    <polygon points="28,40 30.5,42 30.5,45 28,47 25.5,45 25.5,42" fill="#FFFFFF" stroke="#414D5C" stroke-width="0.5"/>
+    <polygon points="16,94 18.5,96 18.5,99 16,101 13.5,99 13.5,96" fill="#FFFFFF" stroke="#414D5C" stroke-width="0.5"/>
+    <polygon points="28,148 30.5,150 30.5,153 28,155 25.5,153 25.5,150" fill="#FFFFFF" stroke="#414D5C" stroke-width="0.5"/>
+
+    <!-- Inner Platinum Geometric Ring -->
+    <circle cx="100" cy="84" r="54" fill="none" stroke="url(#b200_platinum_rim)" stroke-width="1.5"/>
+    <circle cx="100" cy="84" r="50" fill="#0A0C11" stroke="url(#b200_gold_inlay)" stroke-width="1"/>
+
+    <!-- Electric Cyan-Violet Ionization Aura -->
+    <circle cx="100" cy="84" r="48" fill="url(#b200_electric_glow)"/>
+
+    <!-- Left Lightning Bolt -->
+    <polygon points="76,46 64,74 74,74 62,108 86,72 74,72"
+             fill="#00F0FF" filter="url(#b200_lightning_glow)"/>
+    <polygon points="76,46 66,72 74,72 65,102 83,74 74,74"
+             fill="#FFFFFF" opacity="0.9"/>
+
+    <!-- Right Lightning Bolt -->
+    <polygon points="124,46 136,74 126,74 138,108 114,72 126,72"
+             fill="#00F0FF" filter="url(#b200_lightning_glow)"/>
+    <polygon points="124,46 134,72 126,72 135,102 117,74 126,74"
+             fill="#FFFFFF" opacity="0.9"/>
+
+    <!-- Geometric Powerful Flame -->
+    <path d="M100,32 L112,54 L124,68 L122,94 C122,108 112,118 100,120 C88,118 78,108 78,94 L76,68 L88,54 Z"
+          fill="url(#b200_flame_core)" filter="url(#b200_lightning_glow)"/>
+
+    <polygon points="100,52 110,68 114,88 100,112 86,88 90,68" fill="#A855F7" opacity="0.85"/>
+
+    <polygon points="100,60 106,75 108,90 100,106 92,90 94,75" fill="#FFFFFF"/>
+    <circle cx="100" cy="86" r="3.5" fill="#00F0FF" filter="url(#b200_lightning_glow)"/>
+    <circle cx="100" cy="86" r="2" fill="#FFFFFF"/>
+
+    <!-- Plaque -->
+    <polygon points="56,140 144,140 156,152 150,172 142,180 58,180 50,172 44,152"
+             fill="url(#b200_plaque)" stroke="url(#b200_gold_inlay)" stroke-width="1.5" filter="url(#b200_shadow)"/>
+
+    <polygon points="59,144 141,144 151,154 146,170 139,176 61,176 54,170 49,154"
+             fill="#0F131A" stroke="url(#b200_platinum_rim)" stroke-width="0.8"/>
+
+    <circle cx="53" cy="153" r="1.6" fill="url(#b200_gold_inlay)"/>
+    <circle cx="147" cy="153" r="1.6" fill="url(#b200_gold_inlay)"/>
+    <circle cx="58" cy="172" r="1.6" fill="url(#b200_gold_inlay)"/>
+    <circle cx="142" cy="172" r="1.6" fill="url(#b200_gold_inlay)"/>
+
+    <!-- Text: "200" -->
+    <text x="100" y="166" font-family="'Manrope', 'JetBrains Mono', sans-serif" font-size="20" font-weight="900"
+          fill="#FFFFFF" text-anchor="middle" letter-spacing="2"
+          stroke="#06B6D4" stroke-width="0.7" style="paint-order: stroke fill;">200</text>
+
+    <!-- Subtitle: "UNSTOPPABLE" -->
+    <text x="100" y="176" font-family="'JetBrains Mono', 'Manrope', sans-serif" font-size="6.5" font-weight="800"
+          fill="#00F0FF" text-anchor="middle" letter-spacing="2">UNSTOPPABLE</text>
+
+    <polygon points="62,6 63.5,9 67,10.5 63.5,12 62,15 60.5,12 57,10.5 60.5,9" fill="#FFFFFF" opacity="0.95"/>
+    <polygon points="138,6 139.5,9 143,10.5 139.5,12 138,15 136.5,12 133,10.5 136.5,9" fill="#00F0FF" opacity="0.95"/>
+  </g>
+</svg>

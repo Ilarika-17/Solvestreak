@@ -4003,6 +4003,155 @@
     display: grid;
 }
 
+/* ---- Interface Effects toggles + sliders (Settings) ----
+   Real, functioning switches and range sliders for the Cursor
+   Glow/Tilt/Ripple on-off toggles and the Ripple Brightness/Size sliders
+   -- styled fresh rather than reusing the Cursor Effects card's
+   .cursor-toggle-switch etc. classes, since those have no CSS behind them
+   at all (that whole card is still a visual-only placeholder). */
+.fx-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.fx-toggle-row:first-of-type {
+    border-top: none;
+    padding-top: 0.25rem;
+}
+
+.fx-toggle-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.fx-toggle-label-text {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text);
+}
+
+.fx-toggle-switch {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 72px;
+    height: 34px;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--glass-bg);
+    cursor: pointer;
+    font: inherit;
+    position: relative;
+    transition: background 180ms ease, border-color 180ms ease;
+}
+
+.fx-toggle-knob {
+    position: absolute;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.fx-toggle-text {
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    transition: color 180ms ease;
+}
+
+.fx-toggle-switch.is-active {
+    border-color: var(--accent-strong, var(--accent));
+    background: var(--accent-soft);
+}
+
+.fx-toggle-switch.is-active .fx-toggle-knob {
+    transform: translateX(38px);
+    background: var(--accent-strong, var(--accent));
+}
+
+.fx-toggle-switch.is-active .fx-toggle-text {
+    margin-left: 0;
+    color: var(--accent-strong, var(--accent));
+}
+
+.fx-slider-row {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.fx-slider-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.fx-slider-value {
+    font-family: var(--font-number);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent-strong, var(--accent));
+    min-width: 3ch;
+    text-align: right;
+}
+
+.fx-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+}
+
+.fx-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent-strong, var(--accent));
+    border: 2px solid var(--surface);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 160ms ease;
+}
+
+.fx-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+}
+
+.fx-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent-strong, var(--accent));
+    border: 2px solid var(--surface);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+
+.fx-slider::-moz-range-progress {
+    background: var(--accent-strong, var(--accent));
+    height: 6px;
+    border-radius: 999px;
+}
+
 /* ---- Per-theme ".streak-pill-hot" override (the small "N days streak"
    pill in the top bar) -- same hardcoded-raspberry-pink bug as the hero
    banner above (.hero-command / .hero-shard-* / .hero-streak-ring, see
@@ -4231,11 +4380,22 @@
     pointer-events: none;
 }
 
+/* Cursor Glow "Size" slider scales just the cursor-following highlight's
+   radius for liquid-glass/btn-primary -- hero-streak-ring is deliberately
+   left out (same reasoning as its ::after opacity exclusion below: it was
+   never actually cursor-tracked, so it keeps its static 80px radius). */
+.liquid-glass::after,
+.btn-primary::after {
+    background:
+        radial-gradient(circle calc(80px * var(--fx-glow-size, 100) / 100) at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.68), transparent 70%),
+        linear-gradient(180deg, var(--glass-highlight) 0%, rgba(255, 255, 255, 0.15) 35%, transparent 60%);
+}
+
 .liquid-glass:hover::after,
 .liquid-glass:focus-visible::after,
 .btn-primary:hover::after,
 .btn-primary:focus-visible::after {
-    opacity: 1;
+    opacity: calc(var(--fx-glow-brightness, 100) / 100);
 }
 
 .hero-streak-ring::after {
@@ -5098,7 +5258,1024 @@ select {
     }
 }
 
-.hero-streak-ring i {
+/* ==========================================================================
+   Solvestreak Luxury Achievement Streak Badges & Trophy Hall System
+   Milestones: 10D (Bronze Spark), 50D (Silver Flame), 100D (Gold Century),
+               200D (Obsidian Unstoppable), 500D (Legendary Titanium Crown)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Next Milestone Progress Banner
+   -------------------------------------------------------------------------- */
+.next-milestone-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.8rem;
+    border-radius: var(--radius-lg, 24px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--card-bg, rgba(255, 255, 255, 0.7));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.12), var(--glass-inner-bevel);
+    transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.next-milestone-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.18), var(--glass-inner-bevel);
+}
+
+/* Was a fixed orange/silver/gold/cyan/gold-pink gradient per tier,
+   regardless of theme or palette -- the "next milestone" banner is the
+   one piece of the Trophy Hall shown on the dashboard, so it now uses the
+   active palette's own accent colors (the same --raspberry/--candy-pink
+   tokens the rest of the app re-themes per palette) instead of a tier-
+   locked color, no matter which medal is coming up next. The full Trophy
+   Hall grid on /badges keeps its per-tier colors elsewhere below. */
+.next-milestone-glow {
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.28;
+    filter: blur(60px);
+    transition: opacity 300ms ease;
+    background: radial-gradient(circle, var(--candy-pink) 0%, var(--raspberry) 60%, transparent 80%);
+}
+
+.next-milestone-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.next-milestone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.next-milestone-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-pill, 999px);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: rgba(217, 79, 135, 0.12);
+    color: var(--raspberry, #D94F87);
+    border: 1px solid rgba(217, 79, 135, 0.25);
+}
+
+.next-milestone-badge-pill .pill-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.next-milestone-days-left {
+    font-size: 0.88rem;
+    color: var(--muted, #6B7280);
+    font-weight: 500;
+}
+
+.next-milestone-days-left strong {
+    color: var(--fg, #111827);
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.next-milestone-main {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.next-milestone-emblem-mini {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.next-milestone-banner:hover .next-milestone-emblem-mini {
+    transform: scale(1.1) rotate(3deg);
+}
+
+.next-milestone-emblem-mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.next-milestone-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.next-milestone-title {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--fg, #111827);
+    letter-spacing: -0.01em;
+}
+
+.next-milestone-tagline {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted, #6B7280);
+    line-height: 1.4;
+    white-space: normal;
+}
+
+.next-milestone-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.next-milestone-progress-bar {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+:root[data-theme="dark"] .next-milestone-progress-bar {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Was a raspberry-to-hardcoded-orange (#FF8C00) gradient, so it never
+   fully followed the theme -- now both stops are theme tokens, same fix
+   as .next-milestone-glow above. */
+.next-milestone-progress-fill {
+    position: relative;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--raspberry), var(--candy-pink));
+    transition: width 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 12px rgb(from var(--raspberry) r g b / 0.4);
+}
+
+.progress-glow-head {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    filter: blur(2px);
+    opacity: 0.8;
+}
+
+.next-milestone-progress-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted, #6B7280);
+}
+
+.progress-streak-count {
+    color: var(--muted, #6B7280);
+}
+
+.progress-streak-pct {
+    font-weight: 800;
+    color: var(--fg, #111827);
+    font-family: var(--font-mono, monospace);
+}
+
+/* --------------------------------------------------------------------------
+   Streak Trophy Hall Grid
+   -------------------------------------------------------------------------- */
+.streak-trophy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.4rem;
+    margin-top: 1rem;
+}
+
+@media (min-width: 1280px) {
+    .streak-trophy-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .streak-trophy-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Streak Trophy Card (Collectible 3D Medal Surface)
+   -------------------------------------------------------------------------- */
+.streak-trophy-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.4rem 1.1rem 1.2rem;
+    border-radius: var(--radius-lg, 24px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: var(--card-bg, rgba(255, 255, 255, 0.65));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    overflow: hidden;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 260ms cubic-bezier(0.2, 0.9, 0.4, 1),
+                border-color 220ms ease,
+                box-shadow 260ms ease,
+                background 220ms ease;
+    box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.08), var(--glass-inner-bevel);
+}
+
+.streak-trophy-card:hover {
+    transform: perspective(900px) translateY(-7px) scale(1.025) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    z-index: 2;
+}
+
+.streak-trophy-card:focus-visible {
+    box-shadow: 0 0 0 3px var(--raspberry), 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Ambient Back-Glow Orb */
+.trophy-ambient-glow {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.15;
+    filter: blur(45px);
+    transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.streak-trophy-card:hover .trophy-ambient-glow {
+    opacity: 0.38;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* Metallic Shimmer Sweep Overlay */
+.trophy-shimmer-sweep {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 62%
+    );
+    transform: rotate(25deg) translateX(-130%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+
+.streak-trophy-card:hover .trophy-shimmer-sweep {
+    opacity: 1;
+    animation: trophy-light-sweep 1.2s ease forwards;
+}
+
+@keyframes trophy-light-sweep {
+    0% { transform: rotate(25deg) translateX(-130%); }
+    100% { transform: rotate(25deg) translateX(130%); }
+}
+
+/* Tier-Specific Card Border & Glow Accents */
+/* 10 Days - Bronze */
+.streak-trophy-card.tier-bronze .trophy-ambient-glow { background: #FF9900; }
+.streak-trophy-card.tier-bronze.is-earned {
+    border-color: rgba(200, 122, 56, 0.45);
+    box-shadow: 0 10px 28px -6px rgba(122, 61, 12, 0.2), var(--glass-inner-bevel);
+}
+.streak-trophy-card.tier-bronze.is-earned:hover {
+    border-color: #FFB366;
+    box-shadow: 0 16px 36px -6px rgba(200, 122, 56, 0.35), 0 0 20px rgba(255, 153, 0, 0.25), var(--glass-inner-bevel);
+}
+
+/* 50 Days - Silver */
+.streak-trophy-card.tier-silver .trophy-ambient-glow { background: #FFB300; }
+.streak-trophy-card.tier-silver.is-earned {
+    border-color: rgba(164, 181, 198, 0.5);
+    box-shadow: 0 10px 28px -6px rgba(100, 117, 135, 0.2), var(--glass-inner-bevel);
+}
+.streak-trophy-card.tier-silver.is-earned:hover {
+    border-color: #FFFFFF;
+    box-shadow: 0 16px 36px -6px rgba(164, 181, 198, 0.35), 0 0 22px rgba(255, 179, 0, 0.28), var(--glass-inner-bevel);
+}
+
+/* 100 Days - Antique Gold */
+.streak-trophy-card.tier-gold .trophy-ambient-glow { background: #FFE57F; }
+.streak-trophy-card.tier-gold.is-earned {
+    border-color: rgba(229, 190, 83, 0.55);
+    box-shadow: 0 10px 28px -6px rgba(166, 128, 38, 0.25), var(--glass-inner-bevel);
+}
+.streak-trophy-card.tier-gold.is-earned:hover {
+    border-color: #FFF4B8;
+    box-shadow: 0 16px 40px -6px rgba(229, 190, 83, 0.45), 0 0 24px rgba(255, 215, 0, 0.35), var(--glass-inner-bevel);
+}
+
+/* 200 Days - Obsidian */
+.streak-trophy-card.tier-obsidian .trophy-ambient-glow { background: #00F0FF; }
+.streak-trophy-card.tier-obsidian.is-earned {
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 10px 30px -6px rgba(0, 240, 255, 0.18), var(--glass-inner-bevel);
+}
+.streak-trophy-card.tier-obsidian.is-earned:hover {
+    border-color: #00F0FF;
+    box-shadow: 0 16px 42px -6px rgba(0, 240, 255, 0.35), 0 0 26px rgba(121, 40, 202, 0.3), var(--glass-inner-bevel);
+}
+
+/* 500 Days - Legendary Imperial Crown (Supreme Prestige) */
+.streak-trophy-card.tier-legendary .trophy-ambient-glow {
+    background: radial-gradient(circle, #FFD700 0%, #EC4899 50%, #6366F1 80%);
+}
+.streak-trophy-card.tier-legendary.is-earned {
+    border-color: rgba(255, 215, 0, 0.7);
+    box-shadow: 0 12px 34px -4px rgba(255, 215, 0, 0.3), 0 0 20px rgba(236, 72, 153, 0.2), var(--glass-inner-bevel);
+}
+.streak-trophy-card.tier-legendary.is-earned:hover {
+    border-color: #FFFFFF;
+    box-shadow: 0 20px 48px -4px rgba(255, 215, 0, 0.55), 0 0 32px rgba(236, 72, 153, 0.4), var(--glass-inner-bevel);
+}
+
+/* Distinctive Crown Jewel Border for 500 Days */
+.streak-trophy-card.is-legendary::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, #FFD700, #EC4899, #00F0FF, #FFD700);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.75;
+    animation: legendary-border-spin 8s linear infinite;
+}
+
+@keyframes legendary-border-spin {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Next Target Milestone Card (Highlighted) */
+.streak-trophy-card.is-target {
+    border-style: dashed;
+    border-color: var(--raspberry);
+    background: rgba(217, 79, 135, 0.04);
+}
+
+/* Locked Card State */
+.streak-trophy-card.is-locked {
+    opacity: 0.82;
+}
+
+.streak-trophy-card.is-locked .trophy-emblem-img {
+    filter: grayscale(0.85) contrast(0.92) brightness(0.7);
+    transition: filter 300ms ease, transform 300ms ease;
+}
+
+.streak-trophy-card.is-locked:hover .trophy-emblem-img {
+    filter: grayscale(0.4) contrast(0.98) brightness(0.88);
+}
+
+/* --------------------------------------------------------------------------
+   Trophy Card Header & Badges
+   -------------------------------------------------------------------------- */
+.trophy-card-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    position: relative;
+    z-index: 1;
+}
+
+.trophy-tier-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--fg, #111827);
+}
+
+:root[data-theme="dark"] .trophy-tier-pill {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.trophy-tier-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.tier-bronze .trophy-tier-dot { background: #C87A38; box-shadow: 0 0 6px #FF9900; }
+.tier-silver .trophy-tier-dot { background: #A4B5C6; box-shadow: 0 0 6px #FFB300; }
+.tier-gold .trophy-tier-dot { background: #E5BE53; box-shadow: 0 0 6px #FFE57F; }
+.tier-obsidian .trophy-tier-dot { background: #00F0FF; box-shadow: 0 0 8px #00F0FF; }
+.tier-legendary .trophy-tier-dot { background: #FFD700; box-shadow: 0 0 8px #FFD700, 0 0 12px #EC4899; }
+
+.trophy-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+}
+
+.trophy-status-pill.is-unlocked {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+:root[data-theme="dark"] .trophy-status-pill.is-unlocked {
+    color: #34D399;
+}
+
+.trophy-status-pill.is-target {
+    background: rgba(217, 79, 135, 0.12);
+    color: var(--raspberry, #D94F87);
+    border: 1px solid rgba(217, 79, 135, 0.25);
+}
+
+.trophy-status-pill.is-locked {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--muted, #9CA3AF);
+}
+
+:root[data-theme="dark"] .trophy-status-pill.is-locked {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.status-icon {
+    width: 11px;
+    height: 11px;
+}
+
+/* --------------------------------------------------------------------------
+   3D Medal Stage & Floating Motion
+   -------------------------------------------------------------------------- */
+.trophy-emblem-stage {
+    position: relative;
+    width: 146px;
+    height: 146px;
+    margin: 0.4rem 0 1rem;
+    display: grid;
+    place-items: center;
+    animation: badge-floating 4.5s ease-in-out infinite;
+}
+
+@keyframes badge-floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+.trophy-emblem-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.trophy-emblem-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28));
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.streak-trophy-card:hover .trophy-emblem-img {
+    transform: scale(1.08);
+}
+
+/* Frosted Scrim Overlay on Locked Medals */
+.trophy-lock-scrim {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.trophy-lock-orb {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(17, 24, 39, 0.65);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 250ms ease, background 250ms ease;
+}
+
+.streak-trophy-card:hover .trophy-lock-orb {
+    transform: scale(1.12);
+    background: rgba(17, 24, 39, 0.85);
+}
+
+.trophy-lock-svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Trophy Card Body & Typography
+   -------------------------------------------------------------------------- */
+.trophy-card-body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.trophy-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--fg, #111827);
+    letter-spacing: -0.01em;
+}
+
+.trophy-tagline {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--raspberry, #D94F87);
+}
+
+.tier-bronze .trophy-tagline { color: #C87A38; }
+.tier-silver .trophy-tagline { color: #8F9FB0; }
+.tier-gold .trophy-tagline { color: #D4A32A; }
+.tier-obsidian .trophy-tagline { color: #00B4D8; }
+.tier-legendary .trophy-tagline { color: #F59E0B; }
+
+.trophy-desc {
+    margin: 0.3rem 0 0.6rem;
+    font-size: 0.78rem;
+    color: var(--muted, #6B7280);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.trophy-footer {
+    width: 100%;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    margin-bottom: 0.7rem;
+}
+
+:root[data-theme="dark"] .trophy-footer {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.trophy-earned-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--raspberry, #D94F87);
+}
+
+.tier-gold .trophy-earned-stamp { color: #D4A32A; }
+.tier-legendary .trophy-earned-stamp { color: #E5B22A; }
+
+.trophy-earned-stamp i {
+    width: 14px;
+    height: 14px;
+}
+
+.trophy-progress-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.trophy-mini-progress {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+:root[data-theme="dark"] .trophy-mini-progress {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.trophy-mini-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--raspberry, #D94F87);
+}
+
+.tier-bronze .trophy-mini-fill { background: #C87A38; }
+.tier-silver .trophy-mini-fill { background: #A4B5C6; }
+.tier-gold .trophy-mini-fill { background: #D4A32A; }
+.tier-obsidian .trophy-mini-fill { background: #00F0FF; }
+.tier-legendary .trophy-mini-fill { background: linear-gradient(90deg, #FFD700, #EC4899); }
+
+.trophy-progress-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted, #6B7280);
+}
+
+.trophy-inspect-btn {
+    width: 100%;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--radius-sm, 10px);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.trophy-inspect-btn i {
+    width: 13px;
+    height: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive 3D Medal Inspection & Unlock Modal
+   -------------------------------------------------------------------------- */
+.badge-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(10, 12, 18, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+}
+
+.badge-modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.badge-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    padding: 2.2rem;
+    border-radius: var(--radius-lg, 28px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: var(--card-bg, rgba(255, 255, 255, 0.9));
+    box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.4), var(--glass-inner-bevel);
+    transform: scale(0.92) translateY(20px);
+    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+}
+
+.badge-modal-backdrop.is-open .badge-modal-card {
+    transform: scale(1) translateY(0);
+}
+
+.badge-modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--fg, #111827);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 200ms ease, transform 200ms ease;
+    z-index: 10;
+}
+
+:root[data-theme="dark"] .badge-modal-close {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.badge-modal-close:hover {
+    background: rgba(217, 79, 135, 0.15);
+    color: var(--raspberry);
+    transform: scale(1.08);
+}
+
+.badge-modal-close i {
+    width: 18px;
+    height: 18px;
+}
+
+.badge-modal-showcase {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 2rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 650px) {
+    .badge-modal-showcase {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+.badge-modal-stage {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+}
+
+.badge-modal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35));
+    transition: transform 200ms ease;
+    transform: rotateX(var(--m-tilt-x, 0deg)) rotateY(var(--m-tilt-y, 0deg));
+    z-index: 3;
+}
+
+/* Modal Shockwave and Radiant Rays for Unlock Sequence */
+.badge-modal-shockwave {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #FFD700;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.badge-modal-shockwave.animating {
+    animation: modal-shockwave-expand 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes modal-shockwave-expand {
+    0% { transform: scale(0.6); opacity: 0.9; border-width: 8px; }
+    50% { opacity: 0.6; }
+    100% { transform: scale(3.5); opacity: 0; border-width: 1px; }
+}
+
+.badge-modal-rays {
+    position: absolute;
+    inset: -30%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.35) 0%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.badge-modal-rays.animating {
+    animation: modal-rays-pulse 2s ease-out forwards;
+}
+
+@keyframes modal-rays-pulse {
+    0% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    30% { opacity: 0.8; transform: scale(1.2) rotate(45deg); }
+    100% { opacity: 0; transform: scale(1.8) rotate(120deg); }
+}
+
+.badge-modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.badge-modal-pill {
+    align-self: flex-start;
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(217, 79, 135, 0.12);
+    color: var(--raspberry, #D94F87);
+}
+
+@media (max-width: 650px) {
+    .badge-modal-pill {
+        align-self: center;
+    }
+}
+
+.badge-modal-title {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--fg, #111827);
+    letter-spacing: -0.02em;
+}
+
+.badge-modal-tagline {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--raspberry, #D94F87);
+}
+
+.badge-modal-desc {
+    margin: 0.4rem 0 0.8rem;
+    font-size: 0.88rem;
+    color: var(--muted, #6B7280);
+    line-height: 1.5;
+}
+
+.badge-modal-stats-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md, 16px);
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    margin-bottom: 0.8rem;
+    text-align: left;
+}
+
+:root[data-theme="dark"] .badge-modal-stats-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.badge-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.stat-meta {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted, #6B7280);
+}
+
+.stat-data {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--fg, #111827);
+}
+
+.badge-modal-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+}
+
+@media (max-width: 650px) {
+    .badge-modal-actions {
+        justify-content: center;
+    }
+}
+
+.badge-particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* --------------------------------------------------------------------------
+   Unlock Animation Celebratory Keyframes
+   -------------------------------------------------------------------------- */
+.badge-modal-img.is-unlocking {
+    animation: badge-unlock-pop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes badge-unlock-pop {
+    0% { transform: scale(0.8) rotate(-8deg); filter: brightness(1); }
+    40% { transform: scale(1.22) rotate(4deg); filter: brightness(1.5) drop-shadow(0 0 35px #FFD700); }
+    70% { transform: scale(0.96) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); filter: brightness(1) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35)); }
+}
+
+/* 500-Day Grand Legendary Coronation Animation */
+.badge-modal-card.is-legendary-unlock {
+    animation: legendary-coronation-flash 1.6s ease forwards;
+}
+
+@keyframes legendary-coronation-flash {
+    0% { box-shadow: 0 0 0 rgba(255, 215, 0, 0); }
+    30% { box-shadow: 0 0 80px rgba(255, 215, 0, 0.75), 0 0 120px rgba(236, 72, 153, 0.5); }
+    100% { box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.4); }
+}
+
+/* Dark Theme Specific Polishing */
+:root[data-theme="dark"] .next-milestone-banner {
+    background: rgba(22, 27, 34, 0.75);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .streak-trophy-card {
+    background: rgba(22, 27, 34, 0.72);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .badge-modal-card {
+    background: rgba(18, 22, 30, 0.95);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+    .trophy-emblem-stage,
+    .streak-trophy-card.is-legendary::before,
+    .trophy-shimmer-sweep,
+    .badge-modal-shockwave.animating,
+    .badge-modal-rays.animating,
+    .badge-modal-img.is-unlocking {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* Backward compatibility aliases */
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+.streak-badge { display: flex; flex-direction: column; align-items: center; }
+
+
+/* Targets the rendered <svg> lucide.createIcons() swaps the <i
+   data-lucide="flame"> for (it replaces the element outright, see
+   replaceElement in lucide's own source -- an "i" selector here never
+   matches post-swap). That mismatch was quietly dead code: with the flame
+   never actually pulled out of grid flow, the ring fell back to its two
+   children (flame, count) just auto-centering as two ordinary grid rows,
+   leaving a much bigger gap between them than .hero-streak-count's own
+   `margin-top: 1px` was ever meant to leave. Fixing the selector restores
+   both the intended tight spacing and the flame's fill/stroke colors
+   (also silently never applied before). */
+.hero-streak-ring svg {
     position: absolute;
     top: 18px;
     width: 22px;
@@ -5107,12 +6284,12 @@ select {
     fill: var(--candy-pink);
 }
 
-.hero-streak-ring.is-risk i {
+.hero-streak-ring.is-risk svg {
     stroke: var(--berry);
     fill: var(--rose-soft);
 }
 
-.hero-streak-ring.is-cold i {
+.hero-streak-ring.is-cold svg {
     stroke: var(--muted);
     fill: none;
 }
@@ -5201,7 +6378,7 @@ select {
     z-index: -1;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), rgb(from var(--raspberry) r g b / 0.16), rgb(from var(--candy-pink) r g b / 0.1) 50%, transparent 72%);
+    background: radial-gradient(circle calc(160px * var(--fx-glow-size, 100) / 100) at var(--mx, 50%) var(--my, 50%), rgb(from var(--raspberry) r g b / 0.16), rgb(from var(--candy-pink) r g b / 0.1) 50%, transparent 72%);
     transition: opacity 320ms ease;
 }
 
@@ -5211,7 +6388,7 @@ select {
 .card:focus-visible::before,
 .stat-card:hover::before,
 .stat-card:focus-visible::before {
-    opacity: 1;
+    opacity: calc(var(--fx-glow-brightness, 100) / 100);
 }
 
 .card:hover,
@@ -5231,6 +6408,57 @@ select {
         0 18px 42px -6px rgba(0, 0, 0, 0.95),
         0 0 28px rgb(from var(--raspberry) r g b / 0.55),
         var(--glass-inner-bevel);
+}
+
+/* Cursor Effects picker + customize panel (Settings) -- the cursor-tracked
+   glow, lift and ripple elsewhere on cards fought with trying to click
+   precisely among the small effect swatches, so this card opts out of all
+   of it (both light and dark mode) and just sits still. */
+.card.cursor-settings-card:hover,
+.card.cursor-settings-card:focus-visible,
+:root[data-theme="dark"] .card.cursor-settings-card:hover {
+    --card-lift: 0px;
+    border-color: transparent;
+    box-shadow: var(--glass-shadow), var(--glass-inner-bevel);
+}
+
+.card.cursor-settings-card:hover::before,
+.card.cursor-settings-card:focus-visible::before {
+    opacity: 0;
+}
+
+/* Settings -> Interface Effects: global "Cursor Glow" off switch. Resets
+   every element the glow applies to (card/stat-card's hover-revealed
+   ::before wash, liquid-glass/btn-primary's ::after sheen boost, and the
+   lift+border+box-shadow hover state) back to its resting, non-hover
+   look -- hero-streak-ring is deliberately left out of the ::after reset
+   since that one was never cursor-tracked to begin with, just a static
+   decorative highlight sharing the same base rule. The [data-theme="dark"]
+   duplicates exist purely to out-specificity the dark-mode hover overrides
+   further up (same trick as the cursor-settings-card exclusion above). */
+:root[data-fx-glow="off"] .card:hover::before,
+:root[data-fx-glow="off"] .card:focus-visible::before,
+:root[data-fx-glow="off"] .stat-card:hover::before,
+:root[data-fx-glow="off"] .stat-card:focus-visible::before,
+:root[data-fx-glow="off"] .btn-secondary:hover::before,
+:root[data-fx-glow="off"] .btn-secondary:focus-visible::before {
+    opacity: 0;
+}
+
+:root[data-fx-glow="off"] .liquid-glass:hover::after,
+:root[data-fx-glow="off"] .liquid-glass:focus-visible::after,
+:root[data-fx-glow="off"] .btn-primary:hover::after,
+:root[data-fx-glow="off"] .btn-primary:focus-visible::after {
+    opacity: 0.78;
+}
+
+:root[data-fx-glow="off"] .card:hover,
+:root[data-fx-glow="off"] .stat-card:hover,
+:root[data-fx-glow="off"][data-theme="dark"] .card:hover,
+:root[data-fx-glow="off"][data-theme="dark"] .stat-card:hover {
+    --card-lift: 0px;
+    border-color: transparent;
+    box-shadow: var(--glass-shadow), var(--glass-inner-bevel);
 }
 
 .stat-value {
@@ -5750,6 +6978,16 @@ summary:focus-visible {
     border: 1px solid rgb(from var(--raspberry) r g b / 0.45);
 }
 
+.mock-test-progress-note {
+    text-align: right;
+}
+
+.mock-test-answered-count {
+    font-weight: 650;
+    font-size: 0.95rem;
+    color: var(--heading);
+}
+
 /* --------------------------------------------------------------------------
    12. Special Form Controls, Inputs, Checkboxes & Selects
    -------------------------------------------------------------------------- */
@@ -6144,6 +7382,124 @@ input[type="checkbox"]:checked::before {
     margin-top: 1rem;
 }
 
+.try-box-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+}
+
+.try-box-status {
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+.try-box-feedback {
+    margin-top: 0.75rem;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border-b);
+}
+
+.try-verdict {
+    display: inline-block;
+    font-weight: 700;
+}
+
+.try-verdict-correct {
+    color: var(--aqua-text);
+}
+
+.try-verdict-partial {
+    color: var(--warn-text);
+}
+
+.try-verdict-incorrect {
+    color: var(--rose-text);
+}
+
+.try-hint-prompt {
+    margin-top: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-radius: 12px;
+    background: var(--glass-bg);
+    border: 1px dashed var(--glass-border-b);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.try-hint-prompt-text {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.try-hint-prompt-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.try-hint-box {
+    margin-top: 0.75rem;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--warn-text);
+}
+
+.try-hint-label {
+    display: block;
+    font-weight: 700;
+    color: var(--warn-text);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* ---- MCQ options (custom_paper_redo.html) ---- */
+.mcq-option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+.mcq-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border-b);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.mcq-option:hover {
+    border-color: var(--raspberry, #D94F87);
+}
+
+.mcq-option input[type="radio"] {
+    margin-top: 0.15rem;
+    accent-color: var(--raspberry, #D94F87);
+    flex-shrink: 0;
+}
+
+.mcq-option.is-correct {
+    border-color: var(--aqua-text);
+}
+
+.mcq-option.is-incorrect-pick {
+    border-color: var(--rose-text);
+}
+
 /* Timeline */
 .timeline {
     list-style: none;
@@ -6190,6 +7546,60 @@ input[type="checkbox"]:checked::before {
 .timeline-item.is-today {
     border-color: var(--raspberry);
     box-shadow: 0 0 20px rgb(from var(--raspberry) r g b / 0.35), var(--glass-inner-bevel);
+}
+
+/* ---- Saved study plans (plan.html / history_plans.html) ---- */
+.plan-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.plan-progress-header {
+    margin-bottom: 1.2rem;
+}
+
+.plan-mini-progress {
+    flex: 1 1 auto;
+    height: 8px;
+}
+
+.plan-day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.plan-day-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.plan-day-check input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--raspberry, #D94F87);
+    cursor: pointer;
+}
+
+.plan-day-edit-btn {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+}
+
+.plan-day-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 0.5rem;
+}
+
+.plan-day-edit-form .field {
+    gap: 0.3rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -6404,9 +7814,17 @@ input[type="checkbox"]:checked::before {
     z-index: 3;
     border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, var(--ripple-mid) 40%, var(--ripple-outer) 65%, transparent 75%);
+    /* Base colors toned down from the original rgba(255,255,255,0.85)
+       center (that plus full opacity read as a bright flash over text,
+       especially in light mode) -- the overall opacity on top of that is
+       now the Settings -> Interface Effects "Ripple Brightness" slider
+       (--fx-ripple-brightness, a 10-100 percentage set on <html> in
+       base.html; 65 is the same toned-down default as before). Size is the
+       same slider idea: spawnRipple() in app.js reads --fx-ripple-size
+       (50-250%, 100 = unchanged) to scale how big each ripple grows. */
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, var(--ripple-mid) 40%, var(--ripple-outer) 65%, transparent 75%);
     transform: scale(0);
-    opacity: 0.92;
+    opacity: calc(var(--fx-ripple-brightness, 65) / 100);
     animation: liquid-ripple-spread 650ms cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
 }
 
@@ -6659,4 +8077,1109 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 :root[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(45%) sepia(80%) saturate(2500%) hue-rotate(305deg) brightness(95%) contrast(92%);
+}
+
+
+/* ==========================================================================
+   Solvestreak 6-Badge Master Achievement System (Aurum & Emerald Edition)
+   Badges:
+     1. Hello, World! (Common - First Session)
+     2. Early Bird (Common - Morning Champion)
+     3. Knowledge Collector (Rare - Keeper of Knowledge)
+     4. The Procrastinator (Rare - Just in Time!)
+     5. The Chosen One (Legendary - 365 Days of Dedication)
+     6. Prompt Engineer (Epic - AI Resource Architect)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Achievement Summary Bar & Filter System
+   -------------------------------------------------------------------------- */
+.achievement-summary-bar {
+    position: relative;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 2rem;
+    border-radius: var(--radius-lg, 26px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: var(--card-bg, rgba(255, 255, 255, 0.8));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow: hidden;
+    box-shadow: 0 14px 36px -8px rgba(6, 78, 59, 0.12), var(--glass-inner-bevel);
+}
+
+:root[data-theme="dark"] .achievement-summary-bar {
+    border-color: rgba(212, 175, 55, 0.35);
+    background: rgba(18, 24, 28, 0.85);
+    box-shadow: 0 14px 40px -8px rgba(0, 0, 0, 0.5), 0 0 24px rgba(16, 185, 129, 0.15), var(--glass-inner-bevel);
+}
+
+.summary-bar-glow {
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(212, 175, 55, 0.2) 50%, transparent 75%);
+    filter: blur(65px);
+    pointer-events: none;
+}
+
+.summary-bar-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.summary-bar-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 480px;
+}
+
+.summary-badge-pill {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+:root[data-theme="dark"] .summary-badge-pill {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34D399;
+}
+
+.summary-pill-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.summary-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--fg, #111827);
+    letter-spacing: -0.01em;
+}
+
+.summary-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted, #6B7280);
+    line-height: 1.45;
+}
+
+.summary-bar-right {
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.summary-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.summary-pct-label {
+    color: var(--muted, #6B7280);
+}
+
+.summary-pct-val {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #059669;
+    font-family: var(--font-mono, monospace);
+}
+
+:root[data-theme="dark"] .summary-pct-val {
+    color: #34D399;
+}
+
+.summary-progress-track {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+:root[data-theme="dark"] .summary-progress-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.summary-progress-fill {
+    position: relative;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #10B981 0%, #34D399 45%, #F59E0B 80%, #D4AF37 100%);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.6);
+    transition: width 800ms cubic-bezier(0.2, 0.9, 0.4, 1);
+}
+
+.summary-progress-glow {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    filter: blur(3px);
+    opacity: 0.85;
+}
+
+/* Filter Pills */
+.achievement-filter-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme="dark"] .achievement-filter-row {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.filter-pill {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.03);
+    color: var(--muted, #6B7280);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+:root[data-theme="dark"] .filter-pill {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.filter-pill:hover {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.filter-pill.is-active {
+    background: linear-gradient(135deg, #059669, #10B981);
+    color: #FFFFFF;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   The 6 Achievements Grid
+   -------------------------------------------------------------------------- */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.4rem;
+}
+
+@media (max-width: 600px) {
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Achievement Card (Aurum & Emerald 3D Surface)
+   -------------------------------------------------------------------------- */
+.achievement-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.4rem 1.1rem 1.2rem;
+    border-radius: var(--radius-lg, 24px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: var(--card-bg, rgba(255, 255, 255, 0.72));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    overflow: hidden;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    transform: perspective(900px) rotateX(var(--achieve-tilt-x, 0deg)) rotateY(var(--achieve-tilt-y, 0deg));
+    transition: transform 260ms cubic-bezier(0.2, 0.9, 0.4, 1),
+                border-color 220ms ease,
+                box-shadow 260ms ease;
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.08), var(--glass-inner-bevel);
+}
+
+.achievement-card:hover {
+    transform: perspective(900px) translateY(-8px) scale(1.025) rotateX(var(--achieve-tilt-x, 0deg)) rotateY(var(--achieve-tilt-y, 0deg));
+    z-index: 2;
+}
+
+.achievement-card:focus-visible {
+    box-shadow: 0 0 0 3px #10B981, 0 14px 34px rgba(0, 0, 0, 0.25);
+}
+
+/* Match the dark glass surface used by the streak trophy / medal cards,
+   so the 6 achievement cards sit on the same card background as the
+   10/50/100/200/500-day medals instead of staying light in dark mode. */
+:root[data-theme="dark"] .achievement-card {
+    background: rgba(22, 27, 34, 0.72);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Ambient Card Aura Glow */
+.achieve-ambient-glow {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.16;
+    filter: blur(50px);
+    transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.achievement-card:hover .achieve-ambient-glow {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(1.25);
+}
+
+/* Metallic Shimmer Light Sweep */
+.achieve-shimmer-sweep {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 62%
+    );
+    transform: rotate(25deg) translateX(-130%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+
+.achievement-card:hover .achieve-shimmer-sweep {
+    opacity: 1;
+    animation: achieve-sweep 1.2s ease forwards;
+}
+
+@keyframes achieve-sweep {
+    0% { transform: rotate(25deg) translateX(-130%); }
+    100% { transform: rotate(25deg) translateX(130%); }
+}
+
+/* Rarity-Specific Visual Identity */
+/* 1. Common: Champagne Gold & Emerald */
+.achievement-card.rarity-common .achieve-ambient-glow { background: #D4AF37; }
+.achievement-card.rarity-common.is-earned {
+    border-color: rgba(212, 175, 55, 0.5);
+    box-shadow: 0 12px 30px -8px rgba(212, 175, 55, 0.2), var(--glass-inner-bevel);
+}
+.achievement-card.rarity-common.is-earned:hover {
+    border-color: #FFF5C2;
+    box-shadow: 0 18px 42px -6px rgba(212, 175, 55, 0.38), 0 0 24px rgba(16, 185, 129, 0.25), var(--glass-inner-bevel);
+}
+
+/* 2. Rare: Sterling Silver & Midnight Emerald */
+.achievement-card.rarity-rare .achieve-ambient-glow { background: #10B981; }
+.achievement-card.rarity-rare.is-earned {
+    border-color: rgba(148, 163, 184, 0.6);
+    box-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.22), var(--glass-inner-bevel);
+}
+.achievement-card.rarity-rare.is-earned:hover {
+    border-color: #FFFFFF;
+    box-shadow: 0 18px 42px -6px rgba(148, 163, 184, 0.45), 0 0 26px rgba(16, 185, 129, 0.35), var(--glass-inner-bevel);
+}
+
+/* 3. Epic: Holographic Prismatic Gold & Quantum Emerald */
+.achievement-card.rarity-epic .achieve-ambient-glow {
+    background: radial-gradient(circle, #34D399 0%, #F59E0B 50%, #00F0FF 80%);
+}
+.achievement-card.rarity-epic.is-earned {
+    border-color: rgba(52, 211, 153, 0.6);
+    box-shadow: 0 12px 32px -8px rgba(52, 211, 153, 0.28), var(--glass-inner-bevel);
+}
+.achievement-card.rarity-epic.is-earned:hover {
+    border-color: #A7F3D0;
+    box-shadow: 0 18px 44px -6px rgba(52, 211, 153, 0.5), 0 0 28px rgba(245, 158, 11, 0.35), var(--glass-inner-bevel);
+}
+
+/* 4. Legendary: Obsidian & 24K Radiant Gold Crest (Supreme Prestige) */
+.achievement-card.rarity-legendary .achieve-ambient-glow {
+    background: radial-gradient(circle, #FFD700 0%, #D4AF37 40%, #B45309 80%);
+}
+.achievement-card.rarity-legendary.is-earned {
+    border-color: rgba(255, 215, 0, 0.75);
+    box-shadow: 0 14px 38px -6px rgba(255, 215, 0, 0.35), 0 0 22px rgba(16, 185, 129, 0.2), var(--glass-inner-bevel);
+}
+.achievement-card.rarity-legendary.is-earned:hover {
+    border-color: #FFFFFF;
+    box-shadow: 0 22px 52px -4px rgba(255, 215, 0, 0.6), 0 0 36px rgba(245, 158, 11, 0.45), var(--glass-inner-bevel);
+}
+
+/* Animated Radiant Halo Border for Legendary */
+.achievement-card.rarity-legendary::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, #FFD700, #34D399, #FFF5C2, #D4AF37, #FFD700);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: legendary-halo-shift 7s linear infinite;
+}
+
+@keyframes legendary-halo-shift {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Locked Card Styling */
+.achievement-card.is-locked {
+    opacity: 0.8;
+}
+
+.achievement-card.is-locked .achieve-emblem-img {
+    filter: grayscale(0.85) contrast(0.92) brightness(0.7);
+    transition: filter 300ms ease, transform 300ms ease;
+}
+
+.achievement-card.is-locked:hover .achieve-emblem-img {
+    filter: grayscale(0.4) contrast(0.98) brightness(0.88);
+}
+
+/* --------------------------------------------------------------------------
+   Card Header: Rarity & Status Pills
+   -------------------------------------------------------------------------- */
+.achieve-card-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    position: relative;
+    z-index: 1;
+}
+
+.achieve-rarity-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.achieve-rarity-pill.rarity-common {
+    background: rgba(212, 175, 55, 0.14);
+    color: #9C771C;
+    border-color: rgba(212, 175, 55, 0.3);
+}
+:root[data-theme="dark"] .achieve-rarity-pill.rarity-common {
+    color: #F5D77F;
+}
+
+.achieve-rarity-pill.rarity-rare {
+    background: rgba(148, 163, 184, 0.16);
+    color: #475569;
+    border-color: rgba(148, 163, 184, 0.35);
+}
+:root[data-theme="dark"] .achieve-rarity-pill.rarity-rare {
+    color: #CBD5E1;
+}
+
+.achieve-rarity-pill.rarity-epic {
+    background: rgba(16, 185, 129, 0.14);
+    color: #059669;
+    border-color: rgba(16, 185, 129, 0.35);
+}
+:root[data-theme="dark"] .achieve-rarity-pill.rarity-epic {
+    color: #34D399;
+}
+
+.achieve-rarity-pill.rarity-legendary {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(212, 175, 55, 0.3));
+    color: #B45309;
+    border-color: rgba(255, 215, 0, 0.45);
+}
+:root[data-theme="dark"] .achieve-rarity-pill.rarity-legendary {
+    color: #FDE047;
+}
+
+.achieve-rarity-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+.rarity-common .achieve-rarity-dot { background: #D4AF37; box-shadow: 0 0 6px #F5D77F; }
+.rarity-rare .achieve-rarity-dot { background: #94A3B8; box-shadow: 0 0 6px #CBD5E1; }
+.rarity-epic .achieve-rarity-dot { background: #10B981; box-shadow: 0 0 6px #34D399; }
+.rarity-legendary .achieve-rarity-dot { background: #FFD700; box-shadow: 0 0 8px #FFD700; }
+
+.achieve-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+}
+
+.achieve-status-pill.is-earned {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+:root[data-theme="dark"] .achieve-status-pill.is-earned {
+    color: #34D399;
+}
+
+.achieve-status-pill.is-locked {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--muted, #9CA3AF);
+}
+:root[data-theme="dark"] .achieve-status-pill.is-locked {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   3D Emblem Stage & Floating Motion
+   -------------------------------------------------------------------------- */
+.achieve-emblem-stage {
+    position: relative;
+    width: 146px;
+    height: 146px;
+    margin: 0.4rem 0 1rem;
+    display: grid;
+    place-items: center;
+    animation: achieve-floating 4.5s ease-in-out infinite;
+}
+
+@keyframes achieve-floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+.achieve-emblem-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.achieve-emblem-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.achievement-card:hover .achieve-emblem-img {
+    transform: scale(1.08);
+}
+
+.achieve-lock-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.achieve-lock-orb {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 250ms ease, background 250ms ease;
+}
+
+.achievement-card:hover .achieve-lock-orb {
+    transform: scale(1.12);
+    background: rgba(17, 24, 39, 0.9);
+}
+
+.achieve-lock-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Card Body & Typography
+   -------------------------------------------------------------------------- */
+.achieve-card-body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.achieve-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--fg, #111827);
+    letter-spacing: -0.01em;
+}
+
+.achieve-subtitle {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #059669;
+}
+:root[data-theme="dark"] .achieve-subtitle {
+    color: #34D399;
+}
+
+.rarity-common .achieve-subtitle { color: #D4AF37; }
+.rarity-rare .achieve-subtitle { color: #10B981; }
+.rarity-epic .achieve-subtitle { color: #059669; }
+.rarity-legendary .achieve-subtitle { color: #E5B22A; }
+
+.achieve-desc {
+    margin: 0.3rem 0 0.6rem;
+    font-size: 0.78rem;
+    color: var(--muted, #6B7280);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.achieve-card-footer {
+    width: 100%;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    margin-bottom: 0.7rem;
+}
+
+:root[data-theme="dark"] .achieve-card-footer {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.achieve-earned-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #059669;
+}
+
+:root[data-theme="dark"] .achieve-earned-stamp {
+    color: #34D399;
+}
+
+.achieve-earned-stamp i {
+    width: 14px;
+    height: 14px;
+}
+
+.achieve-progress-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.achieve-progress-bar {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+:root[data-theme="dark"] .achieve-progress-bar {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.achieve-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #10B981, #D4AF37);
+}
+
+.achieve-progress-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted, #6B7280);
+}
+
+.achieve-inspect-btn {
+    width: 100%;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--radius-sm, 10px);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.achieve-inspect-btn i {
+    width: 13px;
+    height: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   Achievement Detail & 3D Unlock Modal
+   -------------------------------------------------------------------------- */
+.achievement-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1010;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(6, 12, 10, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+}
+
+.achievement-modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.achievement-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    padding: 2.2rem;
+    border-radius: var(--radius-lg, 28px);
+    border: 1.5px solid rgba(212, 175, 55, 0.35);
+    background: var(--card-bg, rgba(255, 255, 255, 0.92));
+    box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.45), 0 0 30px rgba(16, 185, 129, 0.2), var(--glass-inner-bevel);
+    transform: scale(0.92) translateY(20px);
+    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+}
+
+:root[data-theme="dark"] .achievement-modal-card {
+    background: rgba(14, 20, 18, 0.95);
+    border-color: rgba(212, 175, 55, 0.4);
+}
+
+.achievement-modal-backdrop.is-open .achievement-modal-card {
+    transform: scale(1) translateY(0);
+}
+
+.achievement-modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--fg, #111827);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 200ms ease, transform 200ms ease;
+    z-index: 10;
+}
+
+:root[data-theme="dark"] .achievement-modal-close {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.achievement-modal-close:hover {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10B981;
+    transform: scale(1.08);
+}
+
+.achievement-modal-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 2rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 650px) {
+    .achievement-modal-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+.achievement-modal-stage {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+}
+
+.modal-achieve-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35));
+    transition: transform 200ms ease;
+    transform: rotateX(var(--achieve-m-x, 0deg)) rotateY(var(--achieve-m-y, 0deg));
+    z-index: 3;
+}
+
+.modal-shockwave-ring {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #FFD700;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.modal-shockwave-ring.animating {
+    animation: achieve-shockwave 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes achieve-shockwave {
+    0% { transform: scale(0.6); opacity: 0.9; border-width: 8px; }
+    50% { opacity: 0.6; }
+    100% { transform: scale(3.5); opacity: 0; border-width: 1px; }
+}
+
+.modal-celestial-rays {
+    position: absolute;
+    inset: -30%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.35) 0%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.modal-celestial-rays.animating {
+    animation: achieve-rays 2s ease-out forwards;
+}
+
+@keyframes achieve-rays {
+    0% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    30% { opacity: 0.85; transform: scale(1.2) rotate(45deg); }
+    100% { opacity: 0; transform: scale(1.8) rotate(120deg); }
+}
+
+.achievement-modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.modal-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+@media (max-width: 650px) {
+    .modal-meta-row {
+        justify-content: center;
+    }
+}
+
+.modal-achieve-title {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--fg, #111827);
+    letter-spacing: -0.02em;
+}
+
+.modal-achieve-subtitle {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #059669;
+}
+:root[data-theme="dark"] .modal-achieve-subtitle {
+    color: #34D399;
+}
+
+.modal-achieve-desc {
+    margin: 0.3rem 0 0.6rem;
+    font-size: 0.88rem;
+    color: var(--muted, #6B7280);
+    line-height: 1.5;
+}
+
+.modal-stats-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md, 16px);
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    margin-bottom: 0.6rem;
+    text-align: left;
+}
+
+:root[data-theme="dark"] .modal-stats-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.modal-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.8rem;
+}
+
+.stat-name {
+    color: var(--muted, #6B7280);
+    font-weight: 600;
+}
+
+.stat-val {
+    font-weight: 800;
+    color: var(--fg, #111827);
+}
+
+.modal-animation-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: var(--radius-sm, 10px);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    font-size: 0.76rem;
+    color: #059669;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+}
+
+:root[data-theme="dark"] .modal-animation-hint {
+    color: #6EE7B7;
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.hint-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.achievement-modal-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+@media (max-width: 650px) {
+    .achievement-modal-actions {
+        justify-content: center;
+    }
+}
+
+.achievement-particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* --------------------------------------------------------------------------
+   Unlock Animation Keyframes
+   -------------------------------------------------------------------------- */
+.modal-achieve-img.is-unlocking {
+    animation: achieve-pop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes achieve-pop {
+    0% { transform: scale(0.8) rotate(-6deg); filter: brightness(1); }
+    40% { transform: scale(1.22) rotate(4deg); filter: brightness(1.4) drop-shadow(0 0 35px #FFD700); }
+    70% { transform: scale(0.96) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); filter: brightness(1) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35)); }
+}
+
+/* Legendary 365-Day Coronation Flash */
+.achievement-modal-card.is-legendary-coronation {
+    animation: legendary-coronation-flash 1.8s ease forwards;
+}
+
+@keyframes legendary-coronation-flash {
+    0% { box-shadow: 0 0 0 rgba(255, 215, 0, 0); }
+    30% { box-shadow: 0 0 80px rgba(255, 215, 0, 0.8), 0 0 120px rgba(16, 185, 129, 0.5); }
+    100% { box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.45); }
+}
+
+/* --------------------------------------------------------------------------
+   Floating Unlock Toast Notification
+   -------------------------------------------------------------------------- */
+.achievement-toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 1050;
+    max-width: 380px;
+    transform: translateY(-50px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms ease;
+}
+
+.achievement-toast.is-showing {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.toast-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-md, 18px);
+    border: 1.5px solid rgba(212, 175, 55, 0.4);
+    background: var(--card-bg, rgba(255, 255, 255, 0.95));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 18px 45px -8px rgba(0, 0, 0, 0.35), 0 0 20px rgba(16, 185, 129, 0.25);
+}
+
+:root[data-theme="dark"] .toast-card {
+    background: rgba(14, 20, 18, 0.96);
+    border-color: rgba(212, 175, 55, 0.5);
+}
+
+.toast-emblem {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.toast-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.toast-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #D4AF37;
+}
+
+.toast-eyebrow i {
+    width: 11px;
+    height: 11px;
+}
+
+.toast-title {
+    margin: 0.1rem 0 0.1rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--fg, #111827);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toast-sub {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #059669;
+    font-weight: 600;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: var(--muted, #6B7280);
+    cursor: pointer;
+    padding: 0.2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transition: color 200ms ease;
+}
+
+.toast-close:hover {
+    color: var(--fg, #111827);
+}
+
+.toast-close i {
+    width: 16px;
+    height: 16px;
 }

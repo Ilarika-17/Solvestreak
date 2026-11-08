@@ -100,6 +100,21 @@
     </article>
 </section>
 
+{% if user_badges %}
+<section id="streak-badges" style="margin-top: 2rem;">
+    <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem;">
+        <div>
+            <h3 style="margin: 0 0 0.25rem;">Streak Milestone Achievements</h3>
+            <p class="muted" style="margin: 0;">Permanent collectible medals unlocked at consecutive study and practice milestones.</p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="{{ url_for('badges') }}">
+            <i data-lucide="trophy"></i> Open Achievement Gallery
+        </a>
+    </div>
+    {% include "_next_milestone_banner.html" %}
+</section>
+{% endif %}
+
 {% if weak_topics %}
 <section id="focus-areas">
     <div class="section-head">
@@ -153,9 +168,9 @@
 {% else %}
 <div class="empty-state card">
     <i data-lucide="inbox"></i>
-    {% if leetcode_username_missing %}
-    <h3>Add your LeetCode username to get started.</h3>
-    <p class="muted">Solvestreak reads your LeetCode profile to find your weak topics. Add your username in Settings.</p>
+    {% if no_coding_profile_connected %}
+    <h3>Connect LeetCode or GeeksforGeeks to get started.</h3>
+    <p class="muted">Solvestreak reads your coding profile(s) to find your weak topics. Add a username for either one (or both) in Settings.</p>
     <a class="btn btn-primary" href="/settings">Go to Settings <i data-lucide="arrow-right"></i></a>
     {% else %}
     <h3>No weak topics detected yet.</h3>

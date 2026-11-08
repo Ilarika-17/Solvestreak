@@ -30,6 +30,12 @@
         </div>
         <p class="muted">{{ paper.created_at }}</p>
         <div class="cta-row">
+            {% if paper.has_redo %}
+            <a class="btn btn-secondary btn-sm" href="{{ url_for('redo_history_custom_paper', paper_id=paper.id) }}">
+                <i data-lucide="rotate-ccw"></i>
+                Redo
+            </a>
+            {% endif %}
             <a class="btn btn-primary btn-sm" href="/history/custom-papers/pdf/{{ paper.id }}">
                 <i data-lucide="download"></i>
                 Download PDF

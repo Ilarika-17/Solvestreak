@@ -14,6 +14,7 @@
 
 {% block content %}
 {% set items = solutions.solutions if solutions and solutions.solutions else [] %}
+{% if run_id %}<div hidden data-focus-run-id="{{ run_id }}" data-focus-page="solutions"></div>{% endif %}
 
 {% if items %}
 <div class="stack">

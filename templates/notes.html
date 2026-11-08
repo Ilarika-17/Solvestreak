@@ -20,6 +20,7 @@
 
 {% block content %}
 {% set note_list = notes.notes if notes and notes.notes else [] %}
+{% if run_id %}<div hidden data-focus-run-id="{{ run_id }}" data-focus-page="notes"></div>{% endif %}
 
 <div id="notes-normal-view">
 {% if note_list %}

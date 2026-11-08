@@ -13,13 +13,14 @@
             try {
                 // Mirrors base.html's theme/palette logic so the sign-in
                 // page matches whatever the person last picked (falling
-                // back to the same app-wide Blue Moon dark default) instead
-                // of always showing the original light Liquid Rosé theme.
+                // back to the same app-wide Electric Grape dark default)
+                // instead of always showing the original light Liquid Rosé
+                // theme.
                 var saved = localStorage.getItem('solvestreak-theme');
                 document.documentElement.setAttribute('data-theme', saved || 'dark');
 
                 var savedPalette = localStorage.getItem('solvestreak-palette');
-                var paletteToApply = savedPalette || 'blue-moon';
+                var paletteToApply = savedPalette || 'electric-grape';
                 if (paletteToApply !== 'classic') {
                     document.documentElement.setAttribute('data-palette', paletteToApply);
                 }

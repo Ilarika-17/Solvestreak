@@ -1,0 +1,59 @@
+{#- Next-milestone progress banner, split out of _badge_grid.html so the
+   dashboard can show just this teaser (behind "Open Trophy Hall") without
+   also rendering the full 5-medal grid + inspection modal -- those stay on
+   the dedicated /badges page via _badge_grid.html, which now includes this
+   same partial at its top so nothing duplicates or drifts apart. -#}
+{% set current_streak = user_streak.current if user_streak else 0 %}
+{% set longest_streak = user_streak.longest if user_streak else 0 %}
+
+<!-- Next Milestone Progress Tracker Banner -->
+{% if next_milestone %}
+<div class="card next-milestone-banner tier-{{ next_milestone.tier }}" role="region" aria-label="Next streak milestone progress">
+    <div class="next-milestone-glow" aria-hidden="true"></div>
+    <div class="next-milestone-content">
+        <div class="next-milestone-header">
+            <div class="next-milestone-badge-pill">
+                <i data-lucide="target" class="pill-icon"></i>
+                <span>NEXT MILESTONE</span>
+            </div>
+            <div class="next-milestone-days-left">
+                <strong>{{ next_milestone.days_to_go }}</strong> day{{ "s" if next_milestone.days_to_go != 1 else "" }} to unlock
+            </div>
+        </div>
+
+        <div class="next-milestone-main">
+            <div class="next-milestone-emblem-mini" aria-hidden="true">
+                <img src="{{ url_for('static', filename='badges/badge-' ~ next_milestone.days ~ '.svg') }}" alt="{{ next_milestone.title }} emblem">
+            </div>
+            <div class="next-milestone-text">
+                <h4 class="next-milestone-title">{{ next_milestone.days }} Days – {{ next_milestone.title }}</h4>
+                <p class="next-milestone-tagline">{{ next_milestone.tagline }} &bull; {{ next_milestone.description }}</p>
+            </div>
+        </div>
+
+        <div class="next-milestone-progress-wrap">
+            <div class="next-milestone-progress-bar" role="progressbar" aria-valuenow="{{ next_milestone.progress_percent }}" aria-valuemin="0" aria-valuemax="100">
+                <div class="next-milestone-progress-fill" style="width: {{ [next_milestone.progress_percent, 4]|max }}%;">
+                    <span class="progress-glow-head"></span>
+                </div>
+            </div>
+            <div class="next-milestone-progress-stats">
+                <span class="progress-streak-count">{{ current_streak }} / {{ next_milestone.days }} days achieved</span>
+                <span class="progress-streak-pct">{{ next_milestone.progress_percent }}%</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card next-milestone-banner tier-legendary is-complete" role="region" aria-label="Milestone completion">
+    <div class="next-milestone-glow" aria-hidden="true"></div>
+    <div class="next-milestone-content" style="text-align: center; padding: 0.5rem 0;">
+        <div class="next-milestone-badge-pill" style="display: inline-flex; margin-bottom: 0.5rem;">
+            <i data-lucide="crown" class="pill-icon"></i>
+            <span>GRANDMASTER ACHIEVED</span>
+        </div>
+        <h4 style="margin: 0.2rem 0; font-size: 1.25rem;">All 5 Legendary Streak Badges Unlocked!</h4>
+        <p class="muted" style="margin: 0; font-size: 0.88rem;">You have reached the absolute pinnacle of dedication with a {{ longest_streak }}-day record.</p>
+    </div>
+</div>
+{% endif %}

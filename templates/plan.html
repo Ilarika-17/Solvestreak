@@ -1,16 +1,29 @@
 {% extends "base.html" %}
-{% block title %}Practice Plan · Solvestreak{% endblock %}
-{% block page_title %}Your Practice Plan{% endblock %}
+{% block title %}{{ plan.name }} · Solvestreak{% endblock %}
+{% block page_title %}{{ plan.name }}{% endblock %}
 {% block page_subtitle %}Planner / Day-by-day timeline{% endblock %}
 
 {% block header_actions %}
-<a class="btn btn-secondary btn-sm" href="/deadline">Adjust plan</a>
+<a class="btn btn-secondary btn-sm" href="{{ url_for('history_plans') }}">
+    <i data-lucide="arrow-left"></i>
+    Back to Plans
+</a>
+<a class="btn btn-secondary btn-sm" href="/deadline">Build another plan</a>
 {% endblock %}
 
 {% block content %}
-{% if skeleton %}
-<ol class="timeline">
-    {% for day in skeleton %}
+{% if plan.skeleton %}
+{% set free_days = plan.skeleton|selectattr("status", "equalto", "free")|list %}
+{% set done_count = free_days|selectattr("done")|list|length %}
+<div class="plan-progress-row plan-progress-header">
+    <div class="trophy-mini-progress plan-mini-progress">
+        <div class="trophy-mini-fill" data-plan-progress-fill style="width: {{ ((done_count / free_days|length * 100) if free_days else 0)|round|int }}%;"></div>
+    </div>
+    <span class="trophy-progress-label" data-plan-progress-label>{{ done_count }} / {{ free_days|length }} days done</span>
+</div>
+
+<ol class="timeline" data-plan-id="{{ plan.id }}">
+    {% for day in plan.skeleton %}
     <li class="timeline-item card {% if day.status == 'busy' %}is-busy{% else %}is-free{% endif %}" data-iso-date="{{ day.date }}">
         <div class="timeline-date">
             <span class="dow" data-dow>{{ day.date }}</span>
@@ -23,9 +36,34 @@
             <h3>{{ day.date }}</h3>
             <p class="muted">You have a commitment that day. No practice planned.</p>
             {% else %}
-            <span class="badge badge-success">Free</span>
-            {% if day.topic %}<h3>{{ day.topic }}</h3>{% else %}<h3>Study day</h3>{% endif %}
-            <p>{{ day.task or "Practice session" }}</p>
+            <div class="plan-day-head">
+                <label class="plan-day-check">
+                    <input type="checkbox" data-plan-day-checkbox data-day-date="{{ day.date }}" {% if day.done %}checked{% endif %}>
+                    <span class="badge {% if day.done %}badge-success{% endif %}" data-plan-day-badge>{{ "Done" if day.done else "Free" }}</span>
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm plan-day-edit-btn" data-plan-day-edit-btn data-day-date="{{ day.date }}">
+                    <i data-lucide="pencil"></i>
+                    Edit
+                </button>
+            </div>
+            <div data-plan-day-view>
+                {% if day.topic %}<h3 data-plan-day-topic>{{ day.topic }}</h3>{% else %}<h3 data-plan-day-topic>Study day</h3>{% endif %}
+                <p data-plan-day-task>{{ day.task or "Practice session" }}</p>
+            </div>
+            <form class="plan-day-edit-form" data-plan-day-edit-form data-day-date="{{ day.date }}" hidden>
+                <div class="field">
+                    <label>Topic</label>
+                    <input type="text" data-plan-day-topic-input value="{{ day.topic or '' }}">
+                </div>
+                <div class="field">
+                    <label>Task</label>
+                    <input type="text" data-plan-day-task-input value="{{ day.task or '' }}">
+                </div>
+                <div class="cta-row">
+                    <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-plan-day-cancel-btn>Cancel</button>
+                </div>
+            </form>
             {% endif %}
         </div>
     </li>

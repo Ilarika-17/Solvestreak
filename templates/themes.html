@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+{% block title %}Themes & Effects · Solvestreak{% endblock %}
+{% block page_title %}Themes & Effects{% endblock %}
+{% block page_subtitle %}Colour theme, ambient hover effects and your cursor trail.{% endblock %}
+
+{% block content %}
+{% set palettes = [
+    ("classic", "Liquid Rosé", ["#FFF9FC", "#F8D5E3", "#F29DBD", "#D94F87", "#942D5B"]),
+    ("galaxy", "Galaxy", ["#080D1B", "#17233C", "#4D8DFF", "#54E6E8", "#A77AFF"]),
+    ("sunset-sorbet", "Sunset Sorbet", ["#30202B", "#EF755F", "#FFA66B", "#FFD0B8", "#F4B5C9"]),
+    ("lavender-nebula", "Lavender Nebula", ["#191528", "#7655C9", "#BB8FE8", "#D8BDF5", "#F2C6E3"]),
+    ("electric-grape", "Electric Grape", ["#21152E", "#6426A8", "#9B62FF", "#F05BCB", "#D9B7FF"]),
+    ("mystic-lagoon", "Mystic Lagoon", ["#101B2C", "#102D35", "#087F8C", "#52E5E0", "#B1F1E8"]),
+    ("prisme", "Prismé", ["#35283D", "#CDB9F4", "#BBDCF5", "#AEE8D9", "#F4C5DE"]),
+    ("luminous-grove", "Luminous Grove", ["#07130F", "#064E3B", "#059669", "#A7F3D0", "#F5F8F4"]),
+    ("vanilla-luxe", "Vanilla Luxe", ["#FFFBF3", "#F3E6D0", "#D9B98A", "#B9803F", "#2E2016"]),
+    ("obsidian-gold", "Obsidian Gold", ["#0D0C0A", "#3A3A3C", "#8C6A1E", "#B8912F", "#F6ECD2"]),
+    ("buttercup-daydream", "Buttercup Daydream", ["#FFFFFF", "#FFF6DC", "#FFD9B3", "#F5D879", "#D9A441"]),
+    ("crema-luxe", "Crema Luxe", ["#F8F5EF", "#F0EAE0", "#E5D2BB", "#98704D", "#120D0A"]),
+    ("plum-majesty", "Plum Majesty", ["#F8F3F6", "#F0E7ED", "#D5B7C7", "#85546F", "#130D14"]),
+    ("blue-moon", "Blue Moon", ["#F2F4F9", "#E8ECF4", "#BCC5DC", "#7388B5", "#0C1020"]),
+    ("moonstone-garden", "Moonstone Garden", ["#F4F5ED", "#E9EDDF", "#BCC6A8", "#687B55", "#0C120D"]),
+    ("coral-serenade", "Coral Serenade", ["#FFF5EF", "#FCEAE1", "#F6C6B5", "#E58F7C", "#1B1212"]),
+    ("citrus-reverie", "Citrus Reverie", ["#FBF8E9", "#F4F0D9", "#E9D991", "#A3A978", "#14170F"]),
+    ("pistachio", "Pistachio", ["#F0EFE7", "#F4EED9", "#C7BB8B", "#56714A", "#1C1E1F"]),
+] %}
+
+<div class="settings-layout">
+    <div class="settings-col-main">
+        <section class="card form-card">
+            <div class="field">
+                <label>Colour theme</label>
+                <p class="helper" style="margin-top: 0.3rem; margin-bottom: 0.25rem;">
+                    Pick the palette Solvestreak uses -- applies instantly and works with both light and dark mode. "{{ palettes[0][1] }}" is the original theme.
+                </p>
+            </div>
+            <div class="theme-swatch-grid">
+                {% for value, name, colors in palettes %}
+                <button type="button" class="theme-swatch" data-palette-option="{{ value }}" aria-pressed="{{ 'true' if value == (current_user.palette or 'electric-grape') else 'false' }}">
+                    <span class="theme-swatch-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                    <span class="theme-swatch-preview" aria-hidden="true">
+                        {% for c in colors %}<span style="background: {{ c }};"></span>{% endfor %}
+                    </span>
+                    <span class="theme-swatch-name">{{ name }}</span>
+                </button>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <div class="settings-col-side">
+        {% set fx_glow = current_user.fx_glow or 'on' %}
+        {% set fx_tilt = current_user.fx_tilt or 'on' %}
+        {% set fx_ripple = current_user.fx_ripple or 'on' %}
+        {% set fx_ripple_brightness = current_user.fx_ripple_brightness or 30 %}
+        {% set fx_ripple_size = current_user.fx_ripple_size or 60 %}
+        {% set fx_glow_brightness = current_user.fx_glow_brightness or 60 %}
+        {% set fx_glow_size = current_user.fx_glow_size or 90 %}
+        <section class="card form-card">
+            <div class="field">
+                <label>Interface Effects</label>
+                <p class="helper" style="margin-top: 0.3rem; margin-bottom: 0.25rem;">
+                    Control the ambient hover glow, cursor-tilt and ripple shared by dock items, cards and buttons throughout the app.
+                </p>
+            </div>
+
+    <div class="fx-toggle-row">
+        <div class="fx-toggle-info">
+            <span class="fx-toggle-label-text">Cursor Glow</span>
+            <span class="helper">Soft light that follows your cursor over cards, buttons and the dock nav</span>
+        </div>
+        <button
+            type="button"
+            class="fx-toggle-switch {{ 'is-active' if fx_glow == 'on' else '' }}"
+            data-fx-toggle="glow"
+            role="switch"
+            aria-checked="{{ 'true' if fx_glow == 'on' else 'false' }}"
+            aria-label="Toggle Cursor Glow"
+        >
+            <span class="fx-toggle-knob"></span>
+            <span class="fx-toggle-text" data-fx-toggle-label>{{ 'ON' if fx_glow == 'on' else 'OFF' }}</span>
+        </button>
+    </div>
+
+    <div class="fx-slider-row">
+        <div class="fx-slider-header">
+            <span class="fx-toggle-label-text">Cursor Glow Brightness</span>
+            <span class="fx-slider-value" data-fx-glow-slider-value="brightness">{{ fx_glow_brightness }}%</span>
+        </div>
+        <input
+            type="range"
+            class="fx-slider"
+            min="20"
+            max="100"
+            step="10"
+            value="{{ fx_glow_brightness }}"
+            data-fx-glow-slider="brightness"
+            aria-label="Cursor Glow Brightness"
+        >
+    </div>
+
+    <div class="fx-slider-row">
+        <div class="fx-slider-header">
+            <span class="fx-toggle-label-text">Cursor Glow Size</span>
+            <span class="fx-slider-value" data-fx-glow-slider-value="size">{{ fx_glow_size }}%</span>
+        </div>
+        <input
+            type="range"
+            class="fx-slider"
+            min="50"
+            max="200"
+            step="10"
+            value="{{ fx_glow_size }}"
+            data-fx-glow-slider="size"
+            aria-label="Cursor Glow Size"
+        >
+    </div>
+
+    <div class="fx-toggle-row">
+        <div class="fx-toggle-info">
+            <span class="fx-toggle-label-text">Cursor Tilt</span>
+            <span class="helper">Slight lean toward your cursor on cards</span>
+        </div>
+        <button
+            type="button"
+            class="fx-toggle-switch {{ 'is-active' if fx_tilt == 'on' else '' }}"
+            data-fx-toggle="tilt"
+            role="switch"
+            aria-checked="{{ 'true' if fx_tilt == 'on' else 'false' }}"
+            aria-label="Toggle Cursor Tilt"
+        >
+            <span class="fx-toggle-knob"></span>
+            <span class="fx-toggle-text" data-fx-toggle-label>{{ 'ON' if fx_tilt == 'on' else 'OFF' }}</span>
+        </button>
+    </div>
+
+    <div class="fx-toggle-row">
+        <div class="fx-toggle-info">
+            <span class="fx-toggle-label-text">Ripple Effect</span>
+            <span class="helper">Expanding ripple when hovering buttons, cards and dock items</span>
+        </div>
+        <button
+            type="button"
+            class="fx-toggle-switch {{ 'is-active' if fx_ripple == 'on' else '' }}"
+            data-fx-toggle="ripple"
+            role="switch"
+            aria-checked="{{ 'true' if fx_ripple == 'on' else 'false' }}"
+            aria-label="Toggle Ripple Effect"
+        >
+            <span class="fx-toggle-knob"></span>
+            <span class="fx-toggle-text" data-fx-toggle-label>{{ 'ON' if fx_ripple == 'on' else 'OFF' }}</span>
+        </button>
+    </div>
+
+    <div class="fx-slider-row">
+        <div class="fx-slider-header">
+            <span class="fx-toggle-label-text">Ripple Brightness</span>
+            <span class="fx-slider-value" data-fx-slider-value="brightness">{{ fx_ripple_brightness }}%</span>
+        </div>
+        <input
+            type="range"
+            class="fx-slider"
+            min="10"
+            max="100"
+            step="5"
+            value="{{ fx_ripple_brightness }}"
+            data-fx-slider="brightness"
+            aria-label="Ripple Brightness"
+        >
+    </div>
+
+    <div class="fx-slider-row">
+        <div class="fx-slider-header">
+            <span class="fx-toggle-label-text">Ripple Size</span>
+            <span class="fx-slider-value" data-fx-slider-value="size">{{ fx_ripple_size }}%</span>
+        </div>
+        <input
+            type="range"
+            class="fx-slider"
+            min="50"
+            max="250"
+            step="10"
+            value="{{ fx_ripple_size }}"
+            data-fx-slider="size"
+            aria-label="Ripple Size"
+        >
+    </div>
+</section>
+    </div>
+</div>
+
+{% set cursor_effects = [
+    ("disabled", "Disabled", "None", "Turn off all cursor effects"),
+    ("sparkle-trail", "Sparkle Trail", "Classic Light", "Twinkling star particles that scatter and fade"),
+    ("dust-particles", "Dust Particles", "Classic Light", "Delicate atmospheric floating dust particles"),
+    ("energy-wave", "Energy Wave", "Energy & Dynamic", "Expanding circular energy waves along cursor path"),
+    ("electric-trail", "Electric Trail", "Energy & Dynamic", "Branching electric sparks and lightning arcs"),
+    ("sprinkles", "Sprinkles", "Energy & Dynamic", "Vibrant multi-shaped particles scattering playfully"),
+    ("neon-glow-trail", "Neon Glow Trail", "Energy & Dynamic", "Layered futuristic neon lines and soft bloom"),
+    ("cursor-halo", "Cursor Halo", "Spotlight & Glow", "Pulsing glowing circular ring tracking cursor"),
+    ("mouse-glow", "Mouse-Following Glow", "Spotlight & Glow", "Fluid radial gradient glow with soft edges"),
+    ("ambient-glow", "Ambient Cursor Glow", "Spotlight & Glow", "Subtle ambient background light following mouse"),
+    ("mystic-runes", "Mystic Runes", "Magical & Atmospheric", "Glowing ancient glyphs that drift and shimmer"),
+    ("bubble-trail", "Bubble Trail", "Magical & Atmospheric", "Translucent glossy bubbles floating upward"),
+    ("smoke-trail", "Smoke Trail", "Magical & Atmospheric", "Soft swirling smoke clouds diffusing naturally"),
+    ("pixel-disintegration", "Pixel Disintegration", "Digital & Futuristic", "Glowing cyber square pixels breaking away"),
+    ("glitch-trail", "Glitch Trail", "Digital & Futuristic", "Digital line fragments, RGB split, and cyber flicker")
+] %}
+
+<section class="card form-card cursor-settings-card" style="margin-top: 1rem;">
+    <div class="field">
+        <div class="cursor-header-row">
+            <div>
+                <label>Cursor Effects</label>
+                <p class="helper" style="margin-top: 0.3rem; margin-bottom: 0.25rem;">
+                    Pick a cursor effect to customize your Solvestreak experience -- applies instantly, works everywhere across the site, and automatically follows your active colour theme and light/dark mode.
+                </p>
+            </div>
+            <div class="cursor-active-badge">
+                <span class="cursor-active-indicator" aria-hidden="true"></span>
+                <span id="cursor-active-title">Pixel Disintegration</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="cursor-effects-grid" id="cursor-effects-grid" role="radiogroup" aria-label="Cursor Effects">
+        {% for effect_id, effect_name, effect_category, effect_desc in cursor_effects %}
+        <button
+            type="button"
+            class="cursor-effect-card"
+            data-effect-id="{{ effect_id }}"
+            aria-pressed="false"
+            title="{{ effect_desc }}"
+        >
+            <span class="cursor-card-check" aria-hidden="true"><i data-lucide="check"></i></span>
+            <div class="cursor-card-preview" aria-hidden="true">
+                <canvas class="cursor-preview-canvas" data-preview-effect="{{ effect_id }}" width="280" height="74"></canvas>
+            </div>
+            <div class="cursor-card-info">
+                <span class="cursor-card-name">{{ effect_name }}</span>
+                <span class="cursor-card-category">{{ effect_category }}</span>
+            </div>
+        </button>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="card form-card cursor-settings-card cursor-customize-card" style="margin-top: 1rem;">
+    <div class="field">
+        <label>Customize Effect</label>
+        <p class="helper" style="margin-top: 0.3rem; margin-bottom: 0.5rem;">
+            Fine-tune the active cursor effect's visual prominence, scale, speed, particle density, and click feedback.
+        </p>
+    </div>
+
+    <div class="cursor-controls-grid">
+        <!-- Control 1: Trail Intensity -->
+        <div class="cursor-control-item" data-control-wrapper="intensity">
+            <div class="cursor-control-header">
+                <span class="cursor-control-label">Trail Intensity</span>
+                <span class="cursor-control-desc">Glow brightness, opacity & visual prominence</span>
+            </div>
+            <div class="cursor-segmented-group" data-cursor-control="intensity" role="group" aria-label="Trail Intensity">
+                <button type="button" class="cursor-segmented-btn" data-value="low">Low</button>
+                <button type="button" class="cursor-segmented-btn is-active" data-value="medium">Medium</button>
+                <button type="button" class="cursor-segmented-btn" data-value="high">High</button>
+            </div>
+        </div>
+
+        <!-- Control 2: Trail Size -->
+        <div class="cursor-control-item" data-control-wrapper="size">
+            <div class="cursor-control-header">
+                <span class="cursor-control-label">Trail Size</span>
+                <span class="cursor-control-desc">Trail width, glow radius, particle & bubble dimensions</span>
+            </div>
+            <div class="cursor-segmented-group" data-cursor-control="size" role="group" aria-label="Trail Size">
+                <button type="button" class="cursor-segmented-btn" data-value="small">Small</button>
+                <button type="button" class="cursor-segmented-btn is-active" data-value="medium">Medium</button>
+                <button type="button" class="cursor-segmented-btn" data-value="large">Large</button>
+            </div>
+        </div>
+
+        <!-- Control 3: Animation Speed -->
+        <div class="cursor-control-item" data-control-wrapper="speed">
+            <div class="cursor-control-header">
+                <span class="cursor-control-label">Animation Speed</span>
+                <span class="cursor-control-desc">Cursor responsiveness, drift velocity & fade rate</span>
+            </div>
+            <div class="cursor-segmented-group" data-cursor-control="speed" role="group" aria-label="Animation Speed">
+                <button type="button" class="cursor-segmented-btn" data-value="slow">Slow</button>
+                <button type="button" class="cursor-segmented-btn is-active" data-value="normal">Normal</button>
+                <button type="button" class="cursor-segmented-btn" data-value="fast">Fast</button>
+            </div>
+        </div>
+
+        <!-- Control 4: Particle Density -->
+        <div class="cursor-control-item" data-control-wrapper="density">
+            <div class="cursor-control-header">
+                <span class="cursor-control-label">Particle Density</span>
+                <span class="cursor-control-desc" id="density-desc">Particle emission rate and visible particle count</span>
+            </div>
+            <div class="cursor-segmented-group" data-cursor-control="density" role="group" aria-label="Particle Density">
+                <button type="button" class="cursor-segmented-btn" data-value="low">Low</button>
+                <button type="button" class="cursor-segmented-btn is-active" data-value="medium">Medium</button>
+                <button type="button" class="cursor-segmented-btn" data-value="high">High</button>
+            </div>
+        </div>
+
+        <!-- Control 5: Click Effect -->
+        <div class="cursor-control-item cursor-toggle-item" data-control-wrapper="clickEffect">
+            <div class="cursor-control-header">
+                <span class="cursor-control-label">Click Effect</span>
+                <span class="cursor-control-desc">Complementary ripple burst on click interaction</span>
+            </div>
+            <div class="cursor-toggle-wrapper">
+                <button type="button" class="cursor-toggle-switch is-active" id="cursor-click-toggle" role="switch" aria-checked="true" aria-label="Toggle Click Effect">
+                    <span class="cursor-toggle-knob"></span>
+                    <span class="cursor-toggle-label" id="cursor-click-label">ON</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

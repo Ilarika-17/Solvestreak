@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Redo Custom Paper · Solvestreak{% endblock %}
+{% block page_title %}Redo Custom Paper{% endblock %}
+{% block page_subtitle %}History / Custom Paper #{{ paper_id }}{% endblock %}
+
+{% block header_actions %}
+<a class="btn btn-secondary btn-sm" href="{{ url_for('history_custom_papers') }}">
+    <i data-lucide="arrow-left"></i>
+    Back to History
+</a>
+<a class="btn btn-secondary btn-sm" href="/history/custom-papers/pdf/{{ paper_id }}">
+    <i data-lucide="download"></i>
+    Download PDF
+</a>
+{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+    <p class="lede">Have another go at this saved custom paper -- MCQs are checked instantly, short/long answers are AI-graded against the model answer. Nothing you submit here is saved.</p>
+</section>
+
+<div class="stack" data-custom-redo-paper-id="{{ paper_id }}">
+    {% for item in items %}
+    <article class="card problem-card" data-item-id="{{ item.item_id }}" data-item-type="{{ item.type }}">
+        <header class="problem-head">
+            <span class="rank">Question {{ item.item_id }}{% if item.item_id.endswith('-or') %} (OR){% endif %}</span>
+            <div class="meta-row">
+                {% if item.topic %}<span class="badge">{{ item.topic }}</span>{% endif %}
+                {% if item.marks %}<span class="badge">{{ item.marks }} mark{{ 's' if item.marks != 1 else '' }}</span>{% endif %}
+            </div>
+        </header>
+        <p class="statement">{{ item.question }}</p>
+        {% if item.code %}
+        <div class="code-block">
+            <div class="code-toolbar">
+                <span>Code</span>
+            </div>
+            <pre><code>{{ item.code }}</code></pre>
+        </div>
+        {% endif %}
+
+        {% if item.type == "mcq" %}
+        <div class="mcq-option-list" data-mcq-options>
+            {% for opt in item.options %}
+            <label class="mcq-option">
+                <input type="radio" name="mcq-{{ item.item_id }}" value="{{ opt.letter }}">
+                <span>{{ opt.text }}</span>
+            </label>
+            {% endfor %}
+        </div>
+        <div class="try-box-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-redo-mcq-submit>
+                <span data-btn-label>Submit Answer</span>
+                <i data-lucide="send"></i>
+            </button>
+            <span class="try-box-status" data-redo-status></span>
+        </div>
+        {% else %}
+        <div class="try-box">
+            <label class="eyebrow" for="redo-answer-{{ item.item_id }}">Your answer</label>
+            <textarea id="redo-answer-{{ item.item_id }}" rows="5" placeholder="Write your answer here, then submit to check it."></textarea>
+            <div class="try-box-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-redo-answer-submit>
+                    <span data-btn-label>Submit Answer</span>
+                    <i data-lucide="send"></i>
+                </button>
+                <span class="try-box-status" data-redo-status></span>
+            </div>
+        </div>
+        {% endif %}
+        <div class="try-box-feedback" data-redo-feedback hidden></div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

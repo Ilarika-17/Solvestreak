@@ -15,6 +15,7 @@ import scheduler
 import feedback
 import usage
 import streaks
+import achievements
 
 load_dotenv()
 
@@ -93,7 +94,21 @@ def inject_current_user():
     # user_streak is injected globally (not just on index()) so the sidebar
     # can show a small streak badge on every page, not only the dashboard.
     user_streak = streaks.get_streak(user["id"]) if user else None
-    return {"current_user": user, "is_admin": auth.is_admin(user), "user_streak": user_streak}
+    # user_badges: the permanent 10/50/100/200/500-day trophy case (see
+    # streaks.get_badges). Injected globally too, same reasoning as
+    # user_streak, even though today it's only rendered on the dashboard.
+    user_badges = streaks.get_badges(user["id"]) if user else None
+    next_milestone = streaks.get_next_milestone(user["id"]) if user else None
+    user_achievements, achievement_summary = achievements.get_achievements(user["id"]) if user else ([], None)
+    return {
+        "current_user": user,
+        "is_admin": auth.is_admin(user),
+        "user_streak": user_streak,
+        "user_badges": user_badges,
+        "next_milestone": next_milestone,
+        "user_achievements": user_achievements,
+        "achievement_summary": achievement_summary,
+    }
 
 
 # Per-user in-memory cache. Keyed by user id so two different signed-in
@@ -181,17 +196,35 @@ def get_weak_topics_cached(refresh=False):
     user_state = get_state()
 
     leetcode_username = user["leetcode_username"]
-    if not leetcode_username:
-        # Nobody's set a LeetCode profile for this account yet -- don't
-        # crash, just show the normal "nothing to show yet" empty state
-        # until they add one in Settings.
+    gfg_username = user["gfg_username"]
+    if not leetcode_username and not gfg_username:
+        # Nobody's connected a coding profile for this account yet --
+        # LeetCode or GeeksforGeeks, either one is enough -- don't crash,
+        # just show the normal "nothing to show yet" empty state until they
+        # add one (or both) in Settings.
         user_state["weak_topics"] = []
         user_state["topics_tracked"] = 0
         user_state["tracked_topics"] = []
         return user_state["weak_topics"]
 
     if refresh or "weak_topics" not in user_state:
-        topics = ss.fetch_leetcode_data(leetcode_username)
+        # Each platform is fetched and failed independently -- someone with
+        # both connected shouldn't lose their LeetCode-derived weak topics
+        # just because GFG's unofficial, no-SLA API had a bad moment (or
+        # vice versa). merge_topic_lists sums per-topic counts across
+        # whichever source(s) actually came back.
+        topic_lists = []
+        if leetcode_username:
+            try:
+                topic_lists.append(ss.fetch_leetcode_data(leetcode_username))
+            except Exception as e:
+                print(f"LeetCode fetch failed for {leetcode_username!r}: {e}")
+        if gfg_username:
+            try:
+                topic_lists.append(ss.fetch_gfg_data(gfg_username))
+            except Exception as e:
+                print(f"GeeksforGeeks fetch failed for {gfg_username!r}: {e}")
+        topics = ss.merge_topic_lists(*topic_lists)
         ss.save_to_tracker(topics, user["id"])
         stored_topics = ss.get_topics_from_tracker(user["id"])
         raw_weakest = ss.get_weak_topics(stored_topics, n=3)
@@ -251,31 +284,61 @@ def get_notes_cached():
 
 
 def get_paper_cached():
+    """
+    Generates today's practice paper AND its solutions together, in one
+    shot -- every paper from now on gets its solutions written at the same
+    time it's generated (for every account, not just whoever's session
+    triggers it), so it always shows up in History -> Practice Papers with
+    its "Download with Solutions" button already available, with nothing
+    left to separately "View Solutions" into existence later. See
+    get_solutions_cached below, which now just reads what this already
+    produced.
+
+    Still only costs 1 of the user's own daily generations -- actually an
+    improvement over the old two-visit flow (1 for the paper, then another
+    1 later for "View Solutions"), since usage.record_usage always adds
+    exactly 1 to a user's own daily count no matter how many real provider
+    calls that one action made (the same convention a multi-bucket Custom
+    Paper already relies on). What DOES go up is the shared global call
+    budget, correctly charged for both real provider calls via
+    _check_usage_budget(user, 2) / usage.record_usage(user["id"], 2) --
+    paper and solutions are still two separate, sequential calls (the
+    solutions prompt needs the paper's own problems as input, so they
+    can't run concurrently the way a Custom Paper's independent buckets
+    do), just both checked/charged together as one atomic unit.
+
+    Both halves succeed or neither is cached/persisted: user_state["paper"]
+    is only ever set below after generate_solutions has already succeeded,
+    so a failure partway through (quota/overload/network error) never
+    leaves a paper cached in memory with no solutions and nothing saved to
+    history -- the next request just retries both from scratch.
+    """
     user_state = get_state()
     if "paper" not in user_state:
         user = auth.current_user()
-        _check_usage_budget(user)
+        _check_usage_budget(user, 2)
         weak_topics = get_weak_topics_cached()
-        user_state["paper"] = ss.generate_practice_paper(weak_topics)
-        usage.record_usage(user["id"], 1)
-        history.update_run(get_current_run_id(), paper=user_state["paper"])
+        new_paper = ss.generate_practice_paper(weak_topics)
+        new_solutions = ss.generate_solutions(new_paper)
+        usage.record_usage(user["id"], 2)
+        user_state["paper"] = new_paper
+        user_state["solutions"] = new_solutions
+        history.update_run(get_current_run_id(), paper=new_paper, solutions=new_solutions)
     return user_state["paper"]
 
 
 def get_solutions_cached():
+    """
+    get_paper_cached() above now generates and caches a paper's solutions
+    in the same call that generates the paper itself, so this just makes
+    sure that's happened (covers /solutions being hit directly, e.g. a
+    stale bookmark, without a prior /paper visit this session) and returns
+    what it already produced -- there's no longer a separate AI call or
+    usage charge made from here.
+    """
     user_state = get_state()
     if "solutions" not in user_state:
-        # get_paper_cached() above already runs its own usage check/record
-        # for the paper itself (it may or may not actually generate
-        # anything, depending on whether the paper was already cached) --
-        # this is a second, separate check/record for the solutions call,
-        # which is its own distinct provider call either way.
-        paper = get_paper_cached()
-        user = auth.current_user()
-        _check_usage_budget(user)
-        user_state["solutions"] = ss.generate_solutions(paper)
-        usage.record_usage(user["id"], 1)
-        history.update_run(get_current_run_id(), solutions=user_state["solutions"])
+        get_paper_cached()
     return user_state["solutions"]
 
 
@@ -288,7 +351,7 @@ def index():
         "index.html",
         weak_topics=weak_topics,
         active_step="topics",
-        leetcode_username_missing=not user["leetcode_username"],
+        no_coding_profile_connected=not user["leetcode_username"] and not user["gfg_username"],
         topics_tracked=get_state().get("topics_tracked", 0),
         tracked_topics=get_state().get("tracked_topics", []),
         today_generations=usage.get_user_count(user["id"]),
@@ -297,6 +360,26 @@ def index():
         weak_topic_frequency=history.get_weak_topic_frequency(user["id"], limit=5),
         best_mock_test=history.get_best_mock_test_attempt(user["id"]),
     )
+
+
+@app.route("/badges")
+@app.route("/achievements")
+@auth.login_required
+def badges():
+    # user_badges/user_streak are already injected into every template by
+    # inject_current_user() above, so this page needs nothing else --
+    # it's just a dedicated, full-page home for the same badge grid the
+    # dashboard teases (see templates/_badge_grid.html).
+    return render_template("badges.html")
+
+
+@app.route("/themes")
+@auth.login_required
+def themes():
+    # Colour theme, cursor effects and interface effects all live here now
+    # (moved out of Settings) -- current_user is already injected into every
+    # template by inject_current_user() above, so this page needs nothing else.
+    return render_template("themes.html")
 
 
 @app.route("/notes", methods=["GET", "POST"])
@@ -378,6 +461,66 @@ def finish_mock_test():
     return {"ok": True, "within_time_limit": within_time_limit}
 
 
+# Which page labels FocusTracker (app.js) is allowed to report under --
+# kept in sync by hand with the data-focus-page markers in
+# notes.html/paper.html/solutions.html/paper_redo.html. A request for any
+# other value is rejected rather than silently stored, so a stray or
+# tampered label can't pollute get_focus_summary_for_run's aggregates.
+_FOCUS_PAGES = {"notes", "paper", "solutions", "paper_redo"}
+
+
+@app.route("/focus/report", methods=["POST"])
+@auth.login_required
+def report_focus():
+    """
+    Logs one chunk of focus/away time for a Notes/Paper/Solutions/Redo
+    page visit -- see FocusTracker in app.js, which calls this via
+    navigator.sendBeacon (falling back to a keepalive fetch) every time
+    the tab is hidden, plus once more on pagehide as a safety net, each
+    time resetting its own counters so chunks never overlap.
+
+    IMPORTANT ON WHAT THIS CAN ACTUALLY DETECT: this is built entirely on
+    the browser's Page Visibility API. It can only tell whether
+    Solvestreak's OWN TAB lost visibility/focus -- switching to another
+    browser tab, switching to a different application, or minimizing the
+    window are all indistinguishable "hidden" events from here. It never
+    sees what application or window someone switched to, and it has no
+    visibility into anything else running on their computer. Treat
+    away_seconds/away_count as "time this tab wasn't the visible one,"
+    never as evidence of what someone was doing instead.
+    """
+    user = auth.current_user()
+    data = request.get_json(silent=True)
+    if data is None:
+        # sendBeacon's Blob carries its own Content-Type, but some older
+        # browsers/extensions can still land here without one Flask
+        # recognizes -- force a parse of the raw body rather than
+        # rejecting a perfectly good beacon over a missing header.
+        data = request.get_json(force=True, silent=True) or {}
+
+    run_id = data.get("run_id")
+    page = data.get("page")
+    if run_id is None or page not in _FOCUS_PAGES:
+        return {"error": "Missing or invalid run_id/page."}, 400
+    if history.get_run(run_id, user["id"]) is None:
+        return {"error": "Run not found."}, 404
+
+    try:
+        visible_seconds = max(0, int(data.get("visible_seconds") or 0))
+        away_seconds = max(0, int(data.get("away_seconds") or 0))
+        away_count = max(0, int(data.get("away_count") or 0))
+    except (TypeError, ValueError):
+        return {"error": "visible_seconds/away_seconds/away_count must be numbers."}, 400
+
+    # A chunk with nothing in it (can happen if the tab is hidden twice in
+    # quick succession, e.g. two rapid alt-tabs) isn't worth a row.
+    if visible_seconds == 0 and away_seconds == 0:
+        return {"ok": True, "skipped": True}
+
+    history.record_focus_session(user["id"], run_id, page, visible_seconds, away_seconds, away_count)
+    return {"ok": True}
+
+
 @app.route("/solutions/grade", methods=["POST"])
 @auth.login_required
 def grade_solution():
@@ -407,6 +550,156 @@ def grade_solution():
     return {"ok": True}
 
 
+def _resolve_try_it_paper(user, data):
+    """
+    Finds the right set of problems for /paper/grade-attempt and
+    /paper/hint to grade against: today's live in-memory paper by default,
+    or a specific past one when the request carries a run_id -- that's how
+    a Redo page (see /history/papers/<run_id>/redo) gets its own attempts
+    graded against THAT paper instead of whatever's currently loaded on the
+    live /paper page, even though both pages post to the same two routes.
+
+    Returns (problems_list_or_None, error_response_or_None) -- the caller
+    returns error_response_or_None as-is when it isn't None.
+    """
+    run_id = data.get("run_id")
+    if run_id is not None:
+        try:
+            run = history.get_run(int(run_id), user["id"])
+        except (TypeError, ValueError):
+            run = None
+        if run is None or not run.get("paper") or not run["paper"].get("problems"):
+            return None, ({"error": "That saved paper couldn't be found."}, 404)
+        return run["paper"]["problems"], None
+
+    paper = get_state().get("paper")
+    if not paper or not paper.get("problems"):
+        return None, ({"error": "No practice paper loaded. Generate one first."}, 404)
+    return paper["problems"], None
+
+
+@app.route("/paper/grade-attempt", methods=["POST"])
+@auth.login_required
+def grade_attempt():
+    """
+    AI-judges one "Try it yourself" submission (see paper.html, and its
+    Redo variant paper_redo.html for a past paper from History) against its
+    practice-paper problem and returns a verdict + short feedback. Called
+    via fetch() from app.js, not a full page submit.
+
+    Deliberately ephemeral -- nothing about the attempt or its verdict is
+    persisted anywhere (unlike /solutions/grade above, which records a
+    lasting correct/incorrect mark). This is a quick learning check before
+    viewing the real solutions, not a graded record, so there's nothing to
+    look back on later by design. It does cost one of this person's daily
+    AI generations per submission, same shared budget as Notes/Paper/
+    Solutions, since grading an open-ended answer is itself a real AI call
+    -- see grade_attempt() in solvestreak.py for why there's no cheaper way
+    to do this than for the well-defined MCQ/short/long answer types above.
+    """
+    user = auth.current_user()
+    data = request.get_json(silent=True) or {}
+    problem_id = data.get("problem_id")
+    answer = (data.get("answer") or "").strip()
+
+    if problem_id is None:
+        return {"error": "Missing problem_id."}, 400
+    if not answer:
+        return {"error": "Write something before submitting."}, 400
+
+    problems, error = _resolve_try_it_paper(user, data)
+    if error:
+        return error
+
+    problem = next((p for p in problems if p.get("id") == int(problem_id)), None)
+    if problem is None:
+        return {"error": "That problem isn't part of this paper."}, 404
+
+    try:
+        _check_usage_budget(user)
+        result = ss.grade_attempt(problem, answer)
+        usage.record_usage(user["id"], 1)
+    except ss.QuotaExceededError as e:
+        return {"error": str(e)}, 429
+    except ss.ModelOverloadedError as e:
+        return {"error": str(e)}, 503
+    except ss.NetworkError as e:
+        return {"error": str(e)}, 503
+    except Exception as e:
+        _log_unexpected_error("grade_attempt", e)
+        return {"error": "Couldn't grade that right now. Please try again."}, 500
+
+    return result
+
+
+@app.route("/paper/hint", methods=["POST"])
+@auth.login_required
+def paper_hint():
+    """
+    Gives one progressively-specific hint for a "Try it yourself" problem
+    the learner just got marked wrong on, after they explicitly asked for
+    it via the hint prompt shown in paper.html / app.js. At most 2 hints
+    are ever offered per problem -- enforced client-side, but hint_number
+    is still validated here too so a stray request can't rack up extra
+    calls.
+
+    Same deliberately-ephemeral, same-shared-daily-quota pattern as
+    /paper/grade-attempt above -- see generate_hint() in solvestreak.py.
+    """
+    user = auth.current_user()
+    data = request.get_json(silent=True) or {}
+    problem_id = data.get("problem_id")
+    answer = (data.get("answer") or "").strip()
+
+    try:
+        hint_number = int(data.get("hint_number"))
+    except (TypeError, ValueError):
+        return {"error": "Missing hint_number."}, 400
+
+    if problem_id is None:
+        return {"error": "Missing problem_id."}, 400
+    if hint_number not in (1, 2):
+        return {"error": "Only 2 hints are available per problem."}, 400
+    if not answer:
+        return {"error": "Write something before asking for a hint."}, 400
+
+    problems, error = _resolve_try_it_paper(user, data)
+    if error:
+        return error
+
+    problem = next((p for p in problems if p.get("id") == int(problem_id)), None)
+    if problem is None:
+        return {"error": "That problem isn't part of this paper."}, 404
+
+    try:
+        _check_usage_budget(user)
+        result = ss.generate_hint(problem, answer, hint_number)
+        usage.record_usage(user["id"], 1)
+    except ss.QuotaExceededError as e:
+        return {"error": str(e)}, 429
+    except ss.ModelOverloadedError as e:
+        return {"error": str(e)}, 503
+    except ss.NetworkError as e:
+        return {"error": str(e)}, 503
+    except Exception as e:
+        _log_unexpected_error("generate_hint", e)
+        return {"error": "Couldn't get a hint right now. Please try again."}, 500
+
+    return result
+
+
+@app.route("/deadline/complete-task", methods=["POST"])
+@auth.login_required
+def complete_deadline_task():
+    user = auth.current_user()
+    data = request.get_json(silent=True) or {}
+    task_name = data.get("task_name") or "Deadline Study Task"
+    deadline_iso = data.get("deadline_iso")
+    if not deadline_iso:
+        return {"ok": False, "error": "Missing deadline_iso"}, 400
+    achievements.record_deadline_task_completion(user["id"], task_name, deadline_iso)
+    return {"ok": True}
+
 @app.route("/deadline", methods=["GET", "POST"])
 @auth.login_required
 def deadline():
@@ -431,6 +724,7 @@ def deadline():
 
     deadline_str = request.form.get("deadline")
     topics_str = request.form.get("topics")
+    plan_name = (request.form.get("plan_name") or "").strip()
     deadline_date = ss.date.fromisoformat(deadline_str)
     topics = [t.strip() for t in topics_str.split(",") if t.strip()]
 
@@ -460,8 +754,110 @@ def deadline():
             if p:
                 day["topic"] = p["topic"]
                 day["task"] = p["task"]
+            day["done"] = False
 
-    return render_template("plan.html", skeleton=skeleton, active_step="plan")
+    # Every generated plan is now saved (see the "Name this plan" field on
+    # deadline_form.html) so it shows up again under History -> Plans with
+    # its own per-day checkboxes and editable topic/task -- see
+    # view_study_plan below. An unnamed plan still gets a sensible default
+    # name rather than staying blank in that list.
+    if not plan_name:
+        plan_name = f"Plan for {deadline_date.isoformat()}"
+    plan_id = history.save_study_plan(user["id"], plan_name, deadline_date.isoformat(), topics, skeleton)
+
+    return redirect(url_for("view_study_plan", plan_id=plan_id))
+
+
+@app.route("/history/plans")
+@auth.login_required
+def history_plans():
+    user = auth.current_user()
+    plans = history.get_all_study_plans(user["id"])
+    return render_template("history_plans.html", active_step="history", plans=plans)
+
+
+@app.route("/history/plans/<int:plan_id>")
+@auth.login_required
+def view_study_plan(plan_id):
+    user = auth.current_user()
+    plan = history.get_study_plan(plan_id, user["id"])
+    if plan is None:
+        flash("Couldn't find that plan.", "error")
+        return redirect(url_for("history_plans"))
+    return render_template("plan.html", plan=plan, active_step="plan")
+
+
+@app.route("/history/plans/<int:plan_id>/toggle-day", methods=["POST"])
+@auth.login_required
+def toggle_study_plan_day(plan_id):
+    """Flips one free day's done checkbox on a saved plan (see plan.html's
+    per-day checkbox / app.js). Busy days have nothing to check off, so
+    this is only ever called for a day with status == "free"."""
+    user = auth.current_user()
+    data = request.get_json(silent=True) or {}
+    day_date = data.get("date")
+    if not day_date:
+        return {"error": "Missing date."}, 400
+
+    plan = history.get_study_plan(plan_id, user["id"])
+    if plan is None:
+        return {"error": "Plan not found."}, 404
+
+    skeleton = plan["skeleton"]
+    day = next((d for d in skeleton if d.get("date") == day_date), None)
+    if day is None:
+        return {"error": "That day isn't part of this plan."}, 404
+
+    day["done"] = not day.get("done", False)
+    history.update_study_plan_skeleton(plan_id, user["id"], skeleton)
+    return {"ok": True, "done": day["done"]}
+
+
+@app.route("/history/plans/<int:plan_id>/edit-day", methods=["POST"])
+@auth.login_required
+def edit_study_plan_day(plan_id):
+    """
+    Manually rewrites one day's topic/task text (see plan.html's per-day
+    Edit button / app.js) -- e.g. to fold yesterday's unfinished topic into
+    today's task by hand, since that's the editing style asked for here
+    rather than an automatic "push to next day" rule.
+    """
+    user = auth.current_user()
+    data = request.get_json(silent=True) or {}
+    day_date = data.get("date")
+    if not day_date:
+        return {"error": "Missing date."}, 400
+
+    topic = (data.get("topic") or "").strip()
+    task = (data.get("task") or "").strip()
+
+    plan = history.get_study_plan(plan_id, user["id"])
+    if plan is None:
+        return {"error": "Plan not found."}, 404
+
+    skeleton = plan["skeleton"]
+    day = next((d for d in skeleton if d.get("date") == day_date), None)
+    if day is None:
+        return {"error": "That day isn't part of this plan."}, 404
+    if day.get("status") != "free":
+        return {"error": "Busy days can't be edited."}, 400
+
+    day["topic"] = topic
+    day["task"] = task
+    history.update_study_plan_skeleton(plan_id, user["id"], skeleton)
+    return {"ok": True, "topic": topic, "task": task}
+
+
+@app.route("/history/plans/<int:plan_id>/delete", methods=["POST"])
+@auth.login_required
+def delete_history_plan(plan_id):
+    user = auth.current_user()
+    changed = history.delete_study_plan(plan_id, user["id"])
+    if not changed:
+        flash("Couldn't find that plan.", "error")
+    else:
+        flash("Plan deleted.", "success")
+    return redirect(url_for("history_plans"))
 
 
 @app.route("/paper/custom/pdf", methods=["POST"])
@@ -580,7 +976,10 @@ def custom_paper_pdf():
             topics, counts, paper_data, solutions_data,
             difficulty=difficulty, duration_minutes=duration_minutes, theory_percent=theory_percent,
         )
-        history.save_custom_paper(user["id"], topics, counts, pdf_bytes)
+        # paper_data/solutions_data are also kept as structured JSON (not
+        # just the PDF) so this custom paper can be Redone later from
+        # History -- see /history/custom-papers/<id>/redo below.
+        history.save_custom_paper(user["id"], topics, counts, pdf_bytes, paper_data, solutions_data)
     except Exception as e:
         _log_unexpected_error("build_custom_paper_pdf/save_custom_paper", e)
         return {"error": "Your paper was generated but something went wrong building the PDF. Please try again."}, 500
@@ -654,10 +1053,10 @@ def history_page():
         "history.html",
         active_step="history",
         papers_count=history.count_runs_with(user["id"], "paper"),
-        solutions_count=history.count_runs_with(user["id"], "solutions"),
         coding_notes_count=history.count_runs_with(user["id"], "notes"),
         custom_notes_count=history.count_all_custom_notes(user["id"]),
         custom_papers_count=history.count_custom_papers(user["id"]),
+        plans_count=history.count_study_plans(user["id"]),
     )
 
 
@@ -666,6 +1065,8 @@ def history_page():
 def history_papers():
     user = auth.current_user()
     runs = history.get_runs_with(user["id"], "paper")
+    for run in runs:
+        run["focus_summary"] = history.get_focus_summary_for_run(run["id"], user["id"])
     return render_template(
         "history_list.html",
         active_step="history",
@@ -675,6 +1076,9 @@ def history_papers():
         empty_title="No practice papers yet.",
         empty_message="Generate a practice paper from the Notes or Paper tab to see it here.",
         delete_endpoint="delete_history_paper",
+        redo_endpoint="redo_history_paper",
+        pdf_plain_endpoint="history_paper_pdf",
+        pdf_with_solutions_endpoint="history_paper_pdf_with_solutions",
     )
 
 
@@ -690,33 +1094,65 @@ def delete_history_paper(run_id):
     return redirect(url_for("history_papers"))
 
 
-@app.route("/history/solutions")
+@app.route("/history/papers/<int:run_id>/redo")
 @auth.login_required
-def history_solutions():
+def redo_history_paper(run_id):
+    """Reopens a past normal (LeetCode-style) practice paper exactly like
+    the live /paper page's "Try it yourself" box, but grading against the
+    saved run's problems (via run_id / _resolve_try_it_paper) rather than
+    today's live paper. The full problems JSON is already persisted on the
+    run, so there's nothing to regenerate here."""
     user = auth.current_user()
-    runs = history.get_runs_with(user["id"], "solutions")
+    run = history.get_run(run_id, user["id"])
+    if run is None or not run.get("paper") or not run["paper"].get("problems"):
+        flash("Couldn't find that practice paper.", "error")
+        return redirect(url_for("history_papers"))
     return render_template(
-        "history_list.html",
-        active_step="history",
-        runs=runs,
-        list_title="Solutions",
-        list_subtitle="Every solutions set you've generated, newest first.",
-        empty_title="No solutions yet.",
-        empty_message="View Solutions on a practice paper to see it here.",
-        delete_endpoint="delete_history_solution",
+        "paper_redo.html",
+        active_step="paper",
+        run_id=run_id,
+        problems=run["paper"]["problems"],
     )
 
 
-@app.route("/history/solutions/<int:run_id>/delete", methods=["POST"])
+@app.route("/history/papers/<int:run_id>/pdf")
 @auth.login_required
-def delete_history_solution(run_id):
+def history_paper_pdf(run_id):
+    """Practice-paper-only download (no solutions) -- one of the two
+    buttons on History -> Practice Papers, and the link paper_redo.html's
+    header uses so redoing a paper can never download its way to the
+    answers. See history.build_paper_pdf."""
     user = auth.current_user()
-    changed = history.delete_run_field(run_id, user["id"], "solutions")
-    if not changed:
-        flash("Couldn't find that solutions set.", "error")
-    else:
-        flash("Solutions deleted.", "success")
-    return redirect(url_for("history_solutions"))
+    run_data = history.get_run(run_id, user["id"])
+    if run_data is None or not run_data.get("paper"):
+        return "Practice paper not found.", 404
+    pdf_bytes = history.build_paper_pdf(run_data, include_solutions=False)
+    return send_file(
+        io.BytesIO(pdf_bytes),
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=f"practice_paper_{run_id}.pdf",
+    )
+
+
+@app.route("/history/papers/<int:run_id>/pdf-with-solutions")
+@auth.login_required
+def history_paper_pdf_with_solutions(run_id):
+    """Practice-paper-plus-solutions download, solutions appended at the
+    end -- the other of the two History -> Practice Papers buttons. Falls
+    back to the paper-only PDF (handled inside build_paper_pdf) if this
+    particular run never had solutions generated for it."""
+    user = auth.current_user()
+    run_data = history.get_run(run_id, user["id"])
+    if run_data is None or not run_data.get("paper"):
+        return "Practice paper not found.", 404
+    pdf_bytes = history.build_paper_pdf(run_data, include_solutions=True)
+    return send_file(
+        io.BytesIO(pdf_bytes),
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=f"practice_paper_with_solutions_{run_id}.pdf",
+    )
 
 
 @app.route("/history/notes")
@@ -724,6 +1160,8 @@ def delete_history_solution(run_id):
 def history_notes():
     user = auth.current_user()
     runs = history.get_runs_with(user["id"], "notes")
+    for run in runs:
+        run["focus_summary"] = history.get_focus_summary_for_run(run["id"], user["id"])
     return render_template(
         "history_list.html",
         active_step="history",
@@ -787,6 +1225,203 @@ def delete_history_custom_paper(paper_id):
     else:
         flash("Custom paper deleted.", "success")
     return redirect(url_for("history_custom_papers"))
+
+
+def _custom_paper_answerable_items(paper):
+    """
+    Flattens a saved custom paper's questions into one "answerable item"
+    per thing the learner can actually submit an answer for: one for each
+    main question, plus a separate one for each question's "or_alternative"
+    when present (mcq questions never have one -- see
+    generate_custom_paper_and_solutions in solvestreak.py). Each item's id
+    is a string: "3" for question 3's main version, "3-or" for its OR
+    alternative -- used by custom_paper_redo.html / app.js and by the two
+    grading routes below to find their way back to the right question.
+
+    Deliberately includes only question text/options/topic/marks/code --
+    never correct_option, explanation, or answer -- so the redo page never
+    ships the right answer to the client; that only ever comes back inside
+    a grading response, after a submission.
+    """
+    def _mcq_option_list(raw_options):
+        # Pairs each option's text with its letter (A/B/C/D) for the radio
+        # button's value -- reuses history._MCQ_LEADING_OPTION_RE so this
+        # stays in sync with however robustly the PDF already parses
+        # "A) ...", "Option B)...", etc. Falls back to A/B/C/D by position
+        # if a given option's text doesn't start with a recognizable letter.
+        out = []
+        for i, opt in enumerate(raw_options or []):
+            match = history._MCQ_LEADING_OPTION_RE.match(opt)
+            letter = match.group(1).upper() if match else chr(65 + i)
+            out.append({"letter": letter, "text": opt})
+        return out
+
+    items = []
+    for q in paper.get("questions", []):
+        items.append({
+            "item_id": str(q["id"]),
+            "type": q.get("type"),
+            "topic": q.get("topic"),
+            "marks": q.get("marks"),
+            "question": q.get("question"),
+            "options": _mcq_option_list(q.get("options")) if q.get("type") == "mcq" else None,
+            "code": q.get("code"),
+        })
+        or_alt = q.get("or_alternative")
+        if isinstance(or_alt, dict):
+            items.append({
+                "item_id": f"{q['id']}-or",
+                "type": q.get("type"),
+                "topic": or_alt.get("topic") or q.get("topic"),
+                "marks": q.get("marks"),
+                "question": or_alt.get("question"),
+                "options": None,
+                "code": or_alt.get("code"),
+            })
+    return items
+
+
+def _find_custom_question_and_solution(paper, solutions, item_id):
+    """
+    Resolves one item_id (see _custom_paper_answerable_items above) back to
+    (question_text, question_dict, solution_dict) for grading -- solution_dict
+    is the OR-alternative's own {"answer": ...} (or {"correct_option",
+    "explanation"} for mcq) sub-dict when item_id ends in "-or", otherwise
+    the top-level solution entry. Returns (None, None, None) if item_id
+    doesn't match anything on this paper.
+    """
+    is_or = isinstance(item_id, str) and item_id.endswith("-or")
+    base_id_str = item_id[:-3] if is_or else item_id
+    try:
+        base_id = int(base_id_str)
+    except (TypeError, ValueError):
+        return None, None, None
+
+    question = next((q for q in paper.get("questions", []) if q.get("id") == base_id), None)
+    if question is None:
+        return None, None, None
+    solution = next((s for s in solutions.get("solutions", []) if s.get("id") == base_id), None)
+    if solution is None:
+        return None, None, None
+
+    if is_or:
+        or_alt_q = question.get("or_alternative")
+        or_alt_s = solution.get("or_alternative") if isinstance(solution, dict) else None
+        if not isinstance(or_alt_q, dict) or not isinstance(or_alt_s, dict):
+            return None, None, None
+        return or_alt_q.get("question"), or_alt_q, or_alt_s
+
+    return question.get("question"), question, solution
+
+
+@app.route("/history/custom-papers/<int:paper_id>/redo")
+@auth.login_required
+def redo_history_custom_paper(paper_id):
+    """
+    Reopens a saved custom (MCQ/short/long academic exam) paper for another
+    attempt -- see custom_paper_redo.html. Unavailable (404, flash +
+    redirect) for a paper saved before the questions_json/solutions_json
+    migration, same as a paper that doesn't exist: there's no structured
+    data to rebuild a redo page from, only the PDF.
+    """
+    user = auth.current_user()
+    record = history.get_custom_paper(paper_id, user["id"])
+    if record is None:
+        flash("That custom paper can't be redone (it may have been saved before this feature was added).", "error")
+        return redirect(url_for("history_custom_papers"))
+    items = _custom_paper_answerable_items(record["paper"])
+    return render_template(
+        "custom_paper_redo.html",
+        active_step="paper",
+        paper_id=paper_id,
+        items=items,
+    )
+
+
+@app.route("/history/custom-papers/<int:paper_id>/grade-mcq", methods=["POST"])
+@auth.login_required
+def grade_custom_paper_mcq(paper_id):
+    """
+    Instant, free grading for a redone custom paper's MCQ question -- the
+    correct option is already known (it came with the paper when it was
+    generated), so this is a plain comparison, no AI call and no usage-
+    budget cost, unlike grade_custom_paper_answer below.
+    """
+    user = auth.current_user()
+    record = history.get_custom_paper(paper_id, user["id"])
+    if record is None:
+        return {"error": "That custom paper couldn't be found."}, 404
+
+    data = request.get_json(silent=True) or {}
+    item_id = data.get("item_id")
+    selected_option = (data.get("selected_option") or "").strip().upper()
+    if not item_id:
+        return {"error": "Missing item_id."}, 400
+    if not selected_option:
+        return {"error": "Pick an option before submitting."}, 400
+
+    _, question, solution = _find_custom_question_and_solution(record["paper"], record["solutions"], item_id)
+    if question is None or question.get("type") != "mcq":
+        return {"error": "That question isn't part of this paper."}, 404
+
+    # _resolve_mcq_answer handles a model occasionally putting the answer
+    # into the generic "answer" field instead of "correct_option" --
+    # same fallback the PDF's solution rendering relies on.
+    correct_option, explanation = history._resolve_mcq_answer(solution)
+    correct_option = correct_option.strip().upper()
+    return {
+        "correct": bool(correct_option) and selected_option == correct_option,
+        "correct_option": correct_option,
+        "explanation": explanation or "",
+    }
+
+
+@app.route("/history/custom-papers/<int:paper_id>/grade-answer", methods=["POST"])
+@auth.login_required
+def grade_custom_paper_answer(paper_id):
+    """
+    AI-grades a redone custom paper's short/long answer against the
+    already-known model answer -- see grade_custom_answer() in
+    solvestreak.py for why judging against a known answer (rather than
+    re-deriving one from scratch, like /paper/grade-attempt does for
+    coding problems) is both cheaper and more accurate here. Same
+    deliberately-ephemeral, same-shared-daily-quota pattern as
+    /paper/grade-attempt -- costs one AI generation per submission.
+    """
+    user = auth.current_user()
+    record = history.get_custom_paper(paper_id, user["id"])
+    if record is None:
+        return {"error": "That custom paper couldn't be found."}, 404
+
+    data = request.get_json(silent=True) or {}
+    item_id = data.get("item_id")
+    answer = (data.get("answer") or "").strip()
+    if not item_id:
+        return {"error": "Missing item_id."}, 400
+    if not answer:
+        return {"error": "Write something before submitting."}, 400
+
+    question_text, question, solution = _find_custom_question_and_solution(record["paper"], record["solutions"], item_id)
+    if question is None or question.get("type") == "mcq":
+        return {"error": "That question isn't part of this paper."}, 404
+
+    model_answer = solution.get("answer") or ""
+
+    try:
+        _check_usage_budget(user)
+        result = ss.grade_custom_answer(question_text, model_answer, answer)
+        usage.record_usage(user["id"], 1)
+    except ss.QuotaExceededError as e:
+        return {"error": str(e)}, 429
+    except ss.ModelOverloadedError as e:
+        return {"error": str(e)}, 503
+    except ss.NetworkError as e:
+        return {"error": str(e)}, 503
+    except Exception as e:
+        _log_unexpected_error("grade_custom_answer", e)
+        return {"error": "Couldn't grade that right now. Please try again."}, 500
+
+    return result
 
 
 @app.route("/history/<int:run_id>/pdf")
