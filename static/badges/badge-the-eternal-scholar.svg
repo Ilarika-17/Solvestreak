@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
+  <defs>
+
+    <linearGradient id="lg_radiant_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="20%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#EAB308"/>
+      <stop offset="70%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="lg_pure_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#F1F5F9"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="75%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="lg_obsidian_void" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="lg_emerald_divine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="25%" stop-color="#6EE7B7"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="85%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <radialGradient id="lg_celestial_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.3"/>
+      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="lg_shadow_deep" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.85"/>
+    </filter>
+    <filter id="lg_glow_divine" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+  </defs>
+  <g filter="url(#lg_shadow_deep)">
+    <!-- Multi-Layered Imperial Outer Crown Sunburst Frame (Platinum & Radiant Gold) -->
+    <!-- 16-Spike Celestial Sunburst Points -->
+    <polygon points="100,0 108,18 138,4 136,24 170,16 160,38 194,40 176,62 200,74 180,92 200,108 176,120 194,142 166,146 174,174 146,168 140,196 118,182 100,200 82,182 60,196 54,168 26,174 34,146 6,142 24,120 0,108 20,92 0,74 24,62 6,40 40,38 30,16 64,24 62,4 92,18"
+             fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="2.5"/>
+
+    <!-- Layer 2: Platinum Reeded Edge Ring -->
+    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#lg_pure_platinum)" stroke-width="3"/>
+    <circle cx="100" cy="100" r="77" fill="url(#lg_obsidian_void)" stroke="url(#lg_emerald_divine)" stroke-width="2"/>
+    <circle cx="100" cy="100" r="77" fill="url(#lg_celestial_halo)"/>
+
+    <!-- 8 Radiant Brilliant-Cut Emerald Gemstones Embedded in Frame -->
+    <polygon points="100,6 105,13 100,20 95,13" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="166,34 173,38 168,45 161,41" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="194,100 187,105 180,100 187,95" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="166,166 161,173 155,168 160,161" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="100,194 95,187 100,180 105,187" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="34,166 40,161 45,168 39,173" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="6,100 13,95 20,100 13,105" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="34,34 39,27 45,32 40,39" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+
+    <!-- Central Artwork -->
+    
+    <g filter="url(#lg_glow_divine)">
+      <!-- Golden Roots Spread Outward in Radiance -->
+      <path d="M100,122 C90,132 70,140 48,146 M100,122 C110,132 130,140 152,146 M100,126 L100,148"
+            stroke="url(#lg_radiant_gold)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+      <!-- Mighty Platinum & Gold Trunk -->
+      <path d="M93,82 L90,126 L110,126 L107,82 Z" fill="url(#lg_pure_platinum)" stroke="url(#lg_radiant_gold)" stroke-width="2"/>
+
+      <!-- Great Spreading Platinum Branches -->
+      <path d="M93,84 C80,72 60,66 46,64 M107,84 C120,72 140,66 154,64 M98,82 L86,58 M102,82 L114,58 M100,82 L100,48"
+            stroke="url(#lg_pure_platinum)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+      <!-- Divine Emerald Foliage Cloud -->
+      <circle cx="46" cy="60" r="18" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
+      <circle cx="154" cy="60" r="18" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
+      <circle cx="84" cy="46" r="20" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
+      <circle cx="116" cy="46" r="20" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
+      <circle cx="100" cy="36" r="22" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.5"/>
+    </g>
+
+    <text x="100" y="152" font-family="'Cinzel', serif" font-size="8.5" font-weight="900"
+          fill="#34D399" text-anchor="middle" letter-spacing="1.5">20 TOPICS &bull; 200 NOTES</text>
+
+
+    <!-- Bottom Imperial Banner (Platinum & Radiant Aurum) -->
+    <path d="M42,156 L158,156 L148,178 L52,178 Z" fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="1.8"/>
+    <text x="100" y="173" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
+          fill="#000" text-anchor="middle" letter-spacing="3">SCHOLAR</text>
+  </g>
+</svg>

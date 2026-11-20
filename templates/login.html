@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,14 +13,13 @@
             try {
                 // Mirrors base.html's theme/palette logic so the sign-in
                 // page matches whatever the person last picked (falling
-                // back to the same app-wide Electric Grape dark default)
-                // instead of always showing the original light Liquid Rosé
-                // theme.
+                // back to the same app-wide Galaxy light default) instead
+                // of always showing the original light Liquid Rosé theme.
                 var saved = localStorage.getItem('solvestreak-theme');
-                document.documentElement.setAttribute('data-theme', saved || 'dark');
+                document.documentElement.setAttribute('data-theme', saved || 'light');
 
                 var savedPalette = localStorage.getItem('solvestreak-palette');
-                var paletteToApply = savedPalette || 'electric-grape';
+                var paletteToApply = savedPalette || 'galaxy';
                 if (paletteToApply !== 'classic') {
                     document.documentElement.setAttribute('data-palette', paletteToApply);
                 }
@@ -206,7 +205,7 @@
         <div class="login-ambient-blob login-blob-2" aria-hidden="true"></div>
 
         <div class="login-theme-corner">
-            <button type="button" class="icon-btn" data-theme-toggle aria-pressed="true" aria-label="Toggle theme">
+            <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Toggle theme">
                 <i data-lucide="moon" class="icon-moon"></i>
                 <i data-lucide="sun" class="icon-sun"></i>
             </button>

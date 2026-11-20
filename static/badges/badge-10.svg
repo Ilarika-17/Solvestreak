@@ -1,161 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="streak-badge-svg badge-svg-10">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-    <!-- Bronze Rim Gradient -->
-    <linearGradient id="b10_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFD699"/>
-      <stop offset="15%" stop-color="#C87A38"/>
-      <stop offset="45%" stop-color="#7A3D0C"/>
-      <stop offset="70%" stop-color="#C87A38"/>
-      <stop offset="85%" stop-color="#FFE0B2"/>
-      <stop offset="100%" stop-color="#5C2B05"/>
-    </linearGradient>
 
-    <!-- Bronze Bevel Ring -->
-    <linearGradient id="b10_bevel" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#522504"/>
-      <stop offset="35%" stop-color="#9C5217"/>
-      <stop offset="50%" stop-color="#FFD494"/>
-      <stop offset="75%" stop-color="#8F460E"/>
-      <stop offset="100%" stop-color="#3D1801"/>
-    </linearGradient>
-
-    <!-- Deep Sunken Dial -->
-    <radialGradient id="b10_dial" cx="50%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#47230B"/>
-      <stop offset="60%" stop-color="#241004"/>
-      <stop offset="100%" stop-color="#120701"/>
-    </radialGradient>
-
-    <!-- Warm Amber Glow -->
-    <radialGradient id="b10_amber_glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF9900" stop-opacity="0.6"/>
-      <stop offset="45%" stop-color="#FF6600" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#FF4500" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Flame Gradients -->
-    <linearGradient id="b10_flame_outer" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#C23600"/>
-      <stop offset="40%" stop-color="#FF5D00"/>
-      <stop offset="80%" stop-color="#FFAE00"/>
-      <stop offset="100%" stop-color="#FFD633"/>
-    </linearGradient>
-
-    <linearGradient id="b10_flame_core" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#FF7A00"/>
-      <stop offset="40%" stop-color="#FFC400"/>
-      <stop offset="75%" stop-color="#FFF59D"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
-    </linearGradient>
-
-    <!-- Plaque Gradient -->
-    <linearGradient id="b10_plaque" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFDFB0"/>
-      <stop offset="18%" stop-color="#BA6E2E"/>
-      <stop offset="60%" stop-color="#6E3508"/>
-      <stop offset="90%" stop-color="#944B13"/>
-      <stop offset="100%" stop-color="#421C02"/>
-    </linearGradient>
-
-    <!-- Plaque Text Gradient -->
-    <linearGradient id="b10_gold_txt" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="rr_silver_rim" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="40%" stop-color="#FFF0CC"/>
-      <stop offset="70%" stop-color="#FFCA66"/>
-      <stop offset="100%" stop-color="#B87326"/>
+      <stop offset="25%" stop-color="#CBD5E1"/>
+      <stop offset="50%" stop-color="#64748B"/>
+      <stop offset="75%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#334155"/>
     </linearGradient>
-
-    <!-- Filters -->
-    <filter id="b10_shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.55"/>
+    <linearGradient id="rr_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="30%" stop-color="#FCD34D"/>
+      <stop offset="70%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="rr_inner_slate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="rr_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="40%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="rr_core_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#047857" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="rr_drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
     </filter>
-    <filter id="b10_glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+    <filter id="rr_glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+
   </defs>
+  <g filter="url(#rr_drop)">
+    <!-- Faceted Octagonal Silver & Antique Gold Outer Rim -->
+    <polygon points="100,6 166,34 194,100 166,166 100,194 34,166 6,100 34,34"
+             fill="url(#rr_silver_rim)" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- Antique Gold Stepped Inset -->
+    <polygon points="100,12 162,38 188,100 162,162 100,188 38,162 12,100 38,38"
+             fill="none" stroke="url(#rr_gold_accent)" stroke-width="1.8"/>
+    <!-- Deep Slate Core Plate -->
+    <polygon points="100,18 158,42 182,100 158,158 100,182 42,158 18,100 42,42"
+             fill="url(#rr_inner_slate)" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="76" fill="url(#rr_core_glow)"/>
 
-  <g filter="url(#b10_shadow)">
-    <!-- Outer Shield / Dodecagon Medal -->
-    <polygon points="100,6 142,18 174,50 186,92 174,134 142,166 100,178 58,166 26,134 14,92 26,50 58,18"
-             fill="url(#b10_rim)" stroke="#3D1801" stroke-width="1.5"/>
+    <!-- 8 Emerald Faceted Corner Jewels -->
+    <polygon points="100,8 104,14 100,20 96,14" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="166,36 172,40 168,46 162,42" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="192,100 186,104 180,100 186,96" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="166,164 162,170 156,166 160,160" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="100,192 96,186 100,180 104,186" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="34,164 40,160 44,166 38,170" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="8,100 14,96 20,100 14,104" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="34,36 38,30 44,34 40,40" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
 
-    <!-- Inner Stepped Bevel -->
-    <polygon points="100,14 138,24 166,54 176,92 166,130 138,160 100,170 62,160 34,130 24,92 34,54 62,24"
-             fill="url(#b10_bevel)"/>
+    <!-- Central Artwork -->
+    
+    <!-- Prominent "10" Streak Milestone Medallion -->
+    <!-- Flaming Spark Emblem -->
+    <g transform="translate(100, 72)" filter="url(#rr_glow)">
+      <path d="M0,-24 C14,-10 22,6 22,20 C22,34 12,44 0,44 C-12,44 -22,34 -22,20 C-22,6 -14,-10 0,-24 Z"
+            fill="url(#rr_gold_accent)" stroke="#B45309" stroke-width="1.5"/>
+      <path d="M0,-12 C8,0 12,12 12,22 C12,30 6,36 0,36 C-6,36 -12,30 -12,22 C-12,12 -8,0 0,-12 Z" fill="#FFFBEB"/>
+    </g>
 
-    <!-- Concentric Circular Recessed Dial -->
-    <circle cx="100" cy="92" r="66" fill="url(#b10_dial)" stroke="#7A3D0C" stroke-width="2"/>
-    <circle cx="100" cy="92" r="61" fill="none" stroke="#FFD699" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.4"/>
-    <circle cx="100" cy="92" r="54" fill="none" stroke="#FFAE00" stroke-width="0.5" opacity="0.3"/>
+    <!-- Big Bold Streak Number: 10 -->
+    <text x="100" y="142" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="34" font-weight="900"
+          fill="url(#rr_gold_accent)" stroke="#451A03" stroke-width="1.8" text-anchor="middle" filter="url(#rr_glow)">10</text>
+    <text x="100" y="152" font-family="'Cinzel', serif" font-size="8.5" font-weight="800"
+          fill="#CBD5E1" text-anchor="middle" letter-spacing="3">DAYS</text>
 
-    <!-- 8 Bronze Rivets -->
-    <circle cx="100" cy="18" r="2.8" fill="#FFE0B2" stroke="#47230B" stroke-width="0.8"/>
-    <circle cx="152" cy="40" r="2.8" fill="#FFE0B2" stroke="#47230B" stroke-width="0.8"/>
-    <circle cx="174" cy="92" r="2.8" fill="#FFE0B2" stroke="#47230B" stroke-width="0.8"/>
-    <circle cx="152" cy="144" r="2.8" fill="#FFE0B2" stroke="#47230B" stroke-width="0.8"/>
-    <circle cx="100" cy="166" r="2.8" fill="#FFE0B2" stroke="#47230B" stroke-width="0.8"/>
-    <circle cx="48" cy="144" r="2.8" fill="#FFE0B2" stroke="#47230B" stroke-width="0.8"/>
-    <circle cx="26" cy="92" r="2.8" fill="#FFE0B2" stroke="#47230B" stroke-width="0.8"/>
-    <circle cx="48" cy="40" r="2.8" fill="#FFE0B2" stroke="#47230B" stroke-width="0.8"/>
 
-    <!-- Ambient Core Glow -->
-    <circle cx="100" cy="85" r="46" fill="url(#b10_amber_glow)"/>
-
-    <!-- Radiating Ember Spark Lines -->
-    <line x1="100" y1="42" x2="100" y2="48" stroke="#FFC400" stroke-width="1.2" opacity="0.6" stroke-linecap="round"/>
-    <line x1="68" y1="62" x2="73" y2="66" stroke="#FFC400" stroke-width="1.2" opacity="0.6" stroke-linecap="round"/>
-    <line x1="132" y1="62" x2="127" y2="66" stroke="#FFC400" stroke-width="1.2" opacity="0.6" stroke-linecap="round"/>
-
-    <!-- Floating Sparks -->
-    <circle cx="78" cy="74" r="1.5" fill="#FFE899" opacity="0.8"/>
-    <circle cx="122" cy="71" r="1.8" fill="#FFE899" opacity="0.8"/>
-    <circle cx="88" cy="52" r="1.2" fill="#FFFFFF" opacity="0.9"/>
-    <circle cx="114" cy="50" r="1.2" fill="#FFFFFF" opacity="0.9"/>
-
-    <!-- Center Flame: The Spark -->
-    <!-- Outer Flame Body -->
-    <path d="M100,44 C106,56 122,70 122,88 C122,106 112,118 100,121 C88,118 78,106 78,88 C78,74 88,60 93,52 C94,62 97,68 100,68 C102,68 103,60 100,44 Z"
-          fill="url(#b10_flame_outer)" filter="url(#b10_glow)"/>
-
-    <!-- Secondary Flame Tongue (Left Swirl) -->
-    <path d="M96,65 C92,72 84,79 84,91 C84,103 91,111 100,113 C94,109 91,102 91,94 C91,85 96,75 96,65 Z"
-          fill="#FF9400" opacity="0.85"/>
-
-    <!-- Secondary Flame Tongue (Right Leap) -->
-    <path d="M102,60 C107,67 114,75 114,87 C114,97 108,107 101,111 C106,106 108,98 108,90 C108,80 103,70 102,60 Z"
-          fill="#FFC000" opacity="0.85"/>
-
-    <!-- Core Flame (Blinding Ember Heart) -->
-    <path d="M100,62 C103,72 110,81 110,92 C110,103 105,109 100,110 C95,109 90,103 90,92 C90,83 95,74 97,68 C98,74 99,77 100,77 C101,77 101,70 100,62 Z"
-          fill="url(#b10_flame_core)"/>
-
-    <!-- Intense Center White Spark Diamond -->
-    <polygon points="100,84 102.5,90 108.5,92.5 102.5,95 100,101 97.5,95 91.5,92.5 97.5,90"
-             fill="#FFFFFF" opacity="0.95"/>
-    <circle cx="100" cy="92.5" r="2.2" fill="#FFFFFF"/>
-
-    <!-- Sculpted Bronze Plaque (Arch across base) -->
-    <path d="M54,142 L146,142 C152,142 156,146 154,153 L149,173 C148,177 144,180 139,180 L61,180 C56,180 52,177 51,173 L46,153 C44,146 48,142 54,142 Z"
-          fill="url(#b10_plaque)" stroke="#FFE0B2" stroke-width="1.2" filter="url(#b10_shadow)"/>
-
-    <path d="M58,146 L142,146 C145,146 147,148 146,152 L142,168 C141,171 138,173 135,173 L65,173 C62,173 59,171 58,168 L54,152 C53,148 55,146 58,146 Z"
-          fill="none" stroke="#3D1801" stroke-width="0.8"/>
-
-    <!-- Plaque Text: "10" -->
-    <text x="100" y="166" font-family="'Manrope', 'Cinzel', 'Trajan Pro', serif" font-size="19" font-weight="900"
-          fill="url(#b10_gold_txt)" text-anchor="middle" letter-spacing="1.5"
-          stroke="#421C02" stroke-width="0.7" style="paint-order: stroke fill;">10</text>
-
-    <!-- Tiny Subtitle: "DAYS" -->
-    <text x="100" y="177" font-family="'JetBrains Mono', 'Manrope', sans-serif" font-size="7" font-weight="800"
-          fill="#FFE0B2" text-anchor="middle" letter-spacing="2.2" opacity="0.9">DAYS</text>
-
-    <!-- Specular Highlight Curve over the medal -->
-    <path d="M38,48 C55,28 80,18 108,18 C135,18 152,26 160,35 C146,30 128,26 106,26 C75,26 50,36 38,48 Z"
-          fill="#FFFFFF" opacity="0.25"/>
+    <!-- Bottom Antique Gold Inscription Plaque -->
+    <path d="M52,160 L148,160 L142,176 L58,176 Z" fill="url(#rr_gold_accent)" stroke="#451A03" stroke-width="1.4"/>
+    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8.5" font-weight="900"
+          fill="#1E293B" text-anchor="middle" letter-spacing="2">THE SPARK</text>
   </g>
 </svg>

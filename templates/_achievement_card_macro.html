@@ -1,0 +1,100 @@
+{#- Single achievement-card macro -- the exact card markup the old flat
+   56-badge grid used (same classes, same data-achievement-* attributes,
+   same is-unavailable/"Coming Soon" and is-locked/is-earned handling), so
+   the per-category Achievement Gallery grids below produce byte-for-byte
+   identical cards and static/achievements.js (which reads cards purely by
+   class and data-attribute, with no hardcoded id list) keeps working with
+   zero changes. -#}
+{% macro achievement_card(a, delay_index) %}
+<article class="card achievement-card {{ a.rarity_class }} {{ 'is-earned' if a.earned else 'is-locked' }} {{ 'is-unavailable' if not a.is_available else '' }}"
+         data-achievement-id="{{ a.id }}"
+         data-achievement-name="{{ a.name }}"
+         data-achievement-subtitle="{{ a.subtitle }}"
+         data-achievement-rarity="{{ a.rarity }}"
+         data-achievement-desc="{{ a.description }}"
+         data-achievement-svg="{{ a.svg }}"
+         data-achievement-earned="{{ 'true' if a.earned else 'false' }}"
+         data-achievement-date="{{ a.earned_date or '' }}"
+         data-achievement-progress="{{ a.progress_pct }}"
+         data-achievement-label="{{ a.progress_label }}"
+         data-achievement-hint="{{ a.animation_hint }}"
+         data-achievement-target="{{ a.progress_target }}"
+         data-achievement-current="{{ a.progress_current }}"
+         tabindex="0"
+         role="button"
+         aria-label="{{ a.name }} ({{ a.rarity }}): {{ 'Unlocked' if a.earned else 'Locked' }} - {{ a.description }}">
+
+    <!-- Ambient Glow & Specular Sheen -->
+    <div class="achieve-ambient-glow" aria-hidden="true"></div>
+    <div class="achieve-shimmer-sweep" aria-hidden="true"></div>
+
+    <!-- Card Header: Rarity & Status -->
+    <div class="achieve-card-header">
+        <span class="achieve-rarity-pill {{ a.rarity_class }}">
+            <span class="achieve-rarity-dot" aria-hidden="true"></span>
+            {{ a.rarity|upper }}
+        </span>
+
+        {% if a.earned %}
+        <span class="achieve-status-pill is-earned" title="Unlocked on {{ a.earned_date }}">
+            <i data-lucide="check" class="status-icon"></i> Unlocked
+        </span>
+        {% elif not a.is_available %}
+        <span class="achieve-status-pill is-coming-soon" style="background: rgba(148, 163, 184, 0.15); color: #94A3B8; border: 1px solid rgba(148, 163, 184, 0.3);">
+            <i data-lucide="clock" class="status-icon"></i> Coming Soon
+        </span>
+        {% else %}
+        <span class="achieve-status-pill is-locked">
+            <i data-lucide="lock" class="status-icon"></i> Locked
+        </span>
+        {% endif %}
+    </div>
+
+    <!-- 3D Medal Stage with Floating Breathing Animation -->
+    <div class="achieve-emblem-stage" style="animation-delay: {{ (delay_index % 8) * 0.25 }}s;">
+        <div class="achieve-emblem-wrap">
+            <img src="{{ url_for('static', filename='badges/' ~ a.svg) }}"
+                 alt="{{ a.name }} Badge"
+                 class="achieve-emblem-img"
+                 loading="lazy">
+
+            {% if not a.earned %}
+            <div class="achieve-lock-overlay" aria-hidden="true">
+                <div class="achieve-lock-orb">
+                    <i data-lucide="lock" class="achieve-lock-icon"></i>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Typography & Concept Details -->
+    <div class="achieve-card-body">
+        <h4 class="achieve-title">{{ a.name }}</h4>
+        <p class="achieve-subtitle">{{ a.subtitle }}</p>
+        <p class="achieve-desc">{{ a.description }}</p>
+
+        <!-- Progress / Unlock Date Footer -->
+        <div class="achieve-card-footer">
+            {% if a.earned %}
+            <div class="achieve-earned-stamp">
+                <i data-lucide="sparkles"></i>
+                <span>Unlocked {{ a.earned_date }}</span>
+            </div>
+            {% else %}
+            <div class="achieve-progress-box">
+                <div class="achieve-progress-bar">
+                    <div class="achieve-progress-fill" style="width: {{ [a.progress_pct, 4]|max }}%;"></div>
+                </div>
+                <span class="achieve-progress-label">{{ a.progress_label }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Inspect & View Details Button -->
+        <button type="button" class="btn btn-secondary btn-sm achieve-inspect-btn" aria-label="Inspect {{ a.name }} badge in 3D">
+            <i data-lucide="maximize-2"></i> Inspect Badge
+        </button>
+    </div>
+</article>
+{% endmacro %}

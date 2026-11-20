@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
+  <defs>
+
+    <linearGradient id="rr_silver_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#CBD5E1"/>
+      <stop offset="50%" stop-color="#64748B"/>
+      <stop offset="75%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="rr_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="30%" stop-color="#FCD34D"/>
+      <stop offset="70%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="rr_inner_slate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="rr_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="40%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="rr_core_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#047857" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="rr_drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="rr_glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+  </defs>
+  <g filter="url(#rr_drop)">
+    <!-- Faceted Octagonal Silver & Antique Gold Outer Rim -->
+    <polygon points="100,6 166,34 194,100 166,166 100,194 34,166 6,100 34,34"
+             fill="url(#rr_silver_rim)" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- Antique Gold Stepped Inset -->
+    <polygon points="100,12 162,38 188,100 162,162 100,188 38,162 12,100 38,38"
+             fill="none" stroke="url(#rr_gold_accent)" stroke-width="1.8"/>
+    <!-- Deep Slate Core Plate -->
+    <polygon points="100,18 158,42 182,100 158,158 100,182 42,158 18,100 42,42"
+             fill="url(#rr_inner_slate)" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="76" fill="url(#rr_core_glow)"/>
+
+    <!-- 8 Emerald Faceted Corner Jewels -->
+    <polygon points="100,8 104,14 100,20 96,14" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="166,36 172,40 168,46 162,42" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="192,100 186,104 180,100 186,96" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="166,164 162,170 156,166 160,160" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="100,192 96,186 100,180 104,186" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="34,164 40,160 44,166 38,170" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="8,100 14,96 20,100 14,104" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <polygon points="34,36 38,30 44,34 40,40" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+
+    <!-- Central Artwork -->
+    
+    <!-- Rotating Interlocking Gears Behind Brain -->
+    <!-- Gear 1 (Top Left) -->
+    <g transform="translate(68, 70)" fill="none" stroke="url(#rr_gold_accent)" stroke-width="2" opacity="0.75">
+      <circle cx="0" cy="0" r="20"/>
+      <circle cx="0" cy="0" r="12" fill="#0F172A"/>
+      <line x1="0" y1="-24" x2="0" y2="24"/><line x1="-24" y1="0" x2="24" y2="0"/>
+    </g>
+    <!-- Gear 2 (Top Right) -->
+    <g transform="translate(132, 70)" fill="none" stroke="url(#rr_gold_accent)" stroke-width="2" opacity="0.75">
+      <circle cx="0" cy="0" r="20"/>
+      <circle cx="0" cy="0" r="12" fill="#0F172A"/>
+      <line x1="0" y1="-24" x2="0" y2="24"/><line x1="-24" y1="0" x2="24" y2="0"/>
+    </g>
+    <!-- Gear 3 (Bottom Center) -->
+    <g transform="translate(100, 136)" fill="none" stroke="url(#rr_silver_rim)" stroke-width="2" opacity="0.75">
+      <circle cx="0" cy="0" r="16"/>
+      <circle cx="0" cy="0" r="9" fill="#0F172A"/>
+      <line x1="0" y1="-20" x2="0" y2="20"/><line x1="-20" y1="0" x2="20" y2="0"/>
+    </g>
+
+    <!-- Mechanical Brain (Graphite & Dark Metallic with Emerald Core) -->
+    <!-- Left Cortex -->
+    <path d="M96,56 C78,56 64,68 64,86 C64,96 70,104 68,114 C66,122 74,132 88,136 L96,136 Z"
+          fill="#1E293B" stroke="url(#rr_silver_rim)" stroke-width="2"/>
+    <!-- Right Cortex -->
+    <path d="M104,56 C122,56 136,68 136,86 C136,96 130,104 132,114 C134,122 126,132 112,136 L104,136 Z"
+          fill="#1E293B" stroke="url(#rr_silver_rim)" stroke-width="2"/>
+
+    <!-- Central Fissure Core -->
+    <line x1="100" y1="56" x2="100" y2="136" stroke="url(#rr_emerald)" stroke-width="3" filter="url(#rr_glow)"/>
+
+    <!-- Circuit Traces Pulsing Through Brain -->
+    <g stroke="url(#rr_emerald)" stroke-width="1.8" fill="none" stroke-linecap="round" filter="url(#rr_glow)">
+      <path d="M78,72 L88,72 L92,80"/>
+      <path d="M72,92 L82,92 L86,102"/>
+      <path d="M78,118 L86,118 L92,112"/>
+      <path d="M122,72 L112,72 L108,80"/>
+      <path d="M128,92 L118,92 L114,102"/>
+      <path d="M122,118 L114,118 L108,112"/>
+    </g>
+
+    <!-- Glowing Synapse Energy Nodes -->
+    <circle cx="92" cy="80" r="3" fill="#A7F3D0" filter="url(#rr_glow)"/>
+    <circle cx="108" cy="80" r="3" fill="#A7F3D0" filter="url(#rr_glow)"/>
+    <circle cx="86" cy="102" r="3" fill="#A7F3D0" filter="url(#rr_glow)"/>
+    <circle cx="114" cy="102" r="3" fill="#A7F3D0" filter="url(#rr_glow)"/>
+
+    <!-- Golden Energy Pulse Ring Surrounding Brain -->
+    <ellipse cx="100" cy="96" rx="46" ry="16" fill="none" stroke="url(#rr_gold_accent)" stroke-width="2" filter="url(#rr_glow)" transform="rotate(-15 100 96)"/>
+
+
+    <!-- Bottom Antique Gold Inscription Plaque -->
+    <path d="M52,160 L148,160 L142,176 L58,176 Z" fill="url(#rr_gold_accent)" stroke="#451A03" stroke-width="1.4"/>
+    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8.5" font-weight="900"
+          fill="#1E293B" text-anchor="middle" letter-spacing="2">LOGIC</text>
+  </g>
+</svg>

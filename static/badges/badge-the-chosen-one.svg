@@ -1,148 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg badge-the-chosen-one">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-    <!-- Radiant 24K Antique Gold -->
-    <linearGradient id="co_radiant_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+
+    <linearGradient id="lg_radiant_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="20%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#EAB308"/>
+      <stop offset="70%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="lg_pure_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="15%" stop-color="#FFE885"/>
-      <stop offset="35%" stop-color="#E5B22A"/>
-      <stop offset="60%" stop-color="#8F6407"/>
-      <stop offset="85%" stop-color="#FFDF6D"/>
-      <stop offset="100%" stop-color="#5E3F03"/>
+      <stop offset="25%" stop-color="#F1F5F9"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="75%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-
-    <!-- Deep Volcanic Obsidian Armor -->
-    <linearGradient id="co_obsidian" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#242833"/>
-      <stop offset="30%" stop-color="#12151B"/>
-      <stop offset="70%" stop-color="#07090D"/>
-      <stop offset="100%" stop-color="#020305"/>
+    <linearGradient id="lg_obsidian_void" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-
-    <!-- Celestial Golden Flame -->
-    <linearGradient id="co_flame" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#B45309"/>
-      <stop offset="30%" stop-color="#F59E0B"/>
-      <stop offset="60%" stop-color="#FDE047"/>
-      <stop offset="90%" stop-color="#FFFBEB"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
+    <linearGradient id="lg_emerald_divine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="25%" stop-color="#6EE7B7"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="85%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-
-    <!-- Diamond Jewel Gradient -->
-    <linearGradient id="co_diamond" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="50%" stop-color="#E0F7FA"/>
-      <stop offset="100%" stop-color="#80DEEA"/>
-    </linearGradient>
-
-    <radialGradient id="co_celestial_aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFD700" stop-opacity="0.5"/>
-      <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.25"/>
-      <stop offset="80%" stop-color="#B45309" stop-opacity="0.1"/>
+    <radialGradient id="lg_celestial_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.3"/>
+      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-
-    <filter id="co_shadow" x="-25%" y="-25%" width="150%" height="150%">
-      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000000" flood-opacity="0.8"/>
+    <filter id="lg_shadow_deep" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.85"/>
     </filter>
-    <filter id="co_bloom" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+    <filter id="lg_glow_divine" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+
   </defs>
+  <g filter="url(#lg_shadow_deep)">
+    <!-- Multi-Layered Imperial Outer Crown Sunburst Frame (Platinum & Radiant Gold) -->
+    <!-- 16-Spike Celestial Sunburst Points -->
+    <polygon points="100,0 108,18 138,4 136,24 170,16 160,38 194,40 176,62 200,74 180,92 200,108 176,120 194,142 166,146 174,174 146,168 140,196 118,182 100,200 82,182 60,196 54,168 26,174 34,146 6,142 24,120 0,108 20,92 0,74 24,62 6,40 40,38 30,16 64,24 62,4 92,18"
+             fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="2.5"/>
 
-  <g filter="url(#co_shadow)">
-    <!-- Celestial Sunburst Halo Rays -->
-    <g stroke="url(#co_radiant_gold)" stroke-width="1.2" opacity="0.6">
-      <line x1="100" y1="4" x2="100" y2="24"/>
-      <line x1="130" y1="10" x2="124" y2="28"/>
-      <line x1="158" y1="26" x2="146" y2="40"/>
-      <line x1="180" y1="50" x2="164" y2="60"/>
-      <line x1="192" y1="80" x2="174" y2="84"/>
-      <line x1="70" y1="10" x2="76" y2="28"/>
-      <line x1="42" y1="26" x2="54" y2="40"/>
-      <line x1="20" y1="50" x2="36" y2="60"/>
-      <line x1="8" y1="80" x2="26" y2="84"/>
+    <!-- Layer 2: Platinum Reeded Edge Ring -->
+    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#lg_pure_platinum)" stroke-width="3"/>
+    <circle cx="100" cy="100" r="77" fill="url(#lg_obsidian_void)" stroke="url(#lg_emerald_divine)" stroke-width="2"/>
+    <circle cx="100" cy="100" r="77" fill="url(#lg_celestial_halo)"/>
+
+    <!-- 8 Radiant Brilliant-Cut Emerald Gemstones Embedded in Frame -->
+    <polygon points="100,6 105,13 100,20 95,13" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="166,34 173,38 168,45 161,41" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="194,100 187,105 180,100 187,95" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="166,166 161,173 155,168 160,161" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="100,194 95,187 100,180 105,187" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="34,166 40,161 45,168 39,173" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="6,100 13,95 20,100 13,105" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <polygon points="34,34 39,27 45,32 40,39" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+
+    <!-- Central Artwork -->
+    
+    <!-- Phoenix Wings Unfolding Behind Royal Crown -->
+    <g filter="url(#lg_glow_divine)">
+      <path d="M96,90 C76,56 46,36 24,42 C32,62 48,86 68,104 C52,94 40,104 46,118 C58,122 76,120 92,112 Z"
+            fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="2"/>
+      <path d="M104,90 C124,56 154,36 176,42 C168,62 152,86 132,104 C148,94 160,104 154,118 C142,122 124,120 108,112 Z"
+            fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="2"/>
     </g>
 
-    <!-- PHOENIX-INSPIRED WINGS UNFOLDING BEHIND CREST -->
-    <!-- Left Phoenix Wing -->
-    <g fill="url(#co_radiant_gold)" stroke="#3D2903" stroke-width="0.8">
-      <path d="M44,88 C20,70 12,42 22,26 C30,42 42,58 54,68 Z"/>
-      <path d="M42,98 C18,84 8,62 14,46 C24,60 38,72 48,82 Z"/>
-      <path d="M46,110 C24,102 12,82 16,68 C26,80 40,92 50,100 Z"/>
-    </g>
-    <!-- Right Phoenix Wing -->
-    <g fill="url(#co_radiant_gold)" stroke="#3D2903" stroke-width="0.8">
-      <path d="M156,88 C180,70 188,42 178,26 C170,42 158,58 146,68 Z"/>
-      <path d="M158,98 C182,84 192,62 186,46 C176,60 162,72 152,82 Z"/>
-      <path d="M154,110 C176,102 188,82 184,68 C174,80 160,92 150,100 Z"/>
+    <!-- Radiant Golden Flame Emerging Beneath Crown -->
+    <g transform="translate(100, 96)" filter="url(#lg_glow_divine)">
+      <path d="M0,-24 C14,-10 20,6 20,18 C20,32 12,40 0,40 C-12,40 -20,32 -20,18 C-20,6 -14,-10 0,-24 Z"
+            fill="url(#lg_radiant_gold)" stroke="#78350F" stroke-width="1.5"/>
+      <path d="M0,-12 C8,0 12,10 12,18 C12,26 6,32 0,32 C-6,32 -12,26 -12,18 C-12,10 -8,0 0,-12 Z" fill="#FFFBEB"/>
     </g>
 
-    <!-- Imperial Crest Armor Plate (Obsidian) -->
-    <path d="M100,12 C126,12 160,20 174,46 C186,68 182,104 172,128 C162,150 140,170 100,182 C60,170 38,150 28,128 C18,104 14,68 26,46 C40,20 74,12 100,12 Z"
-          fill="url(#co_radiant_gold)" stroke="#2E1F03" stroke-width="1.8"/>
+    <!-- Magnificent Imperial Crown -->
+    <g filter="url(#lg_glow_divine)">
+      <path d="M64,116 L136,116 L130,106 L70,106 Z" fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="1.8"/>
+      <circle cx="76" cy="111" r="2.5" fill="#FFF"/><circle cx="88" cy="111" r="3" fill="url(#lg_emerald_divine)"/>
+      <circle cx="100" cy="111" r="3.5" fill="#FFF"/><circle cx="112" cy="111" r="3" fill="url(#lg_emerald_divine)"/>
+      <circle cx="124" cy="111" r="2.5" fill="#FFF"/>
 
-    <path d="M100,18 C122,18 152,25 164,48 C174,68 170,100 162,122 C154,142 134,160 100,172 C66,160 46,142 38,122 C30,100 26,68 36,48 C48,25 78,18 100,18 Z"
-          fill="url(#co_obsidian)"/>
-
-    <!-- Concentric Celestial Ring & Ambient Glow -->
-    <circle cx="100" cy="94" r="54" fill="none" stroke="url(#co_radiant_gold)" stroke-width="1.6"/>
-    <circle cx="100" cy="94" r="50" fill="#07090D"/>
-    <circle cx="100" cy="94" r="48" fill="url(#co_celestial_aura)"/>
-
-    <!-- ROARING CELESTIAL GOLDEN FLAME -->
-    <path d="M100,42 C110,56 126,70 126,92 C126,114 114,124 100,126 C86,124 74,114 74,92 C74,74 88,58 92,50 C94,62 97,70 100,70 C103,70 104,56 100,42 Z"
-          fill="url(#co_flame)" filter="url(#co_bloom)"/>
-
-    <!-- Inner Core Solar Diamond Flare -->
-    <path d="M100,64 C104,74 112,84 112,96 C112,108 106,116 100,118 C94,116 88,108 88,96 C88,84 94,76 96,70 C98,76 99,80 100,80 C101,80 102,72 100,64 Z"
-          fill="#FFFFFF"/>
-
-    <!-- MAGNIFICENT 7-POINT IMPERIAL ROYAL CROWN -->
-    <g filter="url(#co_bloom)">
-      <!-- Crown Velvet Cap -->
-      <path d="M80,26 C80,20 88,16 100,16 C112,16 120,20 120,26 Z" fill="#3D0B20"/>
-      <!-- Crown Gold Arch & Spires -->
-      <path d="M72,28 L76,16 L84,24 L92,14 L100,8 L108,14 L116,24 L124,16 L128,28 Z"
-            fill="url(#co_radiant_gold)" stroke="#3D2903" stroke-width="0.8"/>
-      <path d="M70,28 L130,28 C130,31 126,33 100,33 C74,33 70,31 70,28 Z"
-            fill="url(#co_radiant_gold)" stroke="#FFE885" stroke-width="0.6"/>
-
-      <!-- 7 Brilliant Diamonds on Crown Tips -->
-      <polygon points="76,16 78,18 76,20 74,18" fill="url(#co_diamond)"/>
-      <polygon points="84,24 86,26 84,28 82,26" fill="url(#co_diamond)"/>
-      <polygon points="92,14 94,16 92,18 90,16" fill="url(#co_diamond)"/>
-      <!-- Imperial Center Crown Diamond -->
-      <polygon points="100,7 102.5,10 100,13 97.5,10" fill="url(#co_diamond)"/>
-      <circle cx="100" cy="10" r="1.4" fill="#FFFFFF"/>
-      <polygon points="108,14 110,16 108,18 106,16" fill="url(#co_diamond)"/>
-      <polygon points="116,24 118,26 116,28 114,26" fill="url(#co_diamond)"/>
-      <polygon points="124,16 126,18 124,20 122,18" fill="url(#co_diamond)"/>
+      <path d="M70,106 L62,76 L82,92 L100,60 L118,92 L138,76 L130,106 Z"
+            fill="url(#lg_pure_platinum)" stroke="url(#lg_radiant_gold)" stroke-width="2"/>
+      <circle cx="100" cy="60" r="5" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
     </g>
 
-    <!-- 4 Cardinal Sparkling Diamond Stars on Frame -->
-    <g fill="#FFFFFF">
-      <polygon points="100,2 101.5,6 105,7.5 101.5,9 100,13 98.5,9 95,7.5 98.5,6"/>
-      <polygon points="182,42 183.5,45 186,46 183.5,47 182,50 180.5,47 178,46 180.5,45"/>
-      <polygon points="18,42 19.5,45 22,46 19.5,47 18,50 16.5,47 14,46 16.5,45"/>
-      <polygon points="100,183 101.5,186 105,187.5 101.5,189 100,192 98.5,189 95,187.5 98.5,186"/>
-    </g>
+    <text x="100" y="148" font-family="'Cinzel', serif" font-size="9" font-weight="900"
+          fill="#FDE047" text-anchor="middle" letter-spacing="2">365 DAYS STREAK</text>
 
-    <!-- Royal Cartouche Plaque -->
-    <path d="M46,148 C36,148 38,160 44,168 L52,176 C68,184 132,184 148,176 L156,168 C162,160 164,148 154,148 C146,148 144,152 138,152 C120,150 80,150 62,152 C56,152 54,148 46,148 Z"
-          fill="url(#co_radiant_gold)" stroke="#FFF5C2" stroke-width="1.6" filter="url(#co_shadow)"/>
 
-    <path d="M52,152 C66,150 134,150 148,152 C153,153 155,158 151,164 L145,172 C134,178 66,178 55,172 L49,164 C45,158 47,153 52,152 Z"
-          fill="#0D0F14" stroke="url(#co_radiant_gold)" stroke-width="0.8"/>
-
-    <text x="100" y="166" font-family="'Manrope', sans-serif" font-size="11" font-weight="900"
-          fill="#FFFDF0" text-anchor="middle" letter-spacing="1.5"
-          stroke="#E5B22A" stroke-width="0.8" style="paint-order: stroke fill;">THE CHOSEN ONE</text>
-
-    <text x="100" y="176" font-family="'JetBrains Mono', sans-serif" font-size="6.5" font-weight="900"
-          fill="#FFDF6D" text-anchor="middle" letter-spacing="2.2">365 DAYS OF DEDICATION</text>
+    <!-- Bottom Imperial Banner (Platinum & Radiant Aurum) -->
+    <path d="M42,156 L158,156 L148,178 L52,178 Z" fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="1.8"/>
+    <text x="100" y="173" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
+          fill="#000" text-anchor="middle" letter-spacing="3">CHOSEN ONE</text>
   </g>
 </svg>

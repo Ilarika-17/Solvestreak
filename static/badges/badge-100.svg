@@ -1,186 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="streak-badge-svg badge-svg-100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-    <!-- Rich Antique Gold Multi-Stop Gradient -->
-    <linearGradient id="b100_gold_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF4B8"/>
-      <stop offset="15%" stop-color="#E5BE53"/>
-      <stop offset="35%" stop-color="#9C771C"/>
-      <stop offset="55%" stop-color="#5E4306"/>
-      <stop offset="75%" stop-color="#CFA43A"/>
-      <stop offset="90%" stop-color="#FFF9D2"/>
-      <stop offset="100%" stop-color="#7A560A"/>
-    </linearGradient>
 
-    <!-- Champagne Lustre Bevel -->
-    <linearGradient id="b100_champagne" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#473408"/>
-      <stop offset="30%" stop-color="#A8872E"/>
-      <stop offset="50%" stop-color="#FFF5C2"/>
-      <stop offset="70%" stop-color="#C29D38"/>
-      <stop offset="100%" stop-color="#2E2003"/>
+    <linearGradient id="ep_gold_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="20%" stop-color="#FCD34D"/>
+      <stop offset="45%" stop-color="#D97706"/>
+      <stop offset="70%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-
-    <!-- Deep Royal Gold Dial -->
-    <radialGradient id="b100_dial" cx="50%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#382909"/>
-      <stop offset="65%" stop-color="#1F1502"/>
-      <stop offset="100%" stop-color="#0A0701"/>
+    <linearGradient id="ep_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#E2E8F0"/>
+      <stop offset="70%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="ep_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="ep_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="30%" stop-color="#34D399"/>
+      <stop offset="70%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="ep_radiant_aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Laurel Gold Gradient -->
-    <linearGradient id="b100_laurel" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFF4B8"/>
-      <stop offset="35%" stop-color="#E5B942"/>
-      <stop offset="70%" stop-color="#9E7617"/>
-      <stop offset="100%" stop-color="#5E4105"/>
-    </linearGradient>
-
-    <!-- 8-Point Golden Achievement Star -->
-    <linearGradient id="b100_star_facet1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF7C2"/>
-      <stop offset="100%" stop-color="#D9A82E"/>
-    </linearGradient>
-    <linearGradient id="b100_star_facet2" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#8F6A15"/>
-      <stop offset="100%" stop-color="#C49625"/>
-    </linearGradient>
-
-    <!-- Golden Roaring Flame -->
-    <linearGradient id="b100_flame" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#B34700"/>
-      <stop offset="30%" stop-color="#FF7700"/>
-      <stop offset="65%" stop-color="#FFC400"/>
-      <stop offset="90%" stop-color="#FFF099"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
-    </linearGradient>
-
-    <!-- Royal Scroll Plaque -->
-    <linearGradient id="b100_scroll" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFF8D6"/>
-      <stop offset="25%" stop-color="#DEC062"/>
-      <stop offset="65%" stop-color="#876311"/>
-      <stop offset="85%" stop-color="#BA932D"/>
-      <stop offset="100%" stop-color="#4A3403"/>
-    </linearGradient>
-
-    <filter id="b100_shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.65"/>
+    <filter id="ep_drop" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.75"/>
     </filter>
-    <filter id="b100_glow" x="-30%" y="-30%" width="160%" height="160%">
+    <filter id="ep_glow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="3.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+
   </defs>
+  <g filter="url(#ep_drop)">
+    <!-- 12-Point Star Shield Frame: Pure Gold & Platinum -->
+    <polygon points="100,4 124,20 152,12 166,38 194,52 188,80 200,100 188,120 194,148 166,162 152,188 124,180 100,196 76,180 48,188 34,162 6,148 12,120 0,100 12,80 6,52 34,38 48,12 76,20"
+             fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="2.5"/>
 
-  <g filter="url(#b100_shadow)">
-    <!-- Left Laurel Branch -->
-    <g fill="url(#b100_laurel)" stroke="#4A3403" stroke-width="0.6">
-      <path d="M36,134 C30,126 31,118 41,118 C47,126 44,134 36,134 Z"/>
-      <path d="M31,118 C24,110 26,102 36,102 C42,110 39,118 31,118 Z"/>
-      <path d="M28,102 C20,94 22,86 32,86 C38,94 35,102 28,102 Z"/>
-      <path d="M28,84 C20,76 23,68 33,68 C39,76 36,84 28,84 Z"/>
-      <path d="M32,66 C25,58 30,50 40,52 C44,60 40,67 32,66 Z"/>
-      <path d="M40,50 C34,42 41,36 50,40 C53,48 48,53 40,50 Z"/>
-      <path d="M52,36 C48,28 58,24 66,30 C67,38 61,42 52,36 Z"/>
-      <path d="M45,124 C44,116 50,112 55,118 C54,125 48,127 45,124 Z"/>
-      <path d="M41,106 C39,98 46,94 51,100 C50,107 44,109 41,106 Z"/>
-      <path d="M39,88 C38,80 44,76 50,82 C49,89 42,91 39,88 Z"/>
-      <path d="M42,70 C41,62 48,58 54,64 C53,71 46,73 42,70 Z"/>
-      <path d="M68,34 C44,48 30,76 34,116 C36,126 42,138 48,144" fill="none" stroke="url(#b100_gold_rim)" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Inner Platinum Stepped Rim -->
+    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#ep_platinum)" stroke-width="2.5"/>
+    <circle cx="100" cy="100" r="77" fill="url(#ep_obsidian)" stroke="#047857" stroke-width="1.8"/>
+    <circle cx="100" cy="100" r="77" fill="url(#ep_radiant_aura)"/>
+
+    <!-- 4 Brilliant Emerald Corner Gems -->
+    <circle cx="100" cy="18" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
+    <circle cx="182" cy="100" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
+    <circle cx="100" cy="182" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
+    <circle cx="18" cy="100" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
+
+    <!-- Central Artwork -->
+    
+    <!-- Laurel Wreath of Victory -->
+    <g stroke="url(#ep_gold_rim)" stroke-width="1" fill="url(#ep_gold_rim)" opacity="0.95">
+      <path d="M50,118 C44,96 52,70 70,54" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="46" cy="112" rx="7" ry="3.5" transform="rotate(-30 46 112)"/>
+      <ellipse cx="45" cy="96" rx="7" ry="3.5" transform="rotate(-15 45 96)"/>
+      <ellipse cx="50" cy="80" rx="7" ry="3.5" transform="rotate(10 50 80)"/>
+      <ellipse cx="60" cy="66" rx="7" ry="3.5" transform="rotate(35 60 66)"/>
+      <ellipse cx="72" cy="54" rx="7" ry="3.5" transform="rotate(55 72 54)"/>
+
+      <path d="M150,118 C156,96 148,70 130,54" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="154" cy="112" rx="7" ry="3.5" transform="rotate(30 154 112)"/>
+      <ellipse cx="155" cy="96" rx="7" ry="3.5" transform="rotate(15 155 96)"/>
+      <ellipse cx="150" cy="80" rx="7" ry="3.5" transform="rotate(-10 150 80)"/>
+      <ellipse cx="140" cy="66" rx="7" ry="3.5" transform="rotate(-35 140 66)"/>
+      <ellipse cx="128" cy="54" rx="7" ry="3.5" transform="rotate(-55 128 54)"/>
     </g>
 
-    <!-- Right Laurel Branch -->
-    <g fill="url(#b100_laurel)" stroke="#4A3403" stroke-width="0.6">
-      <path d="M164,134 C170,126 169,118 159,118 C153,126 156,134 164,134 Z"/>
-      <path d="M169,118 C176,110 174,102 164,102 C158,110 161,118 169,118 Z"/>
-      <path d="M172,102 C180,94 178,86 168,86 C162,94 165,102 172,102 Z"/>
-      <path d="M172,84 C180,76 177,68 167,68 C161,76 164,84 172,84 Z"/>
-      <path d="M168,66 C175,58 170,50 160,52 C156,60 160,67 168,66 Z"/>
-      <path d="M160,50 C166,42 159,36 150,40 C147,48 152,53 160,50 Z"/>
-      <path d="M148,36 C152,28 142,24 134,30 C133,38 139,42 148,36 Z"/>
-      <path d="M155,124 C156,116 150,112 145,118 C146,125 152,127 155,124 Z"/>
-      <path d="M159,106 C161,98 154,94 149,100 C150,107 156,109 159,106 Z"/>
-      <path d="M161,88 C162,80 156,76 150,82 C151,89 158,91 161,88 Z"/>
-      <path d="M158,70 C159,62 152,58 146,64 C147,71 154,73 158,70 Z"/>
-      <path d="M132,34 C156,48 170,76 166,116 C164,126 158,138 152,144" fill="none" stroke="url(#b100_gold_rim)" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Radiant Golden Star atop 100 -->
+    <g transform="translate(100, 56)" filter="url(#ep_glow)">
+      <polygon points="0,-16 4.5,-4.5 16,0 4.5,4.5 0,16 -4.5,4.5 -16,0 -4.5,-4.5" fill="url(#ep_gold_rim)" stroke="#FFF" stroke-width="1"/>
+      <circle cx="0" cy="0" r="4" fill="#FFFBEB"/>
     </g>
 
-    <!-- Bottom Ribbon Bow tying laurels -->
-    <path d="M92,143 C88,140 82,141 82,146 C82,151 90,152 95,148 Z" fill="url(#b100_laurel)"/>
-    <path d="M108,143 C112,140 118,141 118,146 C118,151 110,152 105,148 Z" fill="url(#b100_laurel)"/>
-    <circle cx="100" cy="146" r="3.2" fill="#FFE57F" stroke="#5E4306" stroke-width="0.8"/>
+    <!-- Big Bold Streak Number: 100 -->
+    <text x="100" y="120" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="34" font-weight="900"
+          fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="1.8" text-anchor="middle" filter="url(#ep_glow)">100</text>
+    <text x="100" y="136" font-family="'Cinzel', serif" font-size="9" font-weight="800"
+          fill="#E2E8F0" text-anchor="middle" letter-spacing="3">CENTURY</text>
 
-    <!-- Heavy Antique Gold Coin Medallion Body -->
-    <circle cx="100" cy="84" r="59" fill="url(#b100_gold_rim)" stroke="#382502" stroke-width="1.6"/>
-    <circle cx="100" cy="84" r="55.5" fill="none" stroke="#FFF7C2" stroke-width="1.2" stroke-dasharray="2,2"/>
-    <circle cx="100" cy="84" r="53" fill="url(#b100_champagne)"/>
-    <circle cx="100" cy="84" r="49" fill="url(#b100_dial)" stroke="#CFA43A" stroke-width="1.2"/>
 
-    <!-- Sunburst Guilloché Rays in Dial -->
-    <g stroke="#E5BE53" stroke-width="0.6" opacity="0.35">
-      <line x1="100" y1="40" x2="100" y2="128"/>
-      <line x1="56" y1="84" x2="144" y2="84"/>
-      <line x1="69" y1="53" x2="131" y2="115"/>
-      <line x1="131" y1="53" x2="69" y2="115"/>
-      <line x1="82" y1="44" x2="118" y2="124"/>
-      <line x1="118" y1="44" x2="82" y2="124"/>
-      <line x1="60" y1="66" x2="140" y2="102"/>
-      <line x1="140" y1="66" x2="60" y2="102"/>
-    </g>
-
-    <!-- 8-POINT FACETED ACHIEVEMENT STAR -->
-    <g filter="url(#b100_glow)">
-      <polygon points="100,42 96,84 100,81" fill="url(#b100_star_facet1)"/>
-      <polygon points="100,42 104,84 100,81" fill="url(#b100_star_facet2)"/>
-      <polygon points="100,126 96,84 100,87" fill="url(#b100_star_facet2)"/>
-      <polygon points="100,126 104,84 100,87" fill="url(#b100_star_facet1)"/>
-      <polygon points="142,84 100,80 103,84" fill="url(#b100_star_facet1)"/>
-      <polygon points="142,84 100,88 103,84" fill="url(#b100_star_facet2)"/>
-      <polygon points="58,84 100,80 97,84" fill="url(#b100_star_facet2)"/>
-      <polygon points="58,84 100,88 97,84" fill="url(#b100_star_facet1)"/>
-      <polygon points="130,54 100,82 102,80" fill="url(#b100_star_facet1)"/>
-      <polygon points="130,54 102,84 102,80" fill="url(#b100_star_facet2)"/>
-      <polygon points="70,114 100,86 98,88" fill="url(#b100_star_facet1)"/>
-      <polygon points="70,114 98,84 98,88" fill="url(#b100_star_facet2)"/>
-      <polygon points="70,54 98,82 98,80" fill="url(#b100_star_facet2)"/>
-      <polygon points="70,54 100,80 98,80" fill="url(#b100_star_facet1)"/>
-      <polygon points="130,114 102,86 102,88" fill="url(#b100_star_facet2)"/>
-      <polygon points="130,114 100,88 102,88" fill="url(#b100_star_facet1)"/>
-    </g>
-
-    <!-- PROMINENT GOLDEN FLAME OF MASTERY -->
-    <path d="M100,48 C107,59 122,70 122,88 C122,105 112,114 100,116 C88,114 78,105 78,88 C78,73 89,61 93,54 C94,63 97,68 100,68 C102,68 103,58 100,48 Z"
-          fill="url(#b100_flame)" filter="url(#b100_glow)"/>
-
-    <path d="M100,66 C103,75 110,83 110,92 C110,102 105,108 100,109 C95,108 90,102 90,92 C90,83 96,75 97,71 C98,75 99,78 100,78 C101,78 102,72 100,66 Z"
-          fill="#FFF9D2"/>
-
-    <!-- Diamond Brilliant Center Glint -->
-    <polygon points="100,84 102.5,89 108,91.5 102.5,94 100,99 97.5,94 92,91.5 97.5,89" fill="#FFFFFF"/>
-    <circle cx="100" cy="91.5" r="2.5" fill="#FFFFFF"/>
-
-    <!-- ORNATE ROYAL SCROLL BANNER -->
-    <path d="M38,158 L48,146 L48,168 L38,172 Z" fill="#7A560A"/>
-    <path d="M162,158 L152,146 L152,168 L162,172 Z" fill="#7A560A"/>
-
-    <path d="M46,144 C62,139 138,139 154,144 C160,146 162,152 159,160 L152,175 C149,180 144,182 138,182 L62,182 C56,182 51,180 48,175 L41,160 C38,152 40,146 46,144 Z"
-          fill="url(#b100_scroll)" stroke="#FFF4B8" stroke-width="1.4" filter="url(#b100_shadow)"/>
-
-    <path d="M50,147 C65,143 135,143 150,147 C153,148 155,152 153,157 L147,172 C145,175 142,177 137,177 L63,177 C58,177 55,175 53,172 L47,157 C45,152 47,148 50,147 Z"
-          fill="none" stroke="#473408" stroke-width="0.8"/>
-
-    <!-- Plaque Text: "100" -->
-    <text x="100" y="167" font-family="'Manrope', 'Cinzel', 'Times New Roman', serif" font-size="20" font-weight="900"
-          fill="#FFFDF0" text-anchor="middle" letter-spacing="1.8"
-          stroke="#382502" stroke-width="0.9" style="paint-order: stroke fill;">100</text>
-
-    <!-- Subtitle: "CENTURY" -->
-    <text x="100" y="177" font-family="'JetBrains Mono', 'Manrope', sans-serif" font-size="6.5" font-weight="800"
-          fill="#543A02" text-anchor="middle" letter-spacing="2.2">CENTURY</text>
-
-    <polygon points="100,12 101.5,16 106,17.5 101.5,19 100,23 98.5,19 94,17.5 98.5,16" fill="#FFFFFF" opacity="0.95"/>
+    <!-- Bottom Golden Crest Banner -->
+    <path d="M48,158 L152,158 L144,176 L56,176 Z" fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="1.5"/>
+    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
+          fill="#451A03" text-anchor="middle" letter-spacing="2.5">CENTURY</text>
   </g>
 </svg>

@@ -21,7 +21,7 @@
 
     var DEFAULT_SETTINGS = {
         enabled: true,
-        selectedEffect: "pixel-disintegration",
+        selectedEffect: "dust-particles",
         intensity: "medium",  // low, medium, high
         size: "small",        // small, medium, large
         speed: "slow",        // slow, normal, fast

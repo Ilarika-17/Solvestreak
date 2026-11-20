@@ -366,11 +366,20 @@ def index():
 @app.route("/achievements")
 @auth.login_required
 def badges():
-    # user_badges/user_streak are already injected into every template by
-    # inject_current_user() above, so this page needs nothing else --
-    # it's just a dedicated, full-page home for the same badge grid the
-    # dashboard teases (see templates/_badge_grid.html).
-    return render_template("badges.html")
+    # user_badges/user_streak (the streak-medal grid) are already injected
+    # into every template by inject_current_user() above and stay untouched.
+    # achievement_categories groups that SAME 56-badge get_achievements()
+    # suite (also already injected globally as user_achievements, used
+    # as-is by the dashboard teaser and by _badge_grid.html's "the-chosen-
+    # one" bolt-on) by theme instead of rarity tier, specifically for this
+    # page -- see achievements.get_achievement_gallery.
+    user = auth.current_user()
+    achievement_categories, gallery_summary = achievements.get_achievement_gallery(user["id"])
+    return render_template(
+        "badges.html",
+        achievement_categories=achievement_categories,
+        gallery_summary=gallery_summary,
+    )
 
 
 @app.route("/themes")
@@ -546,6 +555,16 @@ def grade_solution():
         # request grade someone else's history.
         return {"ok": False, "error": "Run not found."}, 404
 
+    # Logs this grade to achievements.py's own append-only history table,
+    # which several Achievement Gallery badges (I Swear I Knew This, Reborn
+    # in Logic, Immortal Phoenix -- see get_achievements' failed_then_solved
+    # calculation) are already written to read from "wrong, then later
+    # right" on the same problem. That table has existed since the 56-badge
+    # suite was built, but nothing was writing to it yet, so those 3 badges
+    # could never actually unlock. This is the missing write side -- purely
+    # additive, never touches AI quota, and doesn't change this route's
+    # existing response.
+    achievements.record_question_result_attempt(user["id"], run_id, int(problem_id), topic, bool(correct))
     history.record_question_result(user["id"], run_id, int(problem_id), topic, bool(correct))
     return {"ok": True}
 
@@ -675,6 +694,10 @@ def paper_hint():
         _check_usage_budget(user)
         result = ss.generate_hint(problem, answer, hint_number)
         usage.record_usage(user["id"], 1)
+        try:
+            achievements.record_problem_hint(user["id"], data.get("run_id"), int(problem_id), hint_number)
+        except Exception:
+            pass
     except ss.QuotaExceededError as e:
         return {"error": str(e)}, 429
     except ss.ModelOverloadedError as e:

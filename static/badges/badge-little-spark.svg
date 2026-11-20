@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
+  <defs>
+
+    <linearGradient id="cm_bronze_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="20%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#92400E"/>
+      <stop offset="80%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+    <linearGradient id="cm_bronze_inner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E1C0C"/>
+      <stop offset="50%" stop-color="#1B1107"/>
+      <stop offset="100%" stop-color="#0E0803"/>
+    </linearGradient>
+    <linearGradient id="cm_gold_shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="35%" stop-color="#FBBF24"/>
+      <stop offset="70%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="cm_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="40%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="cm_ember_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
+      <stop offset="60%" stop-color="#B45309" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cm_drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+    <filter id="cm_glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+  </defs>
+  <g filter="url(#cm_drop)">
+    <!-- Bronze Outer Medallion -->
+    <circle cx="100" cy="100" r="92" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="2.5"/>
+    <!-- Reeded Bevel Edge -->
+    <circle cx="100" cy="100" r="85" fill="none" stroke="#FDE68A" stroke-width="0.8" opacity="0.6" stroke-dasharray="3,2"/>
+    <!-- Inner Bronze Core -->
+    <circle cx="100" cy="100" r="80" fill="url(#cm_bronze_inner)" stroke="#92400E" stroke-width="2"/>
+    <circle cx="100" cy="100" r="80" fill="url(#cm_ember_glow)"/>
+    <!-- 8 Stud Rivets -->
+    <circle cx="100" cy="12" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="162" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="188" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="162" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="100" cy="188" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="38" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="12" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="38" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+
+    <!-- Central Artwork -->
+    
+    <!-- Outer Heat Rings -->
+    <circle cx="100" cy="100" r="48" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+
+    <!-- Three Orbiting Radiant Sparks -->
+    <!-- Top Spark -->
+    <g transform="translate(100, 48)" filter="url(#cm_glow)">
+      <polygon points="0,-8 2.5,-2.5 8,0 2.5,2.5 0,8 -2.5,2.5 -8,0 -2.5,-2.5" fill="#FDE68A"/>
+      <circle cx="0" cy="0" r="2" fill="#FFFBEB"/>
+    </g>
+    <!-- Bottom Left Spark -->
+    <g transform="translate(62, 126)" filter="url(#cm_glow)">
+      <polygon points="0,-7 2,-2 7,0 2,2 0,7 -2,2 -7,0 -2,-2" fill="#FDE68A"/>
+      <circle cx="0" cy="0" r="1.8" fill="#FFFBEB"/>
+    </g>
+    <!-- Bottom Right Spark -->
+    <g transform="translate(138, 126)" filter="url(#cm_glow)">
+      <polygon points="0,-7 2,-2 7,0 2,2 0,7 -2,2 -7,0 -2,-2" fill="#FDE68A"/>
+      <circle cx="0" cy="0" r="1.8" fill="#FFFBEB"/>
+    </g>
+
+    <!-- Braziere Stand -->
+    <path d="M78,138 L122,138 L114,148 L86,148 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
+    <ellipse cx="100" cy="138" rx="22" ry="4" fill="#92400E" stroke="#FDE68A" stroke-width="0.8"/>
+
+    <!-- Core Radiant Flame -->
+    <!-- Outer Amber Flame -->
+    <path d="M100,56 C114,78 126,98 126,116 C126,132 114,142 100,142 C86,142 74,132 74,116 C74,98 86,78 100,56 Z"
+          fill="url(#cm_gold_shine)" filter="url(#cm_glow)" stroke="#92400E" stroke-width="1"/>
+    <!-- Middle Solar Core -->
+    <path d="M100,72 C108,86 116,102 116,118 C116,130 108,138 100,138 C92,138 84,130 84,118 C84,102 92,86 100,72 Z"
+          fill="#F59E0B" filter="url(#cm_glow)"/>
+    <!-- Inner White-Hot Tongue -->
+    <path d="M100,88 C104,98 108,110 108,122 C108,130 104,134 100,134 C96,134 92,130 92,122 C92,110 96,98 100,88 Z"
+          fill="#FFFBEB" filter="url(#cm_glow)"/>
+
+
+    <!-- Bottom Bronze Banner -->
+    <path d="M56,162 L144,162 L138,176 L62,176 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
+    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8" font-weight="900"
+          fill="#451A03" text-anchor="middle" letter-spacing="1.5">SPARK</text>
+  </g>
+</svg>

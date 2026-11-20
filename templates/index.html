@@ -100,6 +100,46 @@
     </article>
 </section>
 
+{#- This teaser was written for the original 6-badge system and still
+   only has room for a handful of icons, but user_achievements now carries
+   the full 56-badge Achievement Gallery suite (see achievements.py /
+   get_achievement_gallery). Filtering back down to the original 6 keeps
+   this strip and its "of 6" copy accurate without changing its design --
+   the full 56-badge collection has its own home at /badges. -#}
+{% set dashboard_core_ids = ['hello-world', 'early-bird', 'knowledge-collector', 'the-procrastinator', 'the-chosen-one', 'prompt-engineer'] %}
+{% set dashboard_core_badges = (user_achievements | selectattr('id', 'in', dashboard_core_ids) | list) if user_achievements else [] %}
+{% if dashboard_core_badges %}
+<section id="dashboard-achievements" style="margin-top: 2rem;">
+    <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem;">
+        <div>
+            <h3 style="margin: 0 0 0.25rem;">Study & Coding Achievements</h3>
+            <p class="muted" style="margin: 0;">{{ dashboard_core_badges | selectattr('earned') | list | length }} of {{ dashboard_core_badges | length }} unlocked &bull; Collect all six master badges through problem solving, early sessions, and deep focus.</p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="{{ url_for('badges') }}">
+            <i data-lucide="award"></i> View All Achievements
+        </a>
+    </div>
+
+    <!-- Mini Showcase Strip of the 6 Badges -->
+    <div class="card" style="padding: 1.3rem 1.4rem; display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 1rem; border: 1px solid rgba(212, 175, 55, 0.3);">
+        {% for a in dashboard_core_badges %}
+        <a href="{{ url_for('badges') }}" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; gap: 0.35rem; width: 105px; text-align: center;" title="{{ a.name }} ({{ a.rarity }}): {{ 'Unlocked' if a.earned else 'Locked' }}">
+            <div style="width: 58px; height: 58px; position: relative; transition: transform 250ms ease;" class="hover-scale">
+                <img src="{{ url_for('static', filename='badges/' ~ a.svg) }}" alt="{{ a.name }}" style="width: 100%; height: 100%; object-fit: contain; {{ '' if a.earned else 'filter: grayscale(0.85) contrast(0.9) brightness(0.7);' }}">
+                {% if not a.earned %}
+                <span style="position: absolute; bottom: -2px; right: -2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(17, 24, 39, 0.85); color: #FFF; display: grid; place-items: center; font-size: 10px;">
+                    <i data-lucide="lock" style="width: 10px; height: 10px;"></i>
+                </span>
+                {% endif %}
+            </div>
+            <span style="font-size: 0.74rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px;">{{ a.name }}</span>
+            <span class="achieve-rarity-pill {{ a.rarity_class }}" style="font-size: 0.6rem; padding: 0.1rem 0.45rem;">{{ a.rarity }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
 {% if user_badges %}
 <section id="streak-badges" style="margin-top: 2rem;">
     <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem;">

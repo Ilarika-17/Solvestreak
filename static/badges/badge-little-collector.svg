@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
+  <defs>
+
+    <linearGradient id="cm_bronze_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="20%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#92400E"/>
+      <stop offset="80%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+    <linearGradient id="cm_bronze_inner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E1C0C"/>
+      <stop offset="50%" stop-color="#1B1107"/>
+      <stop offset="100%" stop-color="#0E0803"/>
+    </linearGradient>
+    <linearGradient id="cm_gold_shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="35%" stop-color="#FBBF24"/>
+      <stop offset="70%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="cm_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="40%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="cm_ember_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
+      <stop offset="60%" stop-color="#B45309" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cm_drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+    <filter id="cm_glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+  </defs>
+  <g filter="url(#cm_drop)">
+    <!-- Bronze Outer Medallion -->
+    <circle cx="100" cy="100" r="92" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="2.5"/>
+    <!-- Reeded Bevel Edge -->
+    <circle cx="100" cy="100" r="85" fill="none" stroke="#FDE68A" stroke-width="0.8" opacity="0.6" stroke-dasharray="3,2"/>
+    <!-- Inner Bronze Core -->
+    <circle cx="100" cy="100" r="80" fill="url(#cm_bronze_inner)" stroke="#92400E" stroke-width="2"/>
+    <circle cx="100" cy="100" r="80" fill="url(#cm_ember_glow)"/>
+    <!-- 8 Stud Rivets -->
+    <circle cx="100" cy="12" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="162" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="188" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="162" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="100" cy="188" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="38" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="12" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="38" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+
+    <!-- Central Artwork -->
+    
+    <!-- Bottom Book (Large Leather Bound) -->
+    <rect x="52" y="118" width="96" height="20" rx="4" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.8"/>
+    <line x1="52" y1="128" x2="148" y2="128" stroke="#451A03" stroke-width="1"/>
+    <rect x="144" y="121" width="4" height="14" fill="#FFFBEB"/>
+
+    <!-- Middle Book (Antique Gold Spine) -->
+    <rect x="60" y="98" width="82" height="18" rx="3" fill="url(#cm_gold_shine)" stroke="#78350F" stroke-width="1.5"/>
+    <line x1="60" y1="107" x2="138" y2="107" stroke="#92400E" stroke-width="0.8"/>
+    <rect x="136" y="101" width="6" height="12" fill="#FFFBEB"/>
+
+    <!-- Top Book (Emerald Bound Grimoire) -->
+    <rect x="70" y="80" width="66" height="16" rx="3" fill="url(#cm_emerald)" stroke="#047857" stroke-width="1.5"/>
+    <circle cx="103" cy="88" r="3.5" fill="url(#cm_gold_shine)" stroke="#78350F" stroke-width="0.6"/>
+
+    <!-- Scroll & Document Rolled Up Across Books -->
+    <path d="M68,74 C78,70 120,68 132,74 L128,82 C118,78 78,76 68,82 Z" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+    <!-- Red Wax Seal on Scroll -->
+    <circle cx="100" cy="74" r="4.5" fill="#DC2626" stroke="#991B1B" stroke-width="0.8"/>
+
+    <!-- Silk Bookmark Draping Down -->
+    <path d="M116,98 L116,134 L121,129 L126,134 L126,98 Z" fill="url(#cm_gold_shine)" stroke="#78350F" stroke-width="0.8"/>
+
+    <!-- Radiant Emerald Star Floating Above Collection -->
+    <g transform="translate(100, 48)" filter="url(#cm_glow)">
+      <polygon points="0,-12 3.5,-3.5 12,0 3.5,3.5 0,12 -3.5,3.5 -12,0 -3.5,-3.5" fill="url(#cm_emerald)" stroke="#FFF" stroke-width="1"/>
+      <circle cx="0" cy="0" r="3" fill="#A7F3D0"/>
+    </g>
+
+
+    <!-- Bottom Bronze Banner -->
+    <path d="M56,162 L144,162 L138,176 L62,176 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
+    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8" font-weight="900"
+          fill="#451A03" text-anchor="middle" letter-spacing="1.5">COLLECT</text>
+  </g>
+</svg>

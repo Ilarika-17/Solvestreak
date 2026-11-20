@@ -1,95 +1,36 @@
-{#- Solvestreak 6-Badge Master Achievement Collection -#}
-<div class="achievements-section" id="achievements-hub" role="region" aria-label="Solvestreak Achievements">
-    <!-- The 6 Achievements Grid -->
-    <div class="achievements-grid" id="achievements-grid">
-        {% for a in user_achievements if a.id != 'the-chosen-one' %}
-        <article class="card achievement-card {{ a.rarity_class }} {{ 'is-earned' if a.earned else 'is-locked' }}"
-                 data-achievement-id="{{ a.id }}"
-                 data-achievement-name="{{ a.name }}"
-                 data-achievement-subtitle="{{ a.subtitle }}"
-                 data-achievement-rarity="{{ a.rarity }}"
-                 data-achievement-desc="{{ a.description }}"
-                 data-achievement-svg="{{ a.svg }}"
-                 data-achievement-earned="{{ 'true' if a.earned else 'false' }}"
-                 data-achievement-date="{{ a.earned_date or '' }}"
-                 data-achievement-progress="{{ a.progress_pct }}"
-                 data-achievement-label="{{ a.progress_label }}"
-                 data-achievement-hint="{{ a.animation_hint }}"
-                 tabindex="0"
-                 role="button"
-                 aria-label="{{ a.name }} ({{ a.rarity }}): {{ 'Unlocked' if a.earned else 'Locked' }} - {{ a.description }}">
-
-            <!-- Ambient Glow & Specular Sheen -->
-            <div class="achieve-ambient-glow" aria-hidden="true"></div>
-            <div class="achieve-shimmer-sweep" aria-hidden="true"></div>
-
-            <!-- Card Header: Rarity & Status -->
-            <div class="achieve-card-header">
-                <span class="achieve-rarity-pill {{ a.rarity_class }}">
-                    <span class="achieve-rarity-dot" aria-hidden="true"></span>
-                    {{ a.rarity|upper }}
+{#- Solvestreak Achievement Gallery -- categorized badge collection.
+   achievement_categories is passed explicitly by the /badges route
+   (app.py), not injected globally, since this grouping is specific to
+   this page -- see achievements.get_achievement_gallery. Each category is
+   {id, name, description, icon, badges, unlocked_count, total_count};
+   each badge is the same dict get_achievements() always produced, so the
+   shared card macro below (and static/achievements.js, which reads cards
+   purely by class/data-attribute) needed no changes to support this. -#}
+{% from "_achievement_card_macro.html" import achievement_card %}
+<div class="achievements-section" id="achievements-hub" role="region" aria-label="Solvestreak Achievement Gallery">
+    {% for category in achievement_categories %}
+    <section class="achieve-category-section" id="category-{{ category.id }}">
+        <div class="achieve-category-head">
+            <div class="achieve-category-heading">
+                <span class="achieve-category-icon-wrap" aria-hidden="true">
+                    <i data-lucide="{{ category.icon }}"></i>
                 </span>
-
-                {% if a.earned %}
-                <span class="achieve-status-pill is-earned" title="Unlocked on {{ a.earned_date }}">
-                    <i data-lucide="check" class="status-icon"></i> Unlocked
-                </span>
-                {% else %}
-                <span class="achieve-status-pill is-locked">
-                    <i data-lucide="lock" class="status-icon"></i> Locked
-                </span>
-                {% endif %}
-            </div>
-
-            <!-- 3D Medal Stage with Floating Breathing Animation -->
-            <div class="achieve-emblem-stage" style="animation-delay: {{ loop.index0 * 0.4 }}s;">
-                <div class="achieve-emblem-wrap">
-                    <img src="{{ url_for('static', filename='badges/' ~ a.svg) }}"
-                         alt="{{ a.name }} Badge"
-                         class="achieve-emblem-img"
-                         loading="lazy">
-
-                    {% if not a.earned %}
-                    <div class="achieve-lock-overlay" aria-hidden="true">
-                        <div class="achieve-lock-orb">
-                            <i data-lucide="lock" class="achieve-lock-icon"></i>
-                        </div>
-                    </div>
-                    {% endif %}
+                <div>
+                    <h3 class="achieve-category-title">{{ category.name }}</h3>
+                    <p class="muted achieve-category-desc">{{ category.description }}</p>
                 </div>
             </div>
+            <span class="achieve-category-count">{{ category.unlocked_count }} / {{ category.total_count }}</span>
+        </div>
+        <div class="achieve-category-divider" aria-hidden="true"></div>
 
-            <!-- Typography & Concept Details -->
-            <div class="achieve-card-body">
-                <h4 class="achieve-title">{{ a.name }}</h4>
-                <p class="achieve-subtitle">{{ a.subtitle }}</p>
-                <p class="achieve-desc">{{ a.description }}</p>
-
-                <!-- Progress / Unlock Date Footer -->
-                <div class="achieve-card-footer">
-                    {% if a.earned %}
-                    <div class="achieve-earned-stamp">
-                        <i data-lucide="sparkles"></i>
-                        <span>Unlocked {{ a.earned_date }}</span>
-                    </div>
-                    {% else %}
-                    <div class="achieve-progress-box">
-                        <div class="achieve-progress-bar">
-                            <div class="achieve-progress-fill" style="width: {{ [a.progress_pct, 4]|max }}%;"></div>
-                        </div>
-                        <span class="achieve-progress-label">{{ a.progress_label }}</span>
-                    </div>
-                    {% endif %}
-                </div>
-
-                <!-- Inspect & View Details Button -->
-                <button type="button" class="btn btn-secondary btn-sm achieve-inspect-btn" aria-label="Inspect {{ a.name }} badge in 3D">
-                    <i data-lucide="maximize-2"></i> Inspect Badge
-                </button>
-            </div>
-        </article>
-        {% endfor %}
-    </div>
+        <div class="achievements-grid">
+            {% for a in category.badges %}
+                {{ achievement_card(a, loop.index0) }}
+            {% endfor %}
+        </div>
+    </section>
+    {% endfor %}
 </div>
 
 <!-- Interactive High-Res 3D Achievement Detail & Animation Modal -->
@@ -123,17 +64,17 @@
                 <h5 class="modal-achieve-subtitle" id="modal-achieve-subtitle">First Session</h5>
                 <p class="modal-achieve-desc" id="modal-achieve-desc">Description</p>
 
-                <!-- Criteria & Progress Stats Box -->
-                <div class="modal-stats-panel">
+                <!-- Criteria & Progress Stats Box (High Contrast Design) -->
+                <div class="modal-stats-panel" id="modal-stats-panel">
                     <div class="modal-stat-row">
                         <span class="stat-name">Requirement</span>
                         <span class="stat-val" id="modal-achieve-req">Complete first coding problem</span>
                     </div>
                     <div class="modal-stat-row">
-                        <span class="stat-name">Current Progress</span>
+                        <span class="stat-name">Progress Record</span>
                         <span class="stat-val" id="modal-achieve-progress">1 / 1 Solved (100%)</span>
                     </div>
-                    <div class="modal-stat-row">
+                    <div class="modal-stat-row" id="modal-stat-date-row">
                         <span class="stat-name">Earned Date</span>
                         <span class="stat-val" id="modal-achieve-date">2026-10-30</span>
                     </div>

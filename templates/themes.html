@@ -36,7 +36,7 @@
             </div>
             <div class="theme-swatch-grid">
                 {% for value, name, colors in palettes %}
-                <button type="button" class="theme-swatch" data-palette-option="{{ value }}" aria-pressed="{{ 'true' if value == (current_user.palette or 'electric-grape') else 'false' }}">
+                <button type="button" class="theme-swatch" data-palette-option="{{ value }}" aria-pressed="{{ 'true' if value == (current_user.palette or 'galaxy') else 'false' }}">
                     <span class="theme-swatch-check" aria-hidden="true"><i data-lucide="check"></i></span>
                     <span class="theme-swatch-preview" aria-hidden="true">
                         {% for c in colors %}<span style="background: {{ c }};"></span>{% endfor %}
@@ -218,7 +218,7 @@
             </div>
             <div class="cursor-active-badge">
                 <span class="cursor-active-indicator" aria-hidden="true"></span>
-                <span id="cursor-active-title">Pixel Disintegration</span>
+                <span id="cursor-active-title">Dust Particles</span>
             </div>
         </div>
     </div>

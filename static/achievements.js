@@ -1,7 +1,7 @@
 /**
- * Solvestreak -- 6-Badge Master Achievement System
- * Aurum & Emerald Edition: 3D Tilt, Rarity Filtering, Interactive Inspection,
- * Custom Unlock Animations, and Celebratory Toast Notifications.
+ * Solvestreak -- Fantasy RPG Master Achievement System
+ * 3D Tilt, Rarity Filtering, High-Contrast Interactive Inspection,
+ * Archetype Unlock Animations, Dynamic Particle Canvases, and Toast Celebrations.
  */
 (function () {
     "use strict";
@@ -29,45 +29,73 @@
         if (ctx) ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
     }
 
+    function getPaletteForBadge(badgeId, rarity) {
+        var id = (badgeId || "").toLowerCase();
+        // Dragons: Emerald and Radiant Gold
+        if (id.indexOf("dragon") !== -1 || id.indexOf("grandmaster") !== -1) {
+            return ["#10B981", "#34D399", "#FDE047", "#D4AF37", "#047857", "#FFFFFF"];
+        }
+        // Phoenix: Solar Gold, Crimson Ember, Emerald Flames
+        if (id.indexOf("phoenix") !== -1 || id.indexOf("reborn") !== -1 || id.indexOf("swear") !== -1 || id.indexOf("chosen") !== -1) {
+            return ["#F59E0B", "#FDE047", "#EF4444", "#10B981", "#FFFBEB", "#D97706"];
+        }
+        // Crowns: Royal Imperial Gold & Diamonds
+        if (id.indexOf("crown") !== -1 || id.indexOf("sovereign") !== -1 || id.indexOf("500") !== -1) {
+            return ["#FFD700", "#FFFBEB", "#10B981", "#E2E8F0", "#FBBF24"];
+        }
+        // Time / Hourglass / Chronos
+        if (id.indexOf("time") !== -1 || id.indexOf("clock") !== -1 || id.indexOf("chronos") !== -1 || id.indexOf("procrastinator") !== -1) {
+            return ["#FBBF24", "#D97706", "#B45309", "#FEF3C7", "#92400E"];
+        }
+        // Brain / AI / Neural
+        if (id.indexOf("brain") !== -1 || id.indexOf("intelligence") !== -1 || id.indexOf("machine") !== -1 || id.indexOf("singularity") !== -1 || id.indexOf("prompt") !== -1 || id.indexOf("logic") !== -1) {
+            return ["#00F0FF", "#10B981", "#34D399", "#FDE047", "#E0E7FF", "#38BDF8"];
+        }
+        // Blades / Crystals
+        if (id.indexOf("sword") !== -1 || id.indexOf("blade") !== -1 || id.indexOf("unbreakable") !== -1 || id.indexOf("untouchable") !== -1 || id.indexOf("unlocker") !== -1 || id.indexOf("assassin") !== -1) {
+            return ["#FFFFFF", "#6EE7B7", "#10B981", "#FCD34D", "#94A3B8"];
+        }
+        // Celestial / Night / Stars
+        if (id.indexOf("star") !== -1 || id.indexOf("night") !== -1 || id.indexOf("infinity") !== -1 || id.indexOf("ordinary") !== -1) {
+            return ["#38BDF8", "#FFFFFF", "#FDE68A", "#34D399", "#818CF8"];
+        }
+        // Rarity default fallbacks
+        if (rarity === "Legendary") {
+            return ["#FFD700", "#10B981", "#34D399", "#FFFFFF", "#38BDF8"];
+        }
+        if (rarity === "Epic") {
+            return ["#FDE047", "#EAB308", "#10B981", "#FFFBEB"];
+        }
+        if (rarity === "Rare") {
+            return ["#38BDF8", "#CBD5E1", "#FCD34D", "#10B981"];
+        }
+        return ["#FDE68A", "#D97706", "#92400E", "#10B981"];
+    }
+
     function triggerParticles(originX, originY, badgeId, rarity) {
         if (!canvas || !ctx) return;
         particles = [];
-        var isChosenOne = badgeId === "the-chosen-one";
-        var count = isChosenOne ? 130 : 65;
-
-        // Custom theme colors based on badge identity
-        var colors = ["#D4AF37", "#10B981", "#F59E0B", "#FFF5C2", "#FFFFFF"];
-        if (badgeId === "hello-world") {
-            colors = ["#10B981", "#34D399", "#D4AF37", "#6EE7B7", "#FFF9DB"];
-        } else if (badgeId === "early-bird") {
-            colors = ["#FFB700", "#FF8C00", "#D4AF37", "#FFF7C2", "#34D399"];
-        } else if (badgeId === "knowledge-collector") {
-            colors = ["#10B981", "#059669", "#E2E8F0", "#D4AF37", "#6EE7B7"];
-        } else if (badgeId === "the-procrastinator") {
-            colors = ["#E2833E", "#A84E11", "#D4AF37", "#F59E0B", "#FFFFFF"];
-        } else if (badgeId === "the-chosen-one") {
-            colors = ["#FFD700", "#FFE885", "#D4AF37", "#FFFFFF", "#34D399", "#F59E0B"];
-        } else if (badgeId === "prompt-engineer") {
-            colors = ["#10B981", "#34D399", "#FCD34D", "#00F0FF", "#A7F3D0"];
-        }
+        var isLegendary = rarity === "Legendary";
+        var count = isLegendary ? 140 : 75;
+        var colors = getPaletteForBadge(badgeId, rarity);
 
         for (var i = 0; i < count; i++) {
             var angle = Math.random() * Math.PI * 2;
-            var speed = Math.random() * (isChosenOne ? 8 : 5.5) + 1.5;
-            var size = Math.random() * (isChosenOne ? 4.8 : 3.6) + 1.2;
-            var shape = isChosenOne && Math.random() > 0.35 ? "sparkle" : (Math.random() > 0.65 ? "star" : "circle");
+            var speed = Math.random() * (isLegendary ? 8.5 : 5.8) + 1.5;
+            var size = Math.random() * (isLegendary ? 4.8 : 3.6) + 1.2;
+            var shape = isLegendary && Math.random() > 0.35 ? "sparkle" : (Math.random() > 0.65 ? "star" : "circle");
 
             particles.push({
                 x: originX,
                 y: originY,
                 vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed - (isChosenOne ? 2.0 : 1.0),
+                vy: Math.sin(angle) * speed - (isLegendary ? 2.2 : 1.2),
                 size: size,
                 color: colors[Math.floor(Math.random() * colors.length)],
                 alpha: 1,
-                decay: Math.random() * 0.014 + 0.011,
+                decay: Math.random() * 0.014 + 0.010,
                 rotation: Math.random() * Math.PI * 2,
-                vRot: (Math.random() - 0.5) * 0.12,
+                vRot: (Math.random() - 0.5) * 0.14,
                 shape: shape
             });
         }
@@ -89,7 +117,7 @@
 
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.11; // gravity
+            p.vy += 0.11; // gentle gravity
             p.vx *= 0.985;
             p.alpha -= p.decay;
             p.rotation += p.vRot;
@@ -172,8 +200,12 @@
 
         filterButtons.forEach(function (btn) {
             btn.addEventListener("click", function () {
-                filterButtons.forEach(function (b) { b.classList.remove("is-active"); });
+                filterButtons.forEach(function (b) {
+                    b.classList.remove("is-active");
+                    b.setAttribute("aria-selected", "false");
+                });
                 btn.classList.add("is-active");
+                btn.setAttribute("aria-selected", "true");
 
                 var filter = btn.getAttribute("data-filter");
                 cards.forEach(function (card) {
@@ -304,7 +336,9 @@
             earnedDate: card.getAttribute("data-achievement-date"),
             progressPct: card.getAttribute("data-achievement-progress"),
             progressLabel: card.getAttribute("data-achievement-label"),
-            hint: card.getAttribute("data-achievement-hint")
+            hint: card.getAttribute("data-achievement-hint"),
+            target: card.getAttribute("data-achievement-target"),
+            current: card.getAttribute("data-achievement-current")
         };
         openModalWithData(data);
     }
@@ -321,14 +355,18 @@
         modalRarity.textContent = data.rarity.toUpperCase();
         modalRarity.className = "achieve-rarity-pill rarity-" + data.rarity.toLowerCase();
 
+        var dateRow = document.getElementById("modal-stat-date-row");
+
         if (data.earned) {
             modalStatus.textContent = "Unlocked";
             modalStatus.className = "achieve-status-pill is-earned";
-            modalDate.textContent = data.earnedDate || "Earned";
+            if (dateRow) dateRow.style.display = "flex";
+            if (modalDate) modalDate.textContent = data.earnedDate || "Earned";
         } else {
             modalStatus.textContent = "Locked";
             modalStatus.className = "achieve-status-pill is-locked";
-            modalDate.textContent = "Not yet achieved";
+            if (dateRow) dateRow.style.display = "flex";
+            if (modalDate) modalDate.textContent = "Not yet achieved";
         }
 
         modalTitle.textContent = data.name;
@@ -358,7 +396,9 @@
 
         if (modalShockwave) modalShockwave.classList.remove("animating");
         if (modalRays) modalRays.classList.remove("animating");
-        if (modalImg) modalImg.classList.remove("is-unlocking");
+        if (modalImg) {
+            modalImg.className = "modal-achieve-img";
+        }
         var modalCard = document.getElementById("achievement-modal-card");
         if (modalCard) modalCard.classList.remove("is-legendary-coronation");
         if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -367,21 +407,42 @@
     function triggerUnlockAnimation() {
         if (!modalImg || !currentBadgeData) return;
 
-        var isChosenOne = currentBadgeData.id === "the-chosen-one";
+        var id = (currentBadgeData.id || "").toLowerCase();
+        var rarity = currentBadgeData.rarity;
+        var isLegendary = rarity === "Legendary";
 
-        modalImg.classList.remove("is-unlocking");
+        // Reset classes
+        modalImg.className = "modal-achieve-img";
         if (modalShockwave) modalShockwave.classList.remove("animating");
         if (modalRays) modalRays.classList.remove("animating");
         var modalCard = document.getElementById("achievement-modal-card");
         if (modalCard) modalCard.classList.remove("is-legendary-coronation");
 
-        void modalImg.offsetWidth; // trigger reflow
+        void modalImg.offsetWidth; // Force DOM reflow
 
-        modalImg.classList.add("is-unlocking");
+        // Determine Archetype Animation
+        var animClass = "is-unlocking";
+        if (id.indexOf("dragon") !== -1 || id.indexOf("grandmaster") !== -1) {
+            animClass = "anim-dragon";
+        } else if (id.indexOf("phoenix") !== -1 || id.indexOf("reborn") !== -1 || id.indexOf("swear") !== -1 || id.indexOf("chosen") !== -1) {
+            animClass = "anim-phoenix";
+        } else if (id.indexOf("crown") !== -1 || id.indexOf("sovereign") !== -1 || id.indexOf("500") !== -1) {
+            animClass = "anim-crown";
+        } else if (id.indexOf("time") !== -1 || id.indexOf("clock") !== -1 || id.indexOf("chronos") !== -1 || id.indexOf("procrastinator") !== -1) {
+            animClass = "anim-clockwork";
+        } else if (id.indexOf("brain") !== -1 || id.indexOf("intelligence") !== -1 || id.indexOf("machine") !== -1 || id.indexOf("singularity") !== -1 || id.indexOf("prompt") !== -1 || id.indexOf("logic") !== -1) {
+            animClass = "anim-brain";
+        } else if (id.indexOf("sword") !== -1 || id.indexOf("blade") !== -1 || id.indexOf("unbreakable") !== -1 || id.indexOf("untouchable") !== -1 || id.indexOf("unlocker") !== -1 || id.indexOf("assassin") !== -1) {
+            animClass = "anim-blade";
+        } else if (id.indexOf("star") !== -1 || id.indexOf("night") !== -1 || id.indexOf("infinity") !== -1 || id.indexOf("ordinary") !== -1) {
+            animClass = "anim-celestial";
+        }
+
+        modalImg.classList.add(animClass);
         if (modalShockwave) modalShockwave.classList.add("animating");
         if (modalRays) modalRays.classList.add("animating");
 
-        if (isChosenOne && modalCard) {
+        if (isLegendary && modalCard) {
             modalCard.classList.add("is-legendary-coronation");
         }
 
@@ -403,7 +464,7 @@
     // 5. Unacknowledged Achievement Detection & Toast Notification
     // -------------------------------------------------------------------------
     function checkNewUnlocks() {
-        var SEEN_KEY = "solvestreak_seen_master_achievements";
+        var SEEN_KEY = "solvestreak_seen_master_achievements_v2";
         var seen = {};
         try {
             seen = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
@@ -448,44 +509,38 @@
 
         if (img) img.src = "/static/badges/" + svg;
         if (title) title.textContent = name;
-        if (sub) subtitle ? (sub.textContent = subtitle) : "";
+        if (sub) sub.textContent = subtitle;
 
         toast.hidden = false;
-        void toast.offsetWidth;
-        toast.classList.add("is-showing");
+        toast.classList.add("is-visible");
 
         if (closeBtn) {
             closeBtn.onclick = function () {
-                toast.classList.remove("is-showing");
-                setTimeout(function () { toast.hidden = true; }, 350);
+                toast.classList.remove("is-visible");
+                setTimeout(function () { toast.hidden = true; }, 300);
             };
         }
 
-        // Auto dismiss after 6 seconds
         setTimeout(function () {
-            if (toast.classList.contains("is-showing")) {
-                toast.classList.remove("is-showing");
-                setTimeout(function () { toast.hidden = true; }, 350);
+            if (toast.classList.contains("is-visible")) {
+                toast.classList.remove("is-visible");
+                setTimeout(function () { toast.hidden = true; }, 300);
             }
-        }, 6000);
+        }, 5000);
     }
 
     // -------------------------------------------------------------------------
-    // Initialization
+    // 6. Initialization on DOM Load
     // -------------------------------------------------------------------------
-    function init() {
+    document.addEventListener("DOMContentLoaded", function () {
         initCanvas();
         initCardTilt();
         initFilters();
         initModal();
         checkNewUnlocks();
+    });
 
-        window.addEventListener("resize", resizeCanvas);
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-    } else {
-        init();
-    }
+    window.addEventListener("resize", function () {
+        resizeCanvas();
+    });
 })();

@@ -270,6 +270,17 @@ def record_question_result(user_id, run_id, problem_id, topic, correct):
         """,
         (user_id, run_id, problem_id, topic, 1 if correct else 0, datetime.now().isoformat()),
     )
+    try:
+        cursor.execute(
+            """
+            INSERT INTO question_results_history (user_id, run_id, problem_id, topic, correct, recorded_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (user_id, run_id, problem_id, topic or "", 1 if correct else 0, datetime.now().isoformat()),
+        )
+    except Exception:
+        pass
+
     conn.commit()
     conn.close()
 

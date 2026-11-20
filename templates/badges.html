@@ -1,28 +1,39 @@
 {% extends "base.html" %}
 {% block title %}Achievements & Badges &bull; Solvestreak{% endblock %}
 {% block page_title %}Achievement Gallery{% endblock %}
-{% block page_subtitle %}Your prestigious achievement badges &bull; Permanent honors earned through coding mastery and study dedication.{% endblock %}
+{% block page_subtitle %}Your journey. Your milestones. Your legacy.{% endblock %}
 
 {% block content %}
-<!-- Master 6-Badge Achievement Collection Section -->
-<section id="master-achievements" style="margin-bottom: 2.5rem;">
-    {% include "_achievement_grid.html" %}
-</section>
+{#- Category A: Consecutive Streak Medals -- existing section, heading,
+   description and underlying functionality (streaks.py / _badge_grid.html)
+   completely unchanged; only a count badge and a divider were added below
+   for visual consistency with the 6 themed categories that follow. -#}
+{% set chosen_one_entry = (user_achievements | selectattr('id', 'equalto', 'the-chosen-one') | first) if user_achievements else None %}
+{% set streak_unlocked = (user_badges | selectattr('earned') | list | length) if user_badges else 0 %}
+{% if chosen_one_entry and chosen_one_entry.earned %}{% set streak_unlocked = streak_unlocked + 1 %}{% endif %}
+{% set streak_total = ((user_badges | length) if user_badges else 0) + (1 if chosen_one_entry else 0) %}
 
-<!-- Streak Milestone Trophies Section -->
 {% if user_badges %}
-<section id="streak-badges" class="trophy-hall-section">
-    <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem;">
-        <div>
-            <h3 style="margin: 0 0 0.3rem; font-size: 1.35rem;">Consecutive Streak Medals</h3>
-            <p class="muted" style="margin: 0; font-size: 0.9rem;">Permanent collectible medals earned as your study streak reaches major milestones.</p>
+<section id="streak-badges" class="trophy-hall-section achieve-category-section">
+    <div class="achieve-category-head">
+        <div class="achieve-category-heading">
+            <span class="achieve-category-icon-wrap" aria-hidden="true">
+                <i data-lucide="flame"></i>
+            </span>
+            <div>
+                <h3 class="achieve-category-title">Consecutive Streak Medals</h3>
+                <p class="muted achieve-category-desc">Permanent collectible medals earned as your study streak reaches major milestones.</p>
+            </div>
         </div>
-        <a class="btn btn-secondary btn-sm" href="/" style="align-self: flex-start;">
-            <i data-lucide="layout-dashboard"></i> Dashboard
-        </a>
+        <span class="achieve-category-count">{{ streak_unlocked }} / {{ streak_total }}</span>
     </div>
+    <div class="achieve-category-divider" aria-hidden="true"></div>
 
     {% include "_badge_grid.html" %}
 </section>
 {% endif %}
+
+<!-- Categories B-G: Coding Mastery, Study & Knowledge, Focus & Time,
+     Consistency & Discipline, AI & Intelligence, Special Achievements. -->
+{% include "_achievement_grid.html" %}
 {% endblock %}
