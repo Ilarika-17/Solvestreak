@@ -199,8 +199,14 @@ def get_achievements(user_id):
     h_cur.execute("SELECT MAX(elapsed_seconds) FROM mock_test_attempts WHERE user_id = ? AND within_time_limit = 1", (user_id,))
     max_mock_s = h_cur.fetchone()[0] or 0
 
-    h_cur.execute("SELECT MAX(visible_seconds) FROM focus_sessions WHERE user_id = ?", (user_id,))
-    max_focus_s = h_cur.fetchone()[0] or 0
+    # focus_sessions isn't created anywhere in this codebase (leftover from a
+    # removed feature, or not yet built) -- guard so a database that never
+    # had it doesn't crash every achievements lookup.
+    try:
+        h_cur.execute("SELECT MAX(visible_seconds) FROM focus_sessions WHERE user_id = ?", (user_id,))
+        max_focus_s = h_cur.fetchone()[0] or 0
+    except sqlite3.OperationalError:
+        max_focus_s = 0
 
     max_active_seconds = max(max_mock_s, max_focus_s)
     max_active_minutes = max_active_seconds / 60.0
@@ -208,6 +214,19 @@ def get_achievements(user_id):
     # Solved Coding Problems & Topics (tracker.db + question_results in history.db)
     t_conn = sqlite3.connect(TRACKER_DB)
     t_cur = t_conn.cursor()
+    # Guard against a brand-new tracker.db (e.g. a fresh deploy or a user who
+    # hasn't synced LeetCode/GFG yet) where this table doesn't exist yet --
+    # matches the same IF NOT EXISTS guard solvestreak.py uses everywhere
+    # else it touches this table.
+    t_cur.execute("""
+        CREATE TABLE IF NOT EXISTS user_topics (
+            user_id INTEGER,
+            tag_name TEXT,
+            problems_solved INTEGER,
+            last_updated TEXT,
+            PRIMARY KEY (user_id, tag_name)
+        )
+    """)
     t_cur.execute("SELECT tag_name, problems_solved FROM user_topics WHERE user_id = ?", (user_id,))
     topic_rows = t_cur.fetchall()
     topic_solve_map = {r[0]: int(r[1]) for r in topic_rows}
