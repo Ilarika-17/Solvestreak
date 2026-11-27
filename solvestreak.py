@@ -528,6 +528,29 @@ def parse_json_response(response_text):
     return json.loads(response_text, strict=False)
 
 
+def _fix_double_escaped_code(text):
+    """Some providers' JSON mode (observed from Groq) occasionally
+    double-escapes multi-line code: instead of a real newline/tab character
+    inside the JSON string, the model emits the two literal characters
+    backslash+n (or backslash+t). json.loads then faithfully hands back a
+    Python string containing a literal "\\n"/"\\t" rather than an actual
+    line break, which templates render as visible backslash-n text instead
+    of a line break.
+
+    If the string already has real newline characters, it's fine as-is --
+    leave it untouched. Only when there are zero real newlines but the
+    literal two-char "\\n" marker is present do we swap it for an actual
+    newline, since genuinely multi-line code has no other way to span lines
+    than a real newline character -- there's no legitimate case where a
+    code skeleton spanning several statements has no real line breaks at
+    all AND intentionally shows literal backslash-n text instead."""
+    if not isinstance(text, str) or "\n" in text:
+        return text
+    if "\\n" in text or "\\t" in text:
+        return text.replace("\\n", "\n").replace("\\t", "\t")
+    return text
+
+
 def generate_practice_paper(weak_topics):
     if DRY_RUN:
         return {
@@ -596,7 +619,11 @@ Respond with this exact structure:
   ]
 }}"""
     response = generate_with_retry(prompt)
-    return parse_json_response(response)
+    result = parse_json_response(response)
+    for solution in result.get("solutions", []):
+        if "code" in solution:
+            solution["code"] = _fix_double_escaped_code(solution["code"])
+    return result
 
 
 def grade_attempt(problem, answer):
@@ -1293,7 +1320,13 @@ Respond with this exact structure:
 
 Remember: omit any of definition/explanation/examples/syntax/mnemonics/table/flowchart entirely for a topic when it wouldn't genuinely help -- don't pad every topic with all seven fields. Also remember: every symbol you use must be explained in plain words somewhere in the note."""
     response = generate_with_retry(prompt)
-    return parse_json_response(response)
+    result = parse_json_response(response)
+    for note in result.get("notes", []):
+        if "syntax" in note:
+            note["syntax"] = _fix_double_escaped_code(note["syntax"])
+        if "examples" in note:
+            note["examples"] = [_fix_double_escaped_code(e) for e in note["examples"]]
+    return result
 
 
 def generate_topic_notes(weak_topics):
@@ -1329,7 +1362,11 @@ Respond with this exact structure:
   ]
 }}"""
     response = generate_with_retry(prompt)
-    return parse_json_response(response)
+    result = parse_json_response(response)
+    for note in result.get("notes", []):
+        if "code_skeleton" in note:
+            note["code_skeleton"] = _fix_double_escaped_code(note["code_skeleton"])
+    return result
 
 
 def get_calendar_service(user_id):
