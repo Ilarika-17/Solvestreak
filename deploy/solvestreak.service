@@ -1,0 +1,15 @@
+[Unit]
+Description=Solvestreak Flask app (gunicorn)
+After=network.target
+
+[Service]
+# Adjust User/WorkingDirectory/paths if your username or clone location differ.
+User=ubuntu
+WorkingDirectory=/home/ubuntu/Solvestreak
+EnvironmentFile=/home/ubuntu/Solvestreak/.env
+ExecStart=/home/ubuntu/Solvestreak/.venv/bin/gunicorn -w 2 -b 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

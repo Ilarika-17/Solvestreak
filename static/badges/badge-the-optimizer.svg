@@ -1,97 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="ep_gold_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="20%" stop-color="#FCD34D"/>
-      <stop offset="45%" stop-color="#D97706"/>
-      <stop offset="70%" stop-color="#FBBF24"/>
+    <linearGradient id="e_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="20%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#EAB308"/>
+      <stop offset="70%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="ep_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="e_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="30%" stop-color="#E2E8F0"/>
-      <stop offset="70%" stop-color="#94A3B8"/>
+      <stop offset="25%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="75%" stop-color="#94A3B8"/>
       <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="ep_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="e_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1E293B"/>
       <stop offset="50%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="ep_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#A7F3D0"/>
-      <stop offset="30%" stop-color="#34D399"/>
-      <stop offset="70%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
+    <linearGradient id="e_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="25%" stop-color="#6EE7B7"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="85%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="ep_radiant_aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.15"/>
+    <radialGradient id="e_aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.25"/>
+      <stop offset="80%" stop-color="#38BDF8" stop-opacity="0.1"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="ep_drop" x="-25%" y="-25%" width="150%" height="150%">
-      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.75"/>
+    <filter id="e_shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.85"/>
     </filter>
-    <filter id="ep_glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="e_glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#e_shadow)">
+    <!-- Gyroscope Gimbal Outer Ring Silhouette -->
+    <circle cx="100" cy="100" r="92" fill="url(#e_gold)" stroke="#381E05" stroke-width="2.5"/>
+    <circle cx="100" cy="100" r="84" fill="url(#e_obsidian)" stroke="url(#e_platinum)" stroke-width="2"/>
+    <circle cx="100" cy="100" r="84" fill="url(#e_aura)"/>
 
-  </defs>
-  <g filter="url(#ep_drop)">
-    <!-- 12-Point Star Shield Frame: Pure Gold & Platinum -->
-    <polygon points="100,4 124,20 152,12 166,38 194,52 188,80 200,100 188,120 194,148 166,162 152,188 124,180 100,196 76,180 48,188 34,162 6,148 12,120 0,100 12,80 6,52 34,38 48,12 76,20"
-             fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="2.5"/>
+    <!-- 3 Interlocking Gyroscopic Gimbal Rings -->
+    <!-- Outer Gimbal Ring (Rotated 45 deg) -->
+    <ellipse cx="100" cy="100" rx="72" ry="28" fill="none" stroke="url(#e_gold)" stroke-width="3" transform="rotate(45 100 100)"/>
+    <!-- Inner Gimbal Ring (Rotated -45 deg) -->
+    <ellipse cx="100" cy="100" rx="72" ry="28" fill="none" stroke="url(#e_platinum)" stroke-width="2.5" transform="rotate(-45 100 100)"/>
+    <!-- Horizontal Axis Ring -->
+    <ellipse cx="100" cy="100" rx="64" ry="18" fill="none" stroke="url(#e_emerald)" stroke-width="2" filter="url(#e_glow)"/>
 
-    <!-- Inner Platinum Stepped Rim -->
-    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#ep_platinum)" stroke-width="2.5"/>
-    <circle cx="100" cy="100" r="77" fill="url(#ep_obsidian)" stroke="#047857" stroke-width="1.8"/>
-    <circle cx="100" cy="100" r="77" fill="url(#ep_radiant_aura)"/>
-
-    <!-- 4 Brilliant Emerald Corner Gems -->
-    <circle cx="100" cy="18" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-    <circle cx="182" cy="100" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-    <circle cx="100" cy="182" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-    <circle cx="18" cy="100" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-
-    <!-- Central Artwork -->
-    
-    <!-- Neural Network Nodes Interconnecting Around Target -->
-    <g stroke="url(#ep_emerald)" stroke-width="1.4" opacity="0.8">
-      <line x1="58" y1="62" x2="82" y2="76"/><line x1="82" y1="76" x2="100" y2="52"/>
-      <line x1="100" y1="52" x2="118" y2="76"/><line x1="118" y1="76" x2="142" y2="62"/>
-      <line x1="58" y1="130" x2="82" y2="116"/><line x1="82" y1="116" x2="100" y2="140"/>
-      <line x1="100" y1="140" x2="118" y2="116"/><line x1="118" y1="116" x2="142" y2="130"/>
-    </g>
-    <!-- Nodes -->
-    <circle cx="58" cy="62" r="3" fill="#34D399"/><circle cx="142" cy="62" r="3" fill="#34D399"/>
-    <circle cx="58" cy="130" r="3" fill="#34D399"/><circle cx="142" cy="130" r="3" fill="#34D399"/>
-
-    <!-- Concentric Target Rings -->
-    <circle cx="100" cy="96" r="48" fill="#1E293B" stroke="url(#ep_platinum)" stroke-width="2.5"/>
-    <circle cx="100" cy="96" r="36" fill="#0F172A" stroke="url(#ep_gold_rim)" stroke-width="2"/>
-    <circle cx="100" cy="96" r="24" fill="#047857" stroke="#10B981" stroke-width="1.5"/>
-
-    <!-- Glowing Bullseye Core -->
-    <g filter="url(#ep_glow)">
-      <circle cx="100" cy="96" r="12" fill="url(#ep_gold_rim)" stroke="#FFF" stroke-width="1.5"/>
-      <circle cx="100" cy="96" r="5" fill="#FFFBEB"/>
+    <!-- High-Precision Crosshair Reticle -->
+    <g stroke="url(#e_emerald)" stroke-width="1.8" filter="url(#e_glow)">
+      <line x1="100" y1="45" x2="100" y2="85"/>
+      <line x1="100" y1="115" x2="100" y2="155"/>
+      <line x1="45" y1="100" x2="85" y2="100"/>
+      <line x1="115" y1="100" x2="155" y2="100"/>
     </g>
 
-    <!-- Crosshair Sights Locked onto Target -->
-    <line x1="100" y1="40" x2="100" y2="70" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="100" y1="122" x2="100" y2="152" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="44" y1="96" x2="74" y2="96" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="126" y1="96" x2="156" y2="96" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Central Emerald Diamond Bullseye Core -->
+    <polygon points="100,88 112,100 100,112 88,100" fill="url(#e_emerald)" stroke="#FFF" stroke-width="1.5" filter="url(#e_glow)"/>
+    <circle cx="100" cy="100" r="3" fill="#FFF"/>
 
-
-    <!-- Bottom Golden Crest Banner -->
-    <path d="M48,158 L152,158 L144,176 L56,176 Z" fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="1.5"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
-          fill="#451A03" text-anchor="middle" letter-spacing="2.5">OPTIMIZER</text>
+    <!-- Nameplate Banner -->
+    <path d="M40,158 L160,158 L152,176 L48,176 Z" fill="url(#e_gold)" stroke="#381E05" stroke-width="1.8"/>
+    <text x="100" y="171" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#2D1503" text-anchor="middle" letter-spacing="1.5">THE OPTIMIZER</text>
   </g>
 </svg>

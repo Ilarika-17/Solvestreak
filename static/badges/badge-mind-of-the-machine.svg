@@ -1,111 +1,80 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="lg_radiant_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="l_gold" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFDF0"/>
       <stop offset="20%" stop-color="#FDE047"/>
       <stop offset="45%" stop-color="#EAB308"/>
       <stop offset="70%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="lg_pure_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="l_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="25%" stop-color="#F1F5F9"/>
+      <stop offset="25%" stop-color="#F8FAFC"/>
       <stop offset="50%" stop-color="#CBD5E1"/>
       <stop offset="75%" stop-color="#94A3B8"/>
       <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="lg_obsidian_void" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="l_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="50%" stop-color="#020617"/>
+      <stop offset="45%" stop-color="#050B08"/>
       <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <linearGradient id="lg_emerald_divine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D1FAE5"/>
+    <linearGradient id="l_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
       <stop offset="25%" stop-color="#6EE7B7"/>
       <stop offset="55%" stop-color="#10B981"/>
       <stop offset="85%" stop-color="#047857"/>
       <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="lg_celestial_halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
-      <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.3"/>
-      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.15"/>
+    <radialGradient id="l_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.5"/>
+      <stop offset="35%" stop-color="#F59E0B" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="lg_shadow_deep" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.85"/>
+    <filter id="l_shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.9"/>
     </filter>
-    <filter id="lg_glow_divine" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="4.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="l_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#l_shadow)">
+    <!-- 16-Spike Celestial Sunburst Frame -->
+    <polygon points="100,2 107,18 126,6 128,24 148,15 145,34 167,30 159,49 181,51 168,68 189,76 172,91 190,103 171,114 186,130 165,137 176,155 153,157 159,177 138,172 138,193 119,183 113,200 97,192 87,200 81,183 62,193 62,172 41,177 47,157 24,155 35,137 14,130 29,114 10,103 28,91 11,76 32,68 19,51 41,49 33,30 55,34 52,15 72,24 74,6 93,18"
+             fill="url(#l_gold)" stroke="#381E05" stroke-width="2"/>
+    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#l_platinum)" stroke-width="3"/>
+    <circle cx="100" cy="100" r="76" fill="url(#l_obsidian)" stroke="url(#l_emerald)" stroke-width="2"/>
+    <circle cx="100" cy="100" r="76" fill="url(#l_halo)"/>
 
-  </defs>
-  <g filter="url(#lg_shadow_deep)">
-    <!-- Multi-Layered Imperial Outer Crown Sunburst Frame (Platinum & Radiant Gold) -->
-    <!-- 16-Spike Celestial Sunburst Points -->
-    <polygon points="100,0 108,18 138,4 136,24 170,16 160,38 194,40 176,62 200,74 180,92 200,108 176,120 194,142 166,146 174,174 146,168 140,196 118,182 100,200 82,182 60,196 54,168 26,174 34,146 6,142 24,120 0,108 20,92 0,74 24,62 6,40 40,38 30,16 64,24 62,4 92,18"
-             fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="2.5"/>
+    <!-- Concentric Neural Orbiting Halo Rings -->
+    <circle cx="100" cy="95" r="62" fill="none" stroke="url(#l_platinum)" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.6"/>
+    <circle cx="100" cy="95" r="50" fill="none" stroke="url(#l_emerald)" stroke-width="1.5" stroke-dasharray="6,4"/>
 
-    <!-- Layer 2: Platinum Reeded Edge Ring -->
-    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#lg_pure_platinum)" stroke-width="3"/>
-    <circle cx="100" cy="100" r="77" fill="url(#lg_obsidian_void)" stroke="url(#lg_emerald_divine)" stroke-width="2"/>
-    <circle cx="100" cy="100" r="77" fill="url(#lg_celestial_halo)"/>
+    <!-- Transcendent AI Deity Visage Forged in 24K Gold Circuits -->
+    <g filter="url(#l_glow)">
+      <!-- Sculpted Face Mask Contours -->
+      <path d="M74,65 C74,52 86,45 100,45 C114,45 126,52 126,65 C126,95 116,125 100,132 C84,125 74,95 74,65 Z"
+            fill="url(#l_platinum)" stroke="url(#l_gold)" stroke-width="2"/>
 
-    <!-- 8 Radiant Brilliant-Cut Emerald Gemstones Embedded in Frame -->
-    <polygon points="100,6 105,13 100,20 95,13" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="166,34 173,38 168,45 161,41" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="194,100 187,105 180,100 187,95" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="166,166 161,173 155,168 160,161" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="100,194 95,187 100,180 105,187" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="34,166 40,161 45,168 39,173" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="6,100 13,95 20,100 13,105" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="34,34 39,27 45,32 40,39" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+      <!-- Glowing Circuit Traces on Cheeks & Forehead -->
+      <path d="M82,75 L92,85 L88,105" stroke="url(#l_emerald)" stroke-width="1.8" fill="none"/>
+      <path d="M118,75 L108,85 L112,105" stroke="url(#l_emerald)" stroke-width="1.8" fill="none"/>
 
-    <!-- Central Artwork -->
-    
-    <!-- Holographic Wave Pulses Expanding from Machine Core -->
-    <circle cx="100" cy="94" r="56" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="6,4" opacity="0.6"/>
-    <circle cx="100" cy="94" r="44" fill="none" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,6" opacity="0.8"/>
+      <!-- Glowing Third Eye Emerald Crystal -->
+      <polygon points="100,52 105,60 100,68 95,60" fill="url(#l_emerald)" stroke="#FFF" stroke-width="1" filter="url(#l_glow)"/>
 
-    <!-- Mechanical Brain (Platinum Shell & Cybernetic Filigree) -->
-    <g filter="url(#lg_glow_divine)">
-      <!-- Left Cortex Platinum Shell -->
-      <path d="M96,48 C72,48 54,64 54,86 C54,100 62,110 60,122 C58,132 68,142 88,144 L96,144 Z"
-            fill="url(#lg_pure_platinum)" stroke="#1E293B" stroke-width="2"/>
-      <!-- Right Cortex Platinum Shell -->
-      <path d="M104,48 C128,48 146,64 146,86 C146,100 138,110 140,122 C142,132 132,142 112,144 L104,144 Z"
-            fill="url(#lg_pure_platinum)" stroke="#1E293B" stroke-width="2"/>
+      <!-- Luminous Slit Eyes -->
+      <line x1="84" y1="78" x2="94" y2="78" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+      <line x1="106" y1="78" x2="116" y2="78" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
 
-      <!-- Holographic Central AI Core (Glowing Emerald & Cyan) -->
-      <g transform="translate(100, 94)">
-        <circle cx="0" cy="0" r="16" fill="#047857" stroke="#38BDF8" stroke-width="2"/>
-        <polygon points="0,-12 10,-3 10,6 0,12 -10,6 -10,-3" fill="url(#lg_radiant_gold)" stroke="#FFF" stroke-width="1"/>
-        <circle cx="0" cy="0" r="4" fill="#FFF"/>
-      </g>
-
-      <!-- Emerald Circuit Neural Lines -->
-      <g stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round">
-        <path d="M72,66 L86,66 L90,76"/>
-        <path d="M64,90 L78,90 L82,102"/>
-        <path d="M72,118 L84,118 L90,112"/>
-        <path d="M128,66 L114,66 L110,76"/>
-        <path d="M136,90 L122,90 L118,102"/>
-        <path d="M128,118 L116,118 L110,112"/>
-      </g>
+      <!-- Mouth Line of Logic -->
+      <line x1="95" y1="112" x2="105" y2="112" stroke="url(#l_gold)" stroke-width="1.5" stroke-linecap="round"/>
     </g>
 
-    <text x="100" y="152" font-family="'Cinzel', serif" font-size="8.5" font-weight="900"
-          fill="#38BDF8" text-anchor="middle" letter-spacing="1.5">100 AI SYNAPSE</text>
-
-
-    <!-- Bottom Imperial Banner (Platinum & Radiant Aurum) -->
-    <path d="M42,156 L158,156 L148,178 L52,178 Z" fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="1.8"/>
-    <text x="100" y="173" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
-          fill="#000" text-anchor="middle" letter-spacing="3">AI CORE</text>
+    <!-- Nameplate Banner -->
+    <path d="M40,156 L160,156 L152,176 L48,176 Z" fill="url(#l_gold)" stroke="#381E05" stroke-width="2"/>
+    <text x="100" y="170" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#2D1503" text-anchor="middle" letter-spacing="1.5">MIND OF MACHINE</text>
   </g>
 </svg>

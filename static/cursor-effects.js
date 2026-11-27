@@ -21,10 +21,10 @@
 
     var DEFAULT_SETTINGS = {
         enabled: true,
-        selectedEffect: "dust-particles",
+        selectedEffect: "pixel-disintegration",
         intensity: "medium",  // low, medium, high
         size: "small",        // small, medium, large
-        speed: "slow",        // slow, normal, fast
+        speed: "normal",      // slow, normal, fast
         density: "low",       // low, medium, high
         clickEffect: true     // true, false
     };
@@ -276,7 +276,7 @@
         window.addEventListener("mousemove", onMove, { passive: true });
 
         window.addEventListener("pointerdown", function (e) {
-            if (self.settings.clickEffect) {
+            if (self.settings.clickEffect && !e._solvestreakClickEffectHandled) {
                 self.triggerClickEffect(e.clientX, e.clientY);
             }
         }, { passive: true });

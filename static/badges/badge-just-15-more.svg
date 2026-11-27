@@ -1,103 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="cm_bronze_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE68A"/>
-      <stop offset="20%" stop-color="#D97706"/>
-      <stop offset="50%" stop-color="#92400E"/>
-      <stop offset="80%" stop-color="#D97706"/>
+    <linearGradient id="c_bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="20%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="80%" stop-color="#92400E"/>
       <stop offset="100%" stop-color="#451A03"/>
     </linearGradient>
-    <linearGradient id="cm_bronze_inner" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2E1C0C"/>
-      <stop offset="50%" stop-color="#1B1107"/>
-      <stop offset="100%" stop-color="#0E0803"/>
+    <linearGradient id="c_copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="30%" stop-color="#FB923C"/>
+      <stop offset="60%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
     </linearGradient>
-    <linearGradient id="cm_gold_shine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="35%" stop-color="#FBBF24"/>
-      <stop offset="70%" stop-color="#D97706"/>
+    <linearGradient id="c_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="25%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="cm_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7"/>
+    <linearGradient id="c_dark_core" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#241408"/>
+      <stop offset="50%" stop-color="#140A04"/>
+      <stop offset="100%" stop-color="#080402"/>
+    </linearGradient>
+    <linearGradient id="c_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
       <stop offset="40%" stop-color="#10B981"/>
       <stop offset="100%" stop-color="#047857"/>
     </linearGradient>
-    <radialGradient id="cm_ember_glow" cx="50%" cy="50%" r="50%">
+    <radialGradient id="c_amber_glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
-      <stop offset="60%" stop-color="#B45309" stop-opacity="0.15"/>
+      <stop offset="70%" stop-color="#B45309" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="cm_drop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.6"/>
+    <filter id="c_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.75"/>
     </filter>
-    <filter id="cm_glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="c_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#c_shadow)">
+    <!-- Top Watch Winder & Chain Loop -->
+    <circle cx="100" cy="18" r="12" fill="none" stroke="url(#c_bronze)" stroke-width="3"/>
+    <rect x="94" y="24" width="12" height="10" rx="2" fill="url(#c_gold)" stroke="#451A03" stroke-width="1"/>
 
-  </defs>
-  <g filter="url(#cm_drop)">
-    <!-- Bronze Outer Medallion -->
-    <circle cx="100" cy="100" r="92" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="2.5"/>
-    <!-- Reeded Bevel Edge -->
-    <circle cx="100" cy="100" r="85" fill="none" stroke="#FDE68A" stroke-width="0.8" opacity="0.6" stroke-dasharray="3,2"/>
-    <!-- Inner Bronze Core -->
-    <circle cx="100" cy="100" r="80" fill="url(#cm_bronze_inner)" stroke="#92400E" stroke-width="2"/>
-    <circle cx="100" cy="100" r="80" fill="url(#cm_ember_glow)"/>
-    <!-- 8 Stud Rivets -->
-    <circle cx="100" cy="12" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="188" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="100" cy="188" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="12" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <!-- Round Pocketwatch Silhouette with Fluted Bezel -->
+    <circle cx="100" cy="106" r="82" fill="url(#c_bronze)" stroke="#451A03" stroke-width="2.5"/>
+    <circle cx="100" cy="106" r="76" fill="none" stroke="#FDE68A" stroke-width="1" stroke-dasharray="3,2"/>
+    <circle cx="100" cy="106" r="72" fill="#FFFDF7" stroke="#78350F" stroke-width="2"/>
 
-    <!-- Central Artwork -->
-    
-    <!-- Top Crown / Push Button -->
-    <rect x="94" y="38" width="12" height="10" rx="2" fill="url(#cm_gold_shine)" stroke="#78350F" stroke-width="1.2"/>
-    <rect x="91" y="34" width="18" height="5" rx="2" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1"/>
-    <!-- Side Loop Ring -->
-    <path d="M84,46 C84,36 116,36 116,46" fill="none" stroke="url(#cm_gold_shine)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Enamel Watch Dial & Roman Numerals -->
+    <circle cx="100" cy="106" r="68" fill="none" stroke="#CBD5E1" stroke-width="0.8"/>
+    <!-- Hour Markers -->
+    <g stroke="#78350F" stroke-width="2" stroke-linecap="round">
+      <line x1="100" y1="42" x2="100" y2="48"/>
+      <line x1="164" y1="106" x2="158" y2="106"/>
+      <line x1="100" y1="170" x2="100" y2="164"/>
+      <line x1="36" y1="106" x2="42" y2="106"/>
+    </g>
 
-    <!-- Stopwatch Outer Casing -->
-    <circle cx="100" cy="102" r="54" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="2"/>
-    <!-- Inner Dial Face -->
-    <circle cx="100" cy="102" r="46" fill="#1B1107" stroke="#78350F" stroke-width="1.5"/>
-    <circle cx="100" cy="102" r="42" fill="none" stroke="#D97706" stroke-width="0.8" stroke-dasharray="2,4"/>
+    <!-- Exposed Gear Mechanism in Centre -->
+    <circle cx="100" cy="106" r="28" fill="#1C1917" stroke="url(#c_gold)" stroke-width="1.5"/>
+    <!-- Brass Cogteeth -->
+    <circle cx="100" cy="106" r="22" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="4,3"/>
+    <circle cx="100" cy="106" r="8" fill="url(#c_gold)" stroke="#451A03" stroke-width="1"/>
 
-    <!-- Dial Tick Marks: 12, 3, 6, 9 -->
-    <line x1="100" y1="64" x2="100" y2="70" stroke="#FDE68A" stroke-width="2"/>
-    <line x1="138" y1="102" x2="132" y2="102" stroke="#FDE68A" stroke-width="2"/>
-    <line x1="100" y1="140" x2="100" y2="134" stroke="#FDE68A" stroke-width="2"/>
-    <line x1="62" y1="102" x2="68" y2="102" stroke="#FDE68A" stroke-width="2"/>
-
-    <!-- Highlighted 15-Minute Arc Segment (Top-Right Quadrant 0 to 15 mins) -->
-    <path d="M100,102 L100,68 A34,34 0 0,1 134,102 Z" fill="url(#cm_emerald)" opacity="0.35"/>
-    <path d="M100,68 A34,34 0 0,1 134,102" fill="none" stroke="#10B981" stroke-width="3.5" filter="url(#cm_glow)"/>
+    <!-- 15-Minute Highlight Wedge Sector (12 to 3 o'clock) -->
+    <path d="M100,106 L100,44 A62,62 0 0,1 162,106 Z" fill="url(#c_emerald)" opacity="0.35"/>
 
     <!-- Stopwatch Hands -->
-    <!-- Hour/Minute Hand pointed at 15m (3 o'clock) -->
-    <line x1="100" y1="102" x2="128" y2="102" stroke="url(#cm_gold_shine)" stroke-width="2.5" stroke-linecap="round"/>
-    <!-- Second Hand pointed at 12 o'clock -->
-    <line x1="100" y1="108" x2="100" y2="72" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"/>
-    <!-- Center Jewel Pin -->
-    <circle cx="100" cy="102" r="4" fill="url(#cm_gold_shine)" stroke="#78350F" stroke-width="1"/>
+    <!-- Hour Hand -->
+    <line x1="100" y1="106" x2="100" y2="68" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+    <!-- 15-Minute Target Hand with Emerald Arrow Tip -->
+    <line x1="100" y1="106" x2="150" y2="106" stroke="url(#c_emerald)" stroke-width="3.5" stroke-linecap="round" filter="url(#c_glow)"/>
+    <polygon points="152,106 144,101 144,111" fill="url(#c_emerald)" filter="url(#c_glow)"/>
 
-    <!-- Lightning Bolt Icon in Dial Center -->
-    <polygon points="101,84 94,98 100,98 97,114 108,96 101,96" fill="#FBBF24" stroke="#78350F" stroke-width="0.8" filter="url(#cm_glow)"/>
+    <!-- Center Jewel Rivet -->
+    <circle cx="100" cy="106" r="4" fill="#EF4444" stroke="#FFF" stroke-width="0.8"/>
 
-
-    <!-- Bottom Bronze Banner -->
-    <path d="M56,162 L144,162 L138,176 L62,176 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8" font-weight="900"
-          fill="#451A03" text-anchor="middle" letter-spacing="1.5">15 MIN</text>
+    <!-- Nameplate Banner -->
+    <path d="M48,162 L152,162 L144,178 L56,178 Z" fill="url(#c_bronze)" stroke="#451A03" stroke-width="1.5"/>
+    <text x="100" y="174" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#381E05" text-anchor="middle" letter-spacing="1.5">JUST 15 MORE</text>
   </g>
 </svg>

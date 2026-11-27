@@ -1,0 +1,7 @@
+# Replace with your actual DuckDNS (or other) subdomain.
+# Caddy automatically obtains and renews a free HTTPS certificate for it --
+# no certbot, no manual renewal, as long as ports 80 and 443 are open and
+# this domain's DNS A record points at this server's public IP.
+your-subdomain.duckdns.org {
+    reverse_proxy 127.0.0.1:8000
+}

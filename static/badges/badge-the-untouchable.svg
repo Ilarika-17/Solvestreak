@@ -1,109 +1,84 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="lg_radiant_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="l_gold" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFDF0"/>
       <stop offset="20%" stop-color="#FDE047"/>
       <stop offset="45%" stop-color="#EAB308"/>
       <stop offset="70%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="lg_pure_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="l_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="25%" stop-color="#F1F5F9"/>
+      <stop offset="25%" stop-color="#F8FAFC"/>
       <stop offset="50%" stop-color="#CBD5E1"/>
       <stop offset="75%" stop-color="#94A3B8"/>
       <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="lg_obsidian_void" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="l_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="50%" stop-color="#020617"/>
+      <stop offset="45%" stop-color="#050B08"/>
       <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <linearGradient id="lg_emerald_divine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D1FAE5"/>
+    <linearGradient id="l_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
       <stop offset="25%" stop-color="#6EE7B7"/>
       <stop offset="55%" stop-color="#10B981"/>
       <stop offset="85%" stop-color="#047857"/>
       <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="lg_celestial_halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
-      <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.3"/>
-      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.15"/>
+    <radialGradient id="l_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.5"/>
+      <stop offset="35%" stop-color="#F59E0B" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="lg_shadow_deep" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.85"/>
+    <filter id="l_shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.9"/>
     </filter>
-    <filter id="lg_glow_divine" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="4.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="l_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#l_shadow)">
+    <!-- 16-Spike Celestial Sunburst Frame -->
+    <polygon points="100,2 107,18 126,6 128,24 148,15 145,34 167,30 159,49 181,51 168,68 189,76 172,91 190,103 171,114 186,130 165,137 176,155 153,157 159,177 138,172 138,193 119,183 113,200 97,192 87,200 81,183 62,193 62,172 41,177 47,157 24,155 35,137 14,130 29,114 10,103 28,91 11,76 32,68 19,51 41,49 33,30 55,34 52,15 72,24 74,6 93,18"
+             fill="url(#l_gold)" stroke="#381E05" stroke-width="2"/>
+    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#l_platinum)" stroke-width="3"/>
+    <circle cx="100" cy="100" r="76" fill="url(#l_obsidian)" stroke="url(#l_emerald)" stroke-width="2"/>
+    <circle cx="100" cy="100" r="76" fill="url(#l_halo)"/>
 
-  </defs>
-  <g filter="url(#lg_shadow_deep)">
-    <!-- Multi-Layered Imperial Outer Crown Sunburst Frame (Platinum & Radiant Gold) -->
-    <!-- 16-Spike Celestial Sunburst Points -->
-    <polygon points="100,0 108,18 138,4 136,24 170,16 160,38 194,40 176,62 200,74 180,92 200,108 176,120 194,142 166,146 174,174 146,168 140,196 118,182 100,200 82,182 60,196 54,168 26,174 34,146 6,142 24,120 0,108 20,92 0,74 24,62 6,40 40,38 30,16 64,24 62,4 92,18"
-             fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="2.5"/>
-
-    <!-- Layer 2: Platinum Reeded Edge Ring -->
-    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#lg_pure_platinum)" stroke-width="3"/>
-    <circle cx="100" cy="100" r="77" fill="url(#lg_obsidian_void)" stroke="url(#lg_emerald_divine)" stroke-width="2"/>
-    <circle cx="100" cy="100" r="77" fill="url(#lg_celestial_halo)"/>
-
-    <!-- 8 Radiant Brilliant-Cut Emerald Gemstones Embedded in Frame -->
-    <polygon points="100,6 105,13 100,20 95,13" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="166,34 173,38 168,45 161,41" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="194,100 187,105 180,100 187,95" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="166,166 161,173 155,168 160,161" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="100,194 95,187 100,180 105,187" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="34,166 40,161 45,168 39,173" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="6,100 13,95 20,100 13,105" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="34,34 39,27 45,32 40,39" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-
-    <!-- Central Artwork -->
-    
-    <!-- Golden Lightning Bolts Surging Around Medallion -->
-    <g filter="url(#lg_glow_divine)">
-      <polygon points="56,44 72,40 68,58 84,54 70,82 76,66 60,70" fill="#FDE047" stroke="#FFF" stroke-width="0.8"/>
-      <polygon points="144,44 128,40 132,58 116,54 130,82 124,66 140,70" fill="#FDE047" stroke="#FFF" stroke-width="0.8"/>
+    <!-- Divine Platinum Angel Wings in Background -->
+    <g filter="url(#l_glow)">
+      <path d="M96,80 C65,55 35,45 30,30 C50,50 68,80 94,92 Z" fill="url(#l_platinum)" stroke="#1E293B" stroke-width="1"/>
+      <path d="M104,80 C135,55 165,45 170,30 C150,50 132,80 106,92 Z" fill="url(#l_platinum)" stroke="#1E293B" stroke-width="1"/>
     </g>
 
-    <!-- Colossal Radiant Emerald Crystal -->
-    <g transform="translate(100, 114)" filter="url(#lg_glow_divine)">
-      <polygon points="0,-52 38,-18 28,42 -28,42 -38,-18" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="2.5"/>
-      <polygon points="0,-52 0,42 28,42 38,-18" fill="#047857" opacity="0.6"/>
-      <polygon points="0,-52 -18,-22 0,-4 18,-22" fill="#D1FAE5" opacity="0.85"/>
+    <!-- Impenetrable Faceted Diamond Anvil Stone Base -->
+    <polygon points="65,115 135,115 145,148 55,148" fill="#1E293B" stroke="url(#l_gold)" stroke-width="2"/>
+    <polygon points="75,115 125,115 132,138 68,138" fill="url(#l_emerald)" opacity="0.6"/>
+
+    <!-- Excalibur Embedded Vertically in Anvil Stone -->
+    <g filter="url(#l_glow)">
+      <!-- Golden Pommel with Emerald Jewel -->
+      <circle cx="100" cy="36" r="6" fill="url(#l_gold)" stroke="#381E05" stroke-width="1"/>
+      <circle cx="100" cy="36" r="3.5" fill="url(#l_emerald)"/>
+      <!-- Sword Grip -->
+      <rect x="97" y="42" width="6" height="18" fill="#180A04" stroke="url(#l_gold)" stroke-width="0.8"/>
+      <!-- Royal Crossguard -->
+      <path d="M78,60 L122,60 L118,66 L82,66 Z" fill="url(#l_gold)" stroke="#381E05" stroke-width="1.2"/>
+      <!-- Vorpal Blade (Piercing Anvil) -->
+      <polygon points="95,66 100,122 105,66" fill="url(#l_platinum)" stroke="#FFF" stroke-width="1"/>
+      <!-- Central Glowing Fuller Line -->
+      <line x1="100" y1="68" x2="100" y2="115" stroke="url(#l_emerald)" stroke-width="2"/>
     </g>
 
-    <!-- Master Platinum Broadsword (Pure Skill: No Hints) -->
-    <g filter="url(#lg_glow_divine)">
-      <!-- Blade -->
-      <polygon points="97,50 103,50 102,114 100,126 98,114" fill="url(#lg_pure_platinum)" stroke="#1E293B" stroke-width="1"/>
-      <line x1="100" y1="50" x2="100" y2="122" stroke="#FFF" stroke-width="2"/>
-      <!-- Heavy Ornate Crossguard (Pure Gold) -->
-      <path d="M78,50 L122,50 L116,58 L84,58 Z" fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="1.5"/>
-      <circle cx="78" cy="54" r="3.5" fill="url(#lg_emerald_divine)"/>
-      <circle cx="122" cy="54" r="3.5" fill="url(#lg_emerald_divine)"/>
-      <!-- Grip -->
-      <rect x="97" y="28" width="6" height="22" fill="#0F172A" stroke="url(#lg_radiant_gold)" stroke-width="1"/>
-      <!-- Crown Pommel with Emerald Core -->
-      <circle cx="100" cy="24" r="7" fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="1.2"/>
-      <circle cx="100" cy="24" r="3.5" fill="url(#lg_emerald_divine)"/>
-    </g>
+    <!-- Golden Divine Lightning Sparks -->
+    <circle cx="78" cy="118" r="2.5" fill="#FDE047" filter="url(#l_glow)"/>
+    <circle cx="122" cy="118" r="2.5" fill="#FDE047" filter="url(#l_glow)"/>
 
-    <text x="100" y="152" font-family="'Cinzel', serif" font-size="8.5" font-weight="900"
-          fill="#FDE047" text-anchor="middle" letter-spacing="1.5">500 NO HINTS</text>
-
-
-    <!-- Bottom Imperial Banner (Platinum & Radiant Aurum) -->
-    <path d="M42,156 L158,156 L148,178 L52,178 Z" fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="1.8"/>
-    <text x="100" y="173" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
-          fill="#000" text-anchor="middle" letter-spacing="3">UNTOUCHABLE</text>
+    <!-- Nameplate Banner -->
+    <path d="M40,156 L160,156 L152,176 L48,176 Z" fill="url(#l_gold)" stroke="#381E05" stroke-width="2"/>
+    <text x="100" y="170" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#2D1503" text-anchor="middle" letter-spacing="1.5">UNTOUCHABLE</text>
   </g>
 </svg>

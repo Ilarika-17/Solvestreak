@@ -1,122 +1,97 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="rr_silver_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="r_silver" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="25%" stop-color="#CBD5E1"/>
-      <stop offset="50%" stop-color="#64748B"/>
-      <stop offset="75%" stop-color="#94A3B8"/>
-      <stop offset="100%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="75%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="rr_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="30%" stop-color="#FCD34D"/>
-      <stop offset="70%" stop-color="#D97706"/>
+    <linearGradient id="r_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="30%" stop-color="#FDE047"/>
+      <stop offset="65%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="rr_inner_slate" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="r_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1E293B"/>
-      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="rr_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7"/>
-      <stop offset="40%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
+    <linearGradient id="r_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="25%" stop-color="#6EE7B7"/>
+      <stop offset="60%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="rr_core_glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
-      <stop offset="70%" stop-color="#047857" stop-opacity="0.12"/>
+    <radialGradient id="r_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="rr_drop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
+    <filter id="r_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.8"/>
     </filter>
-    <filter id="rr_glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="r_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#r_shadow)">
+    <!-- Laurel Shield Silhouette -->
+    <path d="M100,10 C155,10 185,45 185,95 C185,145 145,180 100,192 C55,180 15,145 15,95 C15,45 45,10 100,10 Z"
+          fill="url(#r_silver)" stroke="#1E293B" stroke-width="2.5"/>
+    <path d="M100,18 C148,18 175,50 175,95 C175,138 140,170 100,180 C60,170 25,138 25,95 C25,50 52,18 100,18 Z"
+          fill="url(#r_obsidian)" stroke="url(#r_gold_accent)" stroke-width="1.8"/>
 
-  </defs>
-  <g filter="url(#rr_drop)">
-    <!-- Faceted Octagonal Silver & Antique Gold Outer Rim -->
-    <polygon points="100,6 166,34 194,100 166,166 100,194 34,166 6,100 34,34"
-             fill="url(#rr_silver_rim)" stroke="#1E293B" stroke-width="2.5"/>
-    <!-- Antique Gold Stepped Inset -->
-    <polygon points="100,12 162,38 188,100 162,162 100,188 38,162 12,100 38,38"
-             fill="none" stroke="url(#rr_gold_accent)" stroke-width="1.8"/>
-    <!-- Deep Slate Core Plate -->
-    <polygon points="100,18 158,42 182,100 158,158 100,182 42,158 18,100 42,42"
-             fill="url(#rr_inner_slate)" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="100" cy="100" r="76" fill="url(#rr_core_glow)"/>
+    <!-- Sculpted Golden Laurel Wreath Branches -->
+    <g stroke="url(#r_gold_accent)" stroke-width="2.2" fill="none">
+      <path d="M52,130 C45,100 48,65 70,45"/>
+      <path d="M148,130 C155,100 152,65 130,45"/>
+    </g>
+    <!-- Laurel Leaves -->
+    <g fill="url(#r_gold_accent)" filter="url(#r_glow)">
+      <ellipse cx="50" cy="115" rx="5" ry="9" transform="rotate(-35 50 115)"/>
+      <ellipse cx="46" cy="95" rx="5" ry="9" transform="rotate(-20 46 95)"/>
+      <ellipse cx="50" cy="75" rx="5" ry="9" transform="rotate(10 50 75)"/>
+      <ellipse cx="62" cy="55" rx="5" ry="9" transform="rotate(35 62 55)"/>
 
-    <!-- 8 Emerald Faceted Corner Jewels -->
-    <polygon points="100,8 104,14 100,20 96,14" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="166,36 172,40 168,46 162,42" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="192,100 186,104 180,100 186,96" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="166,164 162,170 156,166 160,160" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="100,192 96,186 100,180 104,186" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="34,164 40,160 44,166 38,170" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="8,100 14,96 20,100 14,104" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="34,36 38,30 44,34 40,40" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-
-    <!-- Central Artwork -->
-    
-    <!-- Golden Laurel Wreath Surrounding Crown -->
-    <g stroke="url(#rr_gold_accent)" stroke-width="1" fill="url(#rr_gold_accent)" opacity="0.95">
-      <!-- Left Laurel Branch -->
-      <path d="M54,124 C48,102 54,76 72,58" fill="none" stroke-width="2.5" stroke-linecap="round"/>
-      <ellipse cx="50" cy="118" rx="7" ry="3.5" transform="rotate(-30 50 118)"/>
-      <ellipse cx="48" cy="102" rx="7" ry="3.5" transform="rotate(-15 48 102)"/>
-      <ellipse cx="52" cy="86" rx="7" ry="3.5" transform="rotate(10 52 86)"/>
-      <ellipse cx="60" cy="72" rx="7" ry="3.5" transform="rotate(35 60 72)"/>
-      <ellipse cx="72" cy="60" rx="7" ry="3.5" transform="rotate(55 72 60)"/>
-
-      <!-- Right Laurel Branch -->
-      <path d="M146,124 C152,102 146,76 128,58" fill="none" stroke-width="2.5" stroke-linecap="round"/>
-      <ellipse cx="150" cy="118" rx="7" ry="3.5" transform="rotate(30 150 118)"/>
-      <ellipse cx="152" cy="102" rx="7" ry="3.5" transform="rotate(15 152 102)"/>
-      <ellipse cx="148" cy="86" rx="7" ry="3.5" transform="rotate(-10 148 86)"/>
-      <ellipse cx="140" cy="72" rx="7" ry="3.5" transform="rotate(-35 140 72)"/>
-      <ellipse cx="128" cy="60" rx="7" ry="3.5" transform="rotate(-55 128 60)"/>
-
-      <!-- Bottom Ribbon Tie -->
-      <circle cx="100" cy="136" r="4" fill="url(#rr_silver_rim)"/>
-      <path d="M96,138 L84,148 M104,138 L116,148" stroke-width="2" fill="none"/>
+      <ellipse cx="150" cy="115" rx="5" ry="9" transform="rotate(35 150 115)"/>
+      <ellipse cx="154" cy="95" rx="5" ry="9" transform="rotate(20 154 95)"/>
+      <ellipse cx="150" cy="75" rx="5" ry="9" transform="rotate(-10 150 75)"/>
+      <ellipse cx="138" cy="55" rx="5" ry="9" transform="rotate(-35 138 55)"/>
     </g>
 
-    <!-- Regal Crown of Consistency -->
-    <!-- Crown Base Circlet Band -->
-    <path d="M72,124 L128,124 L124,116 L76,116 Z" fill="url(#rr_gold_accent)" stroke="#451A03" stroke-width="1.2"/>
-    <!-- Circlet Pearls / Diamonds -->
-    <circle cx="82" cy="120" r="2" fill="#FFF"/>
-    <circle cx="91" cy="120" r="2" fill="#FFF"/>
-    <circle cx="100" cy="120" r="2.5" fill="#FFF"/>
-    <circle cx="109" cy="120" r="2" fill="#FFF"/>
-    <circle cx="118" cy="120" r="2" fill="#FFF"/>
+    <!-- Royal Silver & Gold 5-Peak Coronet -->
+    <g filter="url(#r_glow)">
+      <!-- Velvet Cap Backing -->
+      <path d="M72,110 C72,75 128,75 128,110 Z" fill="#450A0A" stroke="#78350F" stroke-width="1"/>
 
-    <!-- Crown Peaks / Spires -->
-    <path d="M76,116 L72,92 L86,104 L100,78 L114,104 L128,92 L124,116 Z"
-          fill="url(#rr_gold_accent)" stroke="#78350F" stroke-width="1.5" filter="url(#rr_glow)"/>
+      <!-- Crown Base Band -->
+      <rect x="68" y="106" width="64" height="12" rx="2" fill="url(#r_silver)" stroke="#1E293B" stroke-width="1.2"/>
+      <!-- Ermine Studs -->
+      <circle cx="76" cy="112" r="2" fill="#FFF"/>
+      <circle cx="92" cy="112" r="2" fill="#FFF"/>
+      <circle cx="108" cy="112" r="2" fill="#FFF"/>
+      <circle cx="124" cy="112" r="2" fill="#FFF"/>
 
-    <!-- Large Central Faceted Emerald Gemstone -->
-    <g transform="translate(100, 96)" filter="url(#rr_glow)">
-      <polygon points="0,-12 9,-5 9,5 0,12 -9,5 -9,-5" fill="url(#rr_emerald)" stroke="#FFF" stroke-width="1.2"/>
-      <polygon points="0,-8 6,-3 6,3 0,8 -6,3 -6,-3" fill="#34D399"/>
+      <!-- 5 Crown Spikes with Fleur-de-lis -->
+      <polygon points="72,106 68,82 78,92" fill="url(#r_gold_accent)" stroke="#451A03" stroke-width="1"/>
+      <polygon points="86,106 84,72 94,86" fill="url(#r_gold_accent)" stroke="#451A03" stroke-width="1"/>
+      <polygon points="100,106 94,62 100,56 106,62" fill="url(#r_gold_accent)" stroke="#451A03" stroke-width="1.2"/>
+      <polygon points="114,106 116,72 106,86" fill="url(#r_gold_accent)" stroke="#451A03" stroke-width="1"/>
+      <polygon points="128,106 132,82 122,92" fill="url(#r_gold_accent)" stroke="#451A03" stroke-width="1"/>
+
+      <!-- Emerald Teardrop Jewels on Spikes -->
+      <polygon points="100,58 103,66 100,74 97,66" fill="url(#r_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <circle cx="68" cy="82" r="2.5" fill="url(#r_emerald)"/>
+      <circle cx="84" cy="72" r="2.5" fill="url(#r_emerald)"/>
+      <circle cx="116" cy="72" r="2.5" fill="url(#r_emerald)"/>
+      <circle cx="132" cy="82" r="2.5" fill="url(#r_emerald)"/>
     </g>
 
-    <!-- Side Emerald Jewels on Crown Spire Tips -->
-    <circle cx="72" cy="92" r="3" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.8"/>
-    <circle cx="100" cy="78" r="4" fill="url(#rr_emerald)" stroke="#FFF" stroke-width="1" filter="url(#rr_glow)"/>
-    <circle cx="128" cy="92" r="3" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.8"/>
-
-
-    <!-- Bottom Antique Gold Inscription Plaque -->
-    <path d="M52,160 L148,160 L142,176 L58,176 Z" fill="url(#rr_gold_accent)" stroke="#451A03" stroke-width="1.4"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8.5" font-weight="900"
-          fill="#1E293B" text-anchor="middle" letter-spacing="2">14 DAYS</text>
+    <!-- Nameplate Banner -->
+    <path d="M42,158 L158,158 L150,174 L50,174 Z" fill="url(#r_silver)" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="100" y="170" font-family="'Cinzel', Georgia, serif" font-size="8" font-weight="900" fill="#0F172A" text-anchor="middle" letter-spacing="1.5">CONSISTENCY</text>
   </g>
 </svg>

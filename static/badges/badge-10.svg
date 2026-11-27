@@ -1,88 +1,207 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
 
-    <linearGradient id="rr_silver_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="25%" stop-color="#CBD5E1"/>
-      <stop offset="50%" stop-color="#64748B"/>
-      <stop offset="75%" stop-color="#94A3B8"/>
-      <stop offset="100%" stop-color="#334155"/>
+    <!-- Bronze & Amber Metallic Palette -->
+    <linearGradient id="sm_bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="25%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#B45309"/>
+      <stop offset="75%" stop-color="#78350F"/>
+      <stop offset="100%" stop-color="#451A03"/>
     </linearGradient>
-    <linearGradient id="rr_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="sm_amber_flame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="20%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="80%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+
+    <!-- Polished Silver & Solar Gold Palette -->
+    <linearGradient id="sm_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#F1F5F9"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="75%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="sm_silver_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="sm_solar_gold" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="30%" stop-color="#FCD34D"/>
+      <stop offset="25%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+
+    <!-- Antique 24K Gold & Champagne Palette -->
+    <linearGradient id="sm_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="20%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#EAB308"/>
       <stop offset="70%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="rr_inner_slate" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="sm_champagne" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#FEF3C7"/>
+      <stop offset="65%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+
+    <!-- Deep Obsidian & Platinum Palette -->
+    <linearGradient id="sm_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1E293B"/>
-      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="rr_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7"/>
-      <stop offset="40%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
+    <linearGradient id="sm_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#F8FAFC"/>
+      <stop offset="60%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
     </linearGradient>
-    <radialGradient id="rr_core_glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
-      <stop offset="70%" stop-color="#047857" stop-opacity="0.12"/>
+    <linearGradient id="sm_electric" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="30%" stop-color="#38BDF8"/>
+      <stop offset="70%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+
+    <!-- Black Titanium & Cosmic Imperial Palette -->
+    <linearGradient id="sm_titanium" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="40%" stop-color="#1E293B"/>
+      <stop offset="80%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="sm_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="30%" stop-color="#34D399"/>
+      <stop offset="70%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="sm_royal_purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#581C87"/>
+      <stop offset="50%" stop-color="#3B0764"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+
+    <!-- Radial Halos & Shimmers -->
+    <radialGradient id="sm_amber_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#B45309" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="rr_drop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
+    <radialGradient id="sm_solar_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sm_gold_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.55"/>
+      <stop offset="40%" stop-color="#10B981" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sm_cyan_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sm_cosmic_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.55"/>
+      <stop offset="35%" stop-color="#EC4899" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#8B5CF6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Drop Shadows & Glow Filters -->
+    <filter id="sm_shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.85"/>
     </filter>
-    <filter id="rr_glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
+    <filter id="sm_glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="sm_specular" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="blur"/>
+      <feSpecularLighting in="blur" surfaceScale="2" specularConstant="1.2" specularExponent="20" lighting-color="#FFF" result="spec">
+        <fePointLight x="60" y="40" z="80"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specOut"/>
       <feMerge>
-        <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="specOut"/>
       </feMerge>
     </filter>
 
   </defs>
-  <g filter="url(#rr_drop)">
-    <!-- Faceted Octagonal Silver & Antique Gold Outer Rim -->
-    <polygon points="100,6 166,34 194,100 166,166 100,194 34,166 6,100 34,34"
-             fill="url(#rr_silver_rim)" stroke="#1E293B" stroke-width="2.5"/>
-    <!-- Antique Gold Stepped Inset -->
-    <polygon points="100,12 162,38 188,100 162,162 100,188 38,162 12,100 38,38"
-             fill="none" stroke="url(#rr_gold_accent)" stroke-width="1.8"/>
-    <!-- Deep Slate Core Plate -->
-    <polygon points="100,18 158,42 182,100 158,158 100,182 42,158 18,100 42,42"
-             fill="url(#rr_inner_slate)" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="100" cy="100" r="76" fill="url(#rr_core_glow)"/>
+  <g filter="url(#sm_shadow)">
+    <!-- Dimensional Outer Scalloped Gear-Shield in Forged Bronze -->
+    <path d="M100,10 L115,22 L132,16 L144,30 L162,28 L170,46 L188,50 L190,69 L200,82 L196,100 L200,118 L190,131 L188,150 L170,154 L162,172 L144,170 L132,184 L115,178 L100,190 L85,178 L68,184 L56,170 L38,172 L30,154 L12,150 L10,131 L0,118 L4,100 L0,82 L10,69 L12,50 L30,46 L38,28 L56,30 L68,16 L85,22 Z"
+          transform="scale(0.92) translate(8, 8)"
+          fill="url(#sm_bronze)" stroke="#261002" stroke-width="2.5"/>
 
-    <!-- 8 Emerald Faceted Corner Jewels -->
-    <polygon points="100,8 104,14 100,20 96,14" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="166,36 172,40 168,46 162,42" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="192,100 186,104 180,100 186,96" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="166,164 162,170 156,166 160,160" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="100,192 96,186 100,180 104,186" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="34,164 40,160 44,166 38,170" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="8,100 14,96 20,100 14,104" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="34,36 38,30 44,34 40,40" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
+    <!-- Layered Inset Medallion Frame with Rivet Detail -->
+    <circle cx="100" cy="100" r="76" fill="url(#sm_bronze)" stroke="#FFF8E7" stroke-width="1.2"/>
+    <circle cx="100" cy="100" r="70" fill="#1C0E05" stroke="#78350F" stroke-width="2"/>
+    <circle cx="100" cy="100" r="70" fill="url(#sm_amber_glow)"/>
 
-    <!-- Central Artwork -->
-    
-    <!-- Prominent "10" Streak Milestone Medallion -->
-    <!-- Flaming Spark Emblem -->
-    <g transform="translate(100, 72)" filter="url(#rr_glow)">
-      <path d="M0,-24 C14,-10 22,6 22,20 C22,34 12,44 0,44 C-12,44 -22,34 -22,20 C-22,6 -14,-10 0,-24 Z"
-            fill="url(#rr_gold_accent)" stroke="#B45309" stroke-width="1.5"/>
-      <path d="M0,-12 C8,0 12,12 12,22 C12,30 6,36 0,36 C-6,36 -12,30 -12,22 C-12,12 -8,0 0,-12 Z" fill="#FFFBEB"/>
+    <!-- Concentric Bronze Bevel Rings -->
+    <circle cx="100" cy="100" r="64" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.75"/>
+    <circle cx="100" cy="100" r="58" fill="none" stroke="#FEF3C7" stroke-width="0.8" opacity="0.6"/>
+
+    <!-- 12 Studded Bronze Rivets -->
+    <g fill="#FDE68A" stroke="#451A03" stroke-width="0.6">
+      <circle cx="100" cy="34" r="2.5"/>
+      <circle cx="133" cy="43" r="2.5"/>
+      <circle cx="157" cy="67" r="2.5"/>
+      <circle cx="166" cy="100" r="2.5"/>
+      <circle cx="157" cy="133" r="2.5"/>
+      <circle cx="133" cy="157" r="2.5"/>
+      <circle cx="100" cy="166" r="2.5"/>
+      <circle cx="67" cy="157" r="2.5"/>
+      <circle cx="43" cy="133" r="2.5"/>
+      <circle cx="34" cy="100" r="2.5"/>
+      <circle cx="43" cy="67" r="2.5"/>
+      <circle cx="67" cy="43" r="2.5"/>
     </g>
 
-    <!-- Big Bold Streak Number: 10 -->
-    <text x="100" y="142" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="34" font-weight="900"
-          fill="url(#rr_gold_accent)" stroke="#451A03" stroke-width="1.8" text-anchor="middle" filter="url(#rr_glow)">10</text>
-    <text x="100" y="152" font-family="'Cinzel', serif" font-size="8.5" font-weight="800"
-          fill="#CBD5E1" text-anchor="middle" letter-spacing="3">DAYS</text>
+    <!-- The Hearth Fire / Beginning Spark -->
+    <!-- Outer Blazing Flame Layer -->
+    <path d="M100,42 C122,66 138,92 138,114 C138,138 122,148 100,148 C78,148 62,138 62,114 C62,92 78,66 100,42 Z"
+          fill="url(#sm_amber_flame)" filter="url(#sm_glow)"/>
+    <!-- Middle Golden Core Flame -->
+    <path d="M100,58 C115,76 126,98 126,114 C126,132 115,142 100,142 C85,142 74,132 74,114 C74,98 85,76 100,58 Z"
+          fill="#FDE047" opacity="0.95"/>
+    <!-- Intense White-Hot Inner Spark -->
+    <path d="M100,76 C108,90 114,104 114,116 C114,128 108,134 100,134 C92,134 86,128 86,116 C86,104 92,90 100,76 Z"
+          fill="#FFFFFF" filter="url(#sm_glow)"/>
 
+    <!-- Floating Rising Amber Embers -->
+    <circle cx="64" cy="74" r="2" fill="#FEF08A" filter="url(#sm_glow)"/>
+    <circle cx="138" cy="72" r="2.2" fill="#FEF08A" filter="url(#sm_glow)"/>
+    <circle cx="78" cy="48" r="1.5" fill="#FFF" filter="url(#sm_glow)"/>
+    <circle cx="122" cy="46" r="1.8" fill="#FEF08A" filter="url(#sm_glow)"/>
 
-    <!-- Bottom Antique Gold Inscription Plaque -->
-    <path d="M52,160 L148,160 L142,176 L58,176 Z" fill="url(#rr_gold_accent)" stroke="#451A03" stroke-width="1.4"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8.5" font-weight="900"
-          fill="#1E293B" text-anchor="middle" letter-spacing="2">THE SPARK</text>
+    <!-- Sculpted Dimensional Ribbon / Plaque for "10 DAYS" -->
+    <g filter="url(#sm_glow)">
+      <!-- Ribbon Backing Shadow -->
+      <path d="M44,142 L156,142 L164,166 L148,162 L100,166 L52,162 L36,166 Z" fill="#2E1002"/>
+      <!-- Ribbon Banner Front -->
+      <path d="M46,138 L154,138 L160,160 L100,164 L40,160 Z"
+            fill="url(#sm_bronze)" stroke="#FFF8E7" stroke-width="1.2"/>
+      <!-- Inner Plaque Inset -->
+      <path d="M50,141 L150,141 L155,157 L100,161 L45,157 Z"
+            fill="#1A0902" stroke="#D97706" stroke-width="1"/>
+      <!-- Embossed Numerals & Milestone Label -->
+      <text x="100" y="154" font-family="'Cinzel', 'Trajan Pro', 'Georgia', serif" font-size="12" font-weight="900" fill="#FFFDF0" text-anchor="middle" letter-spacing="1.5">10 DAYS</text>
+    </g>
+
+    <!-- Top Crown Accent Stud -->
+    <polygon points="100,24 104,30 100,36 96,30" fill="#FEF3C7" stroke="#451A03" stroke-width="0.8"/>
   </g>
 </svg>

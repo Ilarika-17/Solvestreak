@@ -1,105 +1,80 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="cm_bronze_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE68A"/>
-      <stop offset="20%" stop-color="#D97706"/>
-      <stop offset="50%" stop-color="#92400E"/>
-      <stop offset="80%" stop-color="#D97706"/>
+    <linearGradient id="c_bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="20%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="80%" stop-color="#92400E"/>
       <stop offset="100%" stop-color="#451A03"/>
     </linearGradient>
-    <linearGradient id="cm_bronze_inner" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2E1C0C"/>
-      <stop offset="50%" stop-color="#1B1107"/>
-      <stop offset="100%" stop-color="#0E0803"/>
+    <linearGradient id="c_copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="30%" stop-color="#FB923C"/>
+      <stop offset="60%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
     </linearGradient>
-    <linearGradient id="cm_gold_shine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="35%" stop-color="#FBBF24"/>
-      <stop offset="70%" stop-color="#D97706"/>
+    <linearGradient id="c_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="25%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="cm_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7"/>
+    <linearGradient id="c_dark_core" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#241408"/>
+      <stop offset="50%" stop-color="#140A04"/>
+      <stop offset="100%" stop-color="#080402"/>
+    </linearGradient>
+    <linearGradient id="c_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
       <stop offset="40%" stop-color="#10B981"/>
       <stop offset="100%" stop-color="#047857"/>
     </linearGradient>
-    <radialGradient id="cm_ember_glow" cx="50%" cy="50%" r="50%">
+    <radialGradient id="c_amber_glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
-      <stop offset="60%" stop-color="#B45309" stop-opacity="0.15"/>
+      <stop offset="70%" stop-color="#B45309" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="cm_drop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.6"/>
+    <filter id="c_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.75"/>
     </filter>
-    <filter id="cm_glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="c_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#c_shadow)">
+    <!-- Bulb Faceted Medallion Silhouette -->
+    <polygon points="100,6 168,45 168,125 100,165 32,125 32,45" fill="url(#c_bronze)" stroke="#381E05" stroke-width="2.5"/>
+    <polygon points="100,14 160,49 160,121 100,157 40,121 40,49" fill="url(#c_dark_core)" stroke="#92400E" stroke-width="1.8"/>
+    <polygon points="100,14 160,49 160,121 100,157 40,121 40,49" fill="url(#c_amber_glow)"/>
 
-  </defs>
-  <g filter="url(#cm_drop)">
-    <!-- Bronze Outer Medallion -->
-    <circle cx="100" cy="100" r="92" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="2.5"/>
-    <!-- Reeded Bevel Edge -->
-    <circle cx="100" cy="100" r="85" fill="none" stroke="#FDE68A" stroke-width="0.8" opacity="0.6" stroke-dasharray="3,2"/>
-    <!-- Inner Bronze Core -->
-    <circle cx="100" cy="100" r="80" fill="url(#cm_bronze_inner)" stroke="#92400E" stroke-width="2"/>
-    <circle cx="100" cy="100" r="80" fill="url(#cm_ember_glow)"/>
-    <!-- 8 Stud Rivets -->
-    <circle cx="100" cy="12" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="188" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="100" cy="188" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="12" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <!-- Glowing Incandescent Glass Bulb Envelope -->
+    <path d="M100,32 C78,32 64,50 64,72 C64,88 74,98 82,108 L82,118 L118,118 L118,108 C126,98 136,88 136,72 C136,50 122,32 100,32 Z"
+          fill="#FEF08A" opacity="0.25" stroke="url(#c_gold)" stroke-width="1.8"/>
 
-    <!-- Central Artwork -->
-    
-    <!-- Radiant Idea Rays -->
-    <g stroke="url(#cm_gold_shine)" stroke-width="2" stroke-linecap="round" opacity="0.8">
-      <line x1="100" y1="42" x2="100" y2="34"/>
-      <line x1="68" y1="56" x2="62" y2="50"/>
-      <line x1="132" y1="56" x2="138" y2="50"/>
-      <line x1="56" y1="88" x2="48" y2="88"/>
-      <line x1="144" y1="88" x2="152" y2="88"/>
-    </g>
+    <!-- Brass Socket Base -->
+    <rect x="80" y="118" width="40" height="6" rx="1" fill="url(#c_copper)" stroke="#451A03" stroke-width="1"/>
+    <rect x="82" y="124" width="36" height="5" rx="1" fill="url(#c_bronze)" stroke="#451A03" stroke-width="1"/>
+    <rect x="84" y="129" width="32" height="4" rx="1" fill="url(#c_copper)" stroke="#451A03" stroke-width="1"/>
 
-    <!-- Lightbulb Glass Outline & Glow -->
-    <path d="M100,48 C76,48 64,68 64,88 C64,102 74,114 82,122 L82,130 L118,130 L118,122 C126,114 136,102 136,88 C136,68 124,48 100,48 Z"
-          fill="url(#cm_gold_shine)" stroke="#78350F" stroke-width="2" filter="url(#cm_glow)"/>
+    <!-- Brilliant Glowing Tungsten Filament: ? Morphs into a Radiant ! Checkmark -->
+    <path d="M92,86 C88,76 86,64 96,56 C106,48 114,56 110,66 C106,74 100,78 100,84"
+          stroke="#FDE047" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#c_glow)"/>
+    <circle cx="100" cy="94" r="3" fill="#FFF" filter="url(#c_glow)"/>
 
-    <!-- Inner Core Bulb Glass -->
-    <path d="M100,52 C80,52 70,68 70,88 C70,100 78,110 86,118 L86,126 L114,126 L114,118 C122,110 130,100 130,88 C130,68 120,52 100,52 Z"
-          fill="#FEF3C7" opacity="0.95"/>
+    <!-- Radiating Eureka Golden Sparks & Rays -->
+    <line x1="100" y1="20" x2="100" y2="12" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" filter="url(#c_glow)"/>
+    <line x1="135" y1="36" x2="143" y2="30" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" filter="url(#c_glow)"/>
+    <line x1="65" y1="36" x2="57" y2="30" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" filter="url(#c_glow)"/>
+    <line x1="148" y1="72" x2="158" y2="72" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" filter="url(#c_glow)"/>
+    <line x1="52" y1="72" x2="42" y2="72" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" filter="url(#c_glow)"/>
 
-    <!-- Metallic Screw Base -->
-    <rect x="84" y="130" width="32" height="6" rx="2" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1"/>
-    <rect x="86" y="136" width="28" height="5" rx="2" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1"/>
-    <rect x="90" y="141" width="20" height="5" rx="2" fill="#78350F" stroke="#451A03" stroke-width="1"/>
+    <!-- Emerald Sparks -->
+    <polygon points="62,100 64,103 67,103 65,105 66,108 63,106 60,108 61,105 59,103 62,103" fill="#6EE7B7" filter="url(#c_glow)"/>
+    <polygon points="138,100 140,103 143,103 141,105 142,108 139,106 136,108 137,105 135,103 138,103" fill="#6EE7B7" filter="url(#c_glow)"/>
 
-    <!-- Glowing Filament Coding Symbol: </> -->
-    <g filter="url(#cm_glow)">
-      <!-- Left Angle Bracket < -->
-      <path d="M90,78 L82,88 L90,98" fill="none" stroke="url(#cm_emerald)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Slash / -->
-      <line x1="104" y1="74" x2="96" y2="102" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
-      <!-- Right Angle Bracket > -->
-      <path d="M110,78 L118,88 L110,98" fill="none" stroke="url(#cm_emerald)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-
-    <!-- Exclamation Point Spark at Top -->
-    <polygon points="100,32 102,36 106,38 102,40 100,44 98,40 94,38 98,36" fill="#FFFBEB" filter="url(#cm_glow)"/>
-
-
-    <!-- Bottom Bronze Banner -->
-    <path d="M56,162 L144,162 L138,176 L62,176 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8" font-weight="900"
-          fill="#451A03" text-anchor="middle" letter-spacing="1.5">AHA!</text>
+    <!-- Nameplate Banner -->
+    <path d="M46,156 L154,156 L146,172 L54,172 Z" fill="url(#c_bronze)" stroke="#451A03" stroke-width="1.5"/>
+    <text x="100" y="168" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#381E05" text-anchor="middle" letter-spacing="1.5">AHA! MOMENT</text>
   </g>
 </svg>

@@ -1,101 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="ep_gold_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="20%" stop-color="#FCD34D"/>
-      <stop offset="45%" stop-color="#D97706"/>
-      <stop offset="70%" stop-color="#FBBF24"/>
+    <linearGradient id="e_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="20%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#EAB308"/>
+      <stop offset="70%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="ep_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="e_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="30%" stop-color="#E2E8F0"/>
-      <stop offset="70%" stop-color="#94A3B8"/>
+      <stop offset="25%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="75%" stop-color="#94A3B8"/>
       <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="ep_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="e_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1E293B"/>
       <stop offset="50%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="ep_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#A7F3D0"/>
-      <stop offset="30%" stop-color="#34D399"/>
-      <stop offset="70%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
+    <linearGradient id="e_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="25%" stop-color="#6EE7B7"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="85%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="ep_radiant_aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.15"/>
+    <radialGradient id="e_aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.25"/>
+      <stop offset="80%" stop-color="#38BDF8" stop-opacity="0.1"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="ep_drop" x="-25%" y="-25%" width="150%" height="150%">
-      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.75"/>
+    <filter id="e_shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.85"/>
     </filter>
-    <filter id="ep_glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="e_glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#e_shadow)">
+    <!-- Dragon Crest Shield with Spiked Outer Bezel -->
+    <path d="M100,5 C160,5 190,40 190,95 C190,155 145,185 100,195 C55,185 10,155 10,95 C10,40 40,5 100,5 Z"
+          fill="url(#e_gold)" stroke="#381E05" stroke-width="2.5"/>
+    <circle cx="100" cy="98" r="76" fill="url(#e_obsidian)" stroke="url(#e_emerald)" stroke-width="2"/>
+    <circle cx="100" cy="98" r="76" fill="url(#e_aura)"/>
 
-  </defs>
-  <g filter="url(#ep_drop)">
-    <!-- 12-Point Star Shield Frame: Pure Gold & Platinum -->
-    <polygon points="100,4 124,20 152,12 166,38 194,52 188,80 200,100 188,120 194,148 166,162 152,188 124,180 100,196 76,180 48,188 34,162 6,148 12,120 0,100 12,80 6,52 34,38 48,12 76,20"
-             fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="2.5"/>
+    <!-- Coiled Mythic Dragon Body with Sculpted Scales -->
+    <g filter="url(#e_glow)">
+      <!-- Dragon Coiling Tail & Torso -->
+      <path d="M60,135 C35,95 50,55 90,48 C135,40 165,70 155,115 C145,150 115,160 85,152"
+            stroke="url(#e_emerald)" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M60,135 C35,95 50,55 90,48 C135,40 165,70 155,115 C145,150 115,160 85,152"
+            stroke="url(#e_gold)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4,4" fill="none"/>
 
-    <!-- Inner Platinum Stepped Rim -->
-    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#ep_platinum)" stroke-width="2.5"/>
-    <circle cx="100" cy="100" r="77" fill="url(#ep_obsidian)" stroke="#047857" stroke-width="1.8"/>
-    <circle cx="100" cy="100" r="77" fill="url(#ep_radiant_aura)"/>
-
-    <!-- 4 Brilliant Emerald Corner Gems -->
-    <circle cx="100" cy="18" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-    <circle cx="182" cy="100" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-    <circle cx="100" cy="182" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-    <circle cx="18" cy="100" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-
-    <!-- Central Artwork -->
-    
-    <!-- Giant Glowing Emerald Crystal in Center -->
-    <g transform="translate(100, 94)" filter="url(#ep_glow)">
-      <polygon points="0,-42 22,-12 16,36 -16,36 -22,-12" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="2"/>
-      <polygon points="0,-42 0,36 16,36 22,-12" fill="#047857" opacity="0.6"/>
-      <polygon points="0,-42 -10,-14 0,0 10,-14" fill="#A7F3D0" opacity="0.8"/>
+      <!-- Dragon Head with Horns -->
+      <polygon points="90,48 75,32 85,42 68,42 78,50 65,58 92,60" fill="url(#e_emerald)" stroke="#FFF" stroke-width="1"/>
+      <circle cx="82" cy="46" r="2.5" fill="#EF4444" filter="url(#e_glow)"/>
+      <polygon points="75,32 70,20 78,28" fill="url(#e_gold)"/>
     </g>
 
-    <!-- Coiled Golden Wyrm / Dragon Body -->
-    <g filter="url(#ep_glow)">
-      <!-- Body Coil Below & Around Crystal -->
-      <path d="M54,124 C44,98 52,70 74,56 C90,46 112,46 126,56 C144,70 152,98 144,124 C136,146 108,154 84,148 C68,144 58,136 54,124 Z"
-            fill="none" stroke="url(#ep_gold_rim)" stroke-width="12" stroke-linecap="round"/>
-      <!-- Inner Scale Details -->
-      <path d="M54,124 C44,98 52,70 74,56 C90,46 112,46 126,56 C144,70 152,98 144,124 C136,146 108,154 84,148 C68,144 58,136 54,124 Z"
-            fill="none" stroke="#78350F" stroke-width="3" stroke-dasharray="2,6"/>
-
-      <!-- Dragon Head (Noble Dragon Profile atop Crystal) -->
-      <g transform="translate(118, 52)">
-        <!-- Snout & Horns -->
-        <polygon points="12,-4 26,-8 18,6 6,10" fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="1"/>
-        <polygon points="8,-8 14,-22 2,-12" fill="#B45309" stroke="#78350F" stroke-width="0.8"/>
-        <!-- Glowing Emerald Eye -->
-        <circle cx="10" cy="-2" r="2.2" fill="#34D399" filter="url(#ep_glow)"/>
-        <!-- Whiskers / Tendril -->
-        <path d="M22,-2 C28,-2 32,4 30,8" stroke="#FDE68A" stroke-width="1.5" fill="none"/>
-      </g>
-
-      <!-- Dragon Tail Spikes (Bottom Left) -->
-      <polygon points="56,128 42,136 54,140" fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="0.8"/>
-      <polygon points="62,136 50,146 64,146" fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="0.8"/>
+    <!-- Central Illuminated 20-Sided Polyhedral (D20) Core Guarded by Dragon -->
+    <g transform="translate(100, 102)" filter="url(#e_glow)">
+      <!-- Outer Hexagon Faces -->
+      <polygon points="0,-28 24,-14 24,14 0,28 -24,14 -24,-14" fill="#020617" stroke="url(#e_gold)" stroke-width="2"/>
+      <!-- Inner Triangular Faces -->
+      <polygon points="0,-28 0,16 -24,-14" fill="url(#e_emerald)" opacity="0.6"/>
+      <polygon points="0,-28 24,-14 0,16" fill="url(#e_emerald)" opacity="0.8"/>
+      <polygon points="-24,14 0,16 0,28" fill="url(#e_gold)" opacity="0.7"/>
+      <polygon points="24,14 0,16 0,28" fill="url(#e_gold)" opacity="0.9"/>
+      <!-- Code Glyph on Face -->
+      <text x="0" y="4" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="900" fill="#FFF" text-anchor="middle">&lt;/&gt;</text>
     </g>
 
-
-    <!-- Bottom Golden Crest Banner -->
-    <path d="M48,158 L152,158 L144,176 L56,176 Z" fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="1.5"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
-          fill="#451A03" text-anchor="middle" letter-spacing="2.5">DRAGON</text>
+    <!-- Nameplate Banner -->
+    <path d="M40,158 L160,158 L152,176 L48,176 Z" fill="url(#e_gold)" stroke="#381E05" stroke-width="1.8"/>
+    <text x="100" y="171" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#2D1503" text-anchor="middle" letter-spacing="1.5">DRAGON'S CODE</text>
   </g>
 </svg>

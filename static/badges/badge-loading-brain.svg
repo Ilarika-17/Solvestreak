@@ -1,109 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="cm_bronze_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE68A"/>
-      <stop offset="20%" stop-color="#D97706"/>
-      <stop offset="50%" stop-color="#92400E"/>
-      <stop offset="80%" stop-color="#D97706"/>
+    <linearGradient id="c_bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="20%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="80%" stop-color="#92400E"/>
       <stop offset="100%" stop-color="#451A03"/>
     </linearGradient>
-    <linearGradient id="cm_bronze_inner" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2E1C0C"/>
-      <stop offset="50%" stop-color="#1B1107"/>
-      <stop offset="100%" stop-color="#0E0803"/>
+    <linearGradient id="c_copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="30%" stop-color="#FB923C"/>
+      <stop offset="60%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
     </linearGradient>
-    <linearGradient id="cm_gold_shine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="35%" stop-color="#FBBF24"/>
-      <stop offset="70%" stop-color="#D97706"/>
+    <linearGradient id="c_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="25%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="cm_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7"/>
+    <linearGradient id="c_dark_core" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#241408"/>
+      <stop offset="50%" stop-color="#140A04"/>
+      <stop offset="100%" stop-color="#080402"/>
+    </linearGradient>
+    <linearGradient id="c_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
       <stop offset="40%" stop-color="#10B981"/>
       <stop offset="100%" stop-color="#047857"/>
     </linearGradient>
-    <radialGradient id="cm_ember_glow" cx="50%" cy="50%" r="50%">
+    <radialGradient id="c_amber_glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
-      <stop offset="60%" stop-color="#B45309" stop-opacity="0.15"/>
+      <stop offset="70%" stop-color="#B45309" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="cm_drop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.6"/>
+    <filter id="c_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.75"/>
     </filter>
-    <filter id="cm_glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="c_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#c_shadow)">
+    <!-- Cranium Silhouette Medallion -->
+    <circle cx="100" cy="100" r="90" fill="url(#c_bronze)" stroke="#381E05" stroke-width="2.5"/>
+    <circle cx="100" cy="100" r="82" fill="url(#c_dark_core)" stroke="#92400E" stroke-width="1.8"/>
 
-  </defs>
-  <g filter="url(#cm_drop)">
-    <!-- Bronze Outer Medallion -->
-    <circle cx="100" cy="100" r="92" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="2.5"/>
-    <!-- Reeded Bevel Edge -->
-    <circle cx="100" cy="100" r="85" fill="none" stroke="#FDE68A" stroke-width="0.8" opacity="0.6" stroke-dasharray="3,2"/>
-    <!-- Inner Bronze Core -->
-    <circle cx="100" cy="100" r="80" fill="url(#cm_bronze_inner)" stroke="#92400E" stroke-width="2"/>
-    <circle cx="100" cy="100" r="80" fill="url(#cm_ember_glow)"/>
-    <!-- 8 Stud Rivets -->
-    <circle cx="100" cy="12" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="188" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="100" cy="188" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="12" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <!-- Glowing 360-Degree Segmented Circular Progress Ring -->
+    <circle cx="100" cy="95" r="62" fill="none" stroke="#2D1503" stroke-width="6"/>
+    <!-- Active Progress Arc in Emerald -->
+    <circle cx="100" cy="95" r="62" fill="none" stroke="url(#c_emerald)" stroke-width="6"
+            stroke-dasharray="290 390" stroke-linecap="round" filter="url(#c_glow)"/>
 
-    <!-- Central Artwork -->
-    
-    <!-- Outer Loading Progress Track -->
-    <circle cx="100" cy="98" r="54" fill="none" stroke="#291E10" stroke-width="8"/>
-    <!-- Completed Progress Arc (270 degrees in Emerald) -->
-    <path d="M100,44 A54,54 0 1,1 46,98" fill="none" stroke="url(#cm_emerald)" stroke-width="8" stroke-linecap="round" filter="url(#cm_glow)"/>
-    <!-- Unfilled Progress Arc (remaining in Amber) -->
-    <path d="M46,98 A54,54 0 0,1 100,44" fill="none" stroke="#D97706" stroke-width="4" stroke-linecap="round" stroke-dasharray="3,6"/>
+    <!-- Central Sculpted Brain with Folds and Gyri -->
+    <g transform="translate(0, -5)" filter="url(#c_glow)">
+      <!-- Left Hemisphere -->
+      <path d="M97,60 C80,60 68,72 68,90 C68,108 78,122 97,126 C97,105 97,80 97,60 Z"
+            fill="url(#c_copper)" stroke="#7C2D12" stroke-width="1.5"/>
+      <!-- Right Hemisphere -->
+      <path d="M103,60 C120,60 132,72 132,90 C132,108 122,122 103,126 C103,105 103,80 103,60 Z"
+            fill="url(#c_gold)" stroke="#78350F" stroke-width="1.5"/>
 
-    <!-- Mechanical Brain Chassis -->
-    <!-- Left Hemisphere -->
-    <path d="M96,62 C82,62 70,72 70,88 C70,96 74,102 72,110 C70,118 76,128 90,132 C94,133 96,133 96,134 Z"
-          fill="url(#cm_gold_shine)" stroke="#78350F" stroke-width="1.8"/>
-    <!-- Right Hemisphere -->
-    <path d="M104,62 C118,62 130,72 130,88 C130,96 126,102 128,110 C130,118 124,128 110,132 C106,133 104,133 104,134 Z"
-          fill="url(#cm_gold_shine)" stroke="#78350F" stroke-width="1.8"/>
+      <!-- Brain Folds (Sulci & Gyri) -->
+      <path d="M74,78 C82,82 86,74 97,78" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <path d="M72,92 C82,90 84,100 97,98" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <path d="M76,108 C84,106 88,114 97,112" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
 
-    <!-- Brain Convolutions / Mechanical Circuit Grooves -->
-    <g fill="none" stroke="#1B1107" stroke-width="2" stroke-linecap="round">
-      <path d="M84,72 C80,80 84,86 92,86"/>
-      <path d="M76,92 C86,92 88,102 82,110"/>
-      <path d="M84,116 C88,118 92,124 90,128"/>
-      <path d="M116,72 C120,80 116,86 108,86"/>
-      <path d="M124,92 C114,92 112,102 118,110"/>
-      <path d="M116,116 C112,118 108,124 110,128"/>
+      <path d="M126,78 C118,82 114,74 103,78" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <path d="M128,92 C118,90 116,100 103,98" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <path d="M124,108 C116,106 112,114 103,112" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
     </g>
 
-    <!-- Center Corpus Callosum Fissure Line -->
-    <line x1="100" y1="62" x2="100" y2="134" stroke="#451A03" stroke-width="3"/>
+    <!-- Circuit Board Processing Traces at Base -->
+    <circle cx="100" cy="138" r="3" fill="url(#c_emerald)" filter="url(#c_glow)"/>
+    <line x1="100" y1="126" x2="100" y2="135" stroke="url(#c_emerald)" stroke-width="2"/>
+    <line x1="88" y1="144" x2="100" y2="138" stroke="url(#c_emerald)" stroke-width="1.5"/>
+    <line x1="112" y1="144" x2="100" y2="138" stroke="url(#c_emerald)" stroke-width="1.5"/>
 
-    <!-- Glowing Circuit Nodes -->
-    <circle cx="86" cy="86" r="3" fill="#34D399" filter="url(#cm_glow)"/>
-    <circle cx="114" cy="86" r="3" fill="#34D399" filter="url(#cm_glow)"/>
-    <circle cx="82" cy="110" r="2.5" fill="#FBBF24"/>
-    <circle cx="118" cy="110" r="2.5" fill="#FBBF24"/>
-
-    <!-- Miniature Clock Hands at the Core -->
-    <circle cx="100" cy="98" r="8" fill="#1B1107" stroke="#FDE68A" stroke-width="1.2"/>
-    <line x1="100" y1="98" x2="100" y2="93" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="100" y1="98" x2="104" y2="100" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round"/>
-
-
-    <!-- Bottom Bronze Banner -->
-    <path d="M56,162 L144,162 L138,176 L62,176 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8" font-weight="900"
-          fill="#451A03" text-anchor="middle" letter-spacing="1.5">LOADING</text>
+    <!-- Nameplate Banner -->
+    <path d="M46,160 L154,160 L146,176 L54,176 Z" fill="url(#c_bronze)" stroke="#451A03" stroke-width="1.5"/>
+    <text x="100" y="172" font-family="'Cinzel', Georgia, serif" font-size="8" font-weight="900" fill="#381E05" text-anchor="middle" letter-spacing="1.5">LOADING BRAIN...</text>
   </g>
 </svg>

@@ -1,126 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="rr_silver_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="r_silver" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="25%" stop-color="#CBD5E1"/>
-      <stop offset="50%" stop-color="#64748B"/>
-      <stop offset="75%" stop-color="#94A3B8"/>
-      <stop offset="100%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="75%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="rr_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="30%" stop-color="#FCD34D"/>
-      <stop offset="70%" stop-color="#D97706"/>
+    <linearGradient id="r_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="30%" stop-color="#FDE047"/>
+      <stop offset="65%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="rr_inner_slate" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="r_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1E293B"/>
-      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="rr_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7"/>
-      <stop offset="40%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
+    <linearGradient id="r_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="25%" stop-color="#6EE7B7"/>
+      <stop offset="60%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="rr_core_glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
-      <stop offset="70%" stop-color="#047857" stop-opacity="0.12"/>
+    <radialGradient id="r_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="rr_drop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
+    <filter id="r_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.8"/>
     </filter>
-    <filter id="rr_glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="r_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#r_shadow)">
+    <!-- 8-Pointed Astral Star Compass Silhouette -->
+    <polygon points="100,6 118,58 170,40 142,82 194,100 142,118 170,160 118,142 100,194 82,142 30,160 58,118 6,100 58,82 30,40 82,58"
+             fill="url(#r_silver)" stroke="#1E293B" stroke-width="2.5"/>
 
-  </defs>
-  <g filter="url(#rr_drop)">
-    <!-- Faceted Octagonal Silver & Antique Gold Outer Rim -->
-    <polygon points="100,6 166,34 194,100 166,166 100,194 34,166 6,100 34,34"
-             fill="url(#rr_silver_rim)" stroke="#1E293B" stroke-width="2.5"/>
-    <!-- Antique Gold Stepped Inset -->
-    <polygon points="100,12 162,38 188,100 162,162 100,188 38,162 12,100 38,38"
-             fill="none" stroke="url(#rr_gold_accent)" stroke-width="1.8"/>
-    <!-- Deep Slate Core Plate -->
-    <polygon points="100,18 158,42 182,100 158,158 100,182 42,158 18,100 42,42"
-             fill="url(#rr_inner_slate)" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="100" cy="100" r="76" fill="url(#rr_core_glow)"/>
+    <!-- Concentric Navigational Coordinate Rings -->
+    <circle cx="100" cy="100" r="74" fill="url(#r_obsidian)" stroke="url(#r_gold_accent)" stroke-width="1.8"/>
+    <circle cx="100" cy="100" r="66" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="100" cy="100" r="54" fill="none" stroke="url(#r_silver)" stroke-width="1.2"/>
 
-    <!-- 8 Emerald Faceted Corner Jewels -->
-    <polygon points="100,8 104,14 100,20 96,14" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="166,36 172,40 168,46 162,42" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="192,100 186,104 180,100 186,96" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="166,164 162,170 156,166 160,160" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="100,192 96,186 100,180 104,186" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="34,164 40,160 44,166 38,170" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="8,100 14,96 20,100 14,104" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="34,36 38,30 44,34 40,40" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-
-    <!-- Central Artwork -->
-    
-    <!-- Deep Midnight Sky Disk -->
-    <circle cx="100" cy="98" r="62" fill="#050814" stroke="#1E293B" stroke-width="1.8"/>
-
-    <!-- Delicate Constellation Connecting Lines -->
-    <g stroke="url(#rr_gold_accent)" stroke-width="1.4" opacity="0.85" stroke-dasharray="3,3">
-      <line x1="100" y1="46" x2="68" y2="76"/>
-      <line x1="68" y1="76" x2="60" y2="114"/>
-      <line x1="60" y1="114" x2="88" y2="136"/>
-      <line x1="88" y1="136" x2="100" y2="98"/>
-      <line x1="100" y1="98" x2="100" y2="46"/>
-      <line x1="100" y1="98" x2="132" y2="76"/>
-      <line x1="132" y1="76" x2="140" y2="114"/>
-      <line x1="140" y1="114" x2="112" y2="136"/>
-      <line x1="112" y1="136" x2="100" y2="98"/>
+    <!-- Internal Faceted 8-Point Gold Star -->
+    <g filter="url(#r_glow)">
+      <!-- Primary Cardinal Points (North, South, East, West) -->
+      <polygon points="100,32 106,100 100,94 94,100" fill="url(#r_gold_accent)"/>
+      <polygon points="100,168 106,100 100,106 94,100" fill="url(#r_gold_accent)"/>
+      <polygon points="168,100 100,106 106,100 100,94" fill="url(#r_gold_accent)"/>
+      <polygon points="32,100 100,106 94,100 100,94" fill="url(#r_gold_accent)"/>
+      <!-- Ordinal Points (NE, NW, SE, SW) -->
+      <polygon points="148,52 100,100 104,96" fill="url(#r_silver)"/>
+      <polygon points="52,52 100,100 96,96" fill="url(#r_silver)"/>
+      <polygon points="148,148 100,100 104,104" fill="url(#r_silver)"/>
+      <polygon points="52,148 100,100 96,104" fill="url(#r_silver)"/>
     </g>
 
-    <!-- 7 Radiant Constellation Stars -->
-    <!-- Star 1: Top Apex -->
-    <g transform="translate(100, 46)" filter="url(#rr_glow)">
-      <polygon points="0,-8 2,-2 8,0 2,2 0,8 -2,2 -8,0 -2,-2" fill="#FDE68A"/><circle cx="0" cy="0" r="2" fill="#FFF"/>
-    </g>
-    <!-- Star 2: Top Left -->
-    <g transform="translate(68, 76)" filter="url(#rr_glow)">
-      <polygon points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#FDE68A"/><circle cx="0" cy="0" r="1.5" fill="#FFF"/>
-    </g>
-    <!-- Star 3: Top Right -->
-    <g transform="translate(132, 76)" filter="url(#rr_glow)">
-      <polygon points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#FDE68A"/><circle cx="0" cy="0" r="1.5" fill="#FFF"/>
-    </g>
-    <!-- Star 4: Center Major Star (Supernova) -->
-    <g transform="translate(100, 98)" filter="url(#rr_glow)">
-      <polygon points="0,-14 3.5,-3.5 14,0 3.5,3.5 0,14 -3.5,3.5 -14,0 -3.5,-3.5" fill="url(#rr_emerald)" stroke="#FFF" stroke-width="1"/>
-      <circle cx="0" cy="0" r="4" fill="#FFFBEB"/>
-    </g>
-    <!-- Star 5: Bottom Left Mid -->
-    <g transform="translate(60, 114)" filter="url(#rr_glow)">
-      <polygon points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#FDE68A"/><circle cx="0" cy="0" r="1.5" fill="#FFF"/>
-    </g>
-    <!-- Star 6: Bottom Right Mid -->
-    <g transform="translate(140, 114)" filter="url(#rr_glow)">
-      <polygon points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#FDE68A"/><circle cx="0" cy="0" r="1.5" fill="#FFF"/>
-    </g>
-    <!-- Star 7: Base Anchor Star -->
-    <g transform="translate(100, 142)" filter="url(#rr_glow)">
-      <polygon points="0,-7 2,-2 7,0 2,2 0,7 -2,2 -7,0 -2,-2" fill="#FDE68A"/><circle cx="0" cy="0" r="1.8" fill="#FFF"/>
+    <!-- Central Radiant Star Sapphire Cabochon with 6-Ray Asterism -->
+    <circle cx="100" cy="100" r="18" fill="url(#r_emerald)" stroke="#FFF" stroke-width="1.5" filter="url(#r_glow)"/>
+    <!-- 6-Ray White Light Asterism Stars -->
+    <g stroke="#FFF" stroke-width="1.5" stroke-linecap="round" filter="url(#r_glow)">
+      <line x1="100" y1="86" x2="100" y2="114"/>
+      <line x1="88" y1="93" x2="112" y2="107"/>
+      <line x1="88" y1="107" x2="112" y2="93"/>
     </g>
 
-    <!-- Faint Stardust Clouds -->
-    <circle cx="82" cy="70" r="1" fill="#FFF" opacity="0.6"/>
-    <circle cx="120" cy="120" r="1" fill="#FFF" opacity="0.6"/>
-    <circle cx="118" cy="65" r="1.2" fill="#FFF" opacity="0.6"/>
-
-
-    <!-- Bottom Antique Gold Inscription Plaque -->
-    <path d="M52,160 L148,160 L142,176 L58,176 Z" fill="url(#rr_gold_accent)" stroke="#451A03" stroke-width="1.4"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8.5" font-weight="900"
-          fill="#1E293B" text-anchor="middle" letter-spacing="2">7 DAYS</text>
+    <!-- Nameplate Banner -->
+    <path d="M40,158 L160,158 L152,174 L48,174 Z" fill="url(#r_silver)" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="100" y="170" font-family="'Cinzel', Georgia, serif" font-size="8" font-weight="900" fill="#0F172A" text-anchor="middle" letter-spacing="1.5">STAR PROGRAMMER</text>
   </g>
 </svg>

@@ -1,106 +1,89 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="cm_bronze_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE68A"/>
-      <stop offset="20%" stop-color="#D97706"/>
-      <stop offset="50%" stop-color="#92400E"/>
-      <stop offset="80%" stop-color="#D97706"/>
+    <linearGradient id="c_bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="20%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="80%" stop-color="#92400E"/>
       <stop offset="100%" stop-color="#451A03"/>
     </linearGradient>
-    <linearGradient id="cm_bronze_inner" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2E1C0C"/>
-      <stop offset="50%" stop-color="#1B1107"/>
-      <stop offset="100%" stop-color="#0E0803"/>
+    <linearGradient id="c_copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="30%" stop-color="#FB923C"/>
+      <stop offset="60%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
     </linearGradient>
-    <linearGradient id="cm_gold_shine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="35%" stop-color="#FBBF24"/>
-      <stop offset="70%" stop-color="#D97706"/>
+    <linearGradient id="c_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="25%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="cm_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7"/>
+    <linearGradient id="c_dark_core" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#241408"/>
+      <stop offset="50%" stop-color="#140A04"/>
+      <stop offset="100%" stop-color="#080402"/>
+    </linearGradient>
+    <linearGradient id="c_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
       <stop offset="40%" stop-color="#10B981"/>
       <stop offset="100%" stop-color="#047857"/>
     </linearGradient>
-    <radialGradient id="cm_ember_glow" cx="50%" cy="50%" r="50%">
+    <radialGradient id="c_amber_glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
-      <stop offset="60%" stop-color="#B45309" stop-opacity="0.15"/>
+      <stop offset="70%" stop-color="#B45309" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="cm_drop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.6"/>
+    <filter id="c_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.75"/>
     </filter>
-    <filter id="cm_glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="c_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#c_shadow)">
+    <!-- Grimoire Folio Scalloped Shield -->
+    <path d="M100,10 C145,10 185,25 185,60 C185,130 145,178 100,192 C55,178 15,130 15,60 C15,25 55,10 100,10 Z"
+          fill="url(#c_bronze)" stroke="#451A03" stroke-width="2.5"/>
+    <path d="M100,18 C140,18 175,32 175,62 C175,124 140,168 100,180 C60,168 25,124 25,62 C25,32 60,18 100,18 Z"
+          fill="url(#c_dark_core)" stroke="#92400E" stroke-width="1.8"/>
+    <path d="M100,18 C140,18 175,32 175,62 C175,124 140,168 100,180 C60,168 25,124 25,62 C25,32 60,18 100,18 Z"
+          fill="url(#c_amber_glow)"/>
 
-  </defs>
-  <g filter="url(#cm_drop)">
-    <!-- Bronze Outer Medallion -->
-    <circle cx="100" cy="100" r="92" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="2.5"/>
-    <!-- Reeded Bevel Edge -->
-    <circle cx="100" cy="100" r="85" fill="none" stroke="#FDE68A" stroke-width="0.8" opacity="0.6" stroke-dasharray="3,2"/>
-    <!-- Inner Bronze Core -->
-    <circle cx="100" cy="100" r="80" fill="url(#cm_bronze_inner)" stroke="#92400E" stroke-width="2"/>
-    <circle cx="100" cy="100" r="80" fill="url(#cm_ember_glow)"/>
-    <!-- 8 Stud Rivets -->
-    <circle cx="100" cy="12" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="188" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="100" cy="188" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="12" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <!-- Central Ornate Open Book -->
+    <!-- Leather Bound Outer Cover -->
+    <path d="M52,70 C74,67 96,72 100,76 C104,72 126,67 148,70 L146,122 C124,119 104,124 100,126 C96,124 76,119 54,122 Z"
+          fill="#3B1D08" stroke="url(#c_gold)" stroke-width="1.8"/>
+    <!-- Gilded Layered Pages -->
+    <path d="M56,68 C76,65 96,69 100,72 C104,69 124,65 144,68 L142,118 C122,115 104,120 100,122 C96,120 78,115 58,118 Z"
+          fill="#F5EEDB" stroke="#A89F91" stroke-width="0.8"/>
+    <!-- Page Turn Glimmer Curve -->
+    <path d="M100,72 C115,62 135,63 145,69 L143,118 C133,112 115,112 100,122 Z" fill="#FFFDF5"/>
 
-    <!-- Central Artwork -->
-    
-    <!-- Floating Grimoire Cover Back -->
-    <path d="M42,122 C64,128 88,128 98,135 L98,68 C88,62 64,62 42,56 Z" fill="#78350F" stroke="#451A03" stroke-width="1.8"/>
-    <path d="M158,122 C136,128 112,128 102,135 L102,68 C112,62 136,62 158,56 Z" fill="#78350F" stroke="#451A03" stroke-width="1.8"/>
+    <!-- Spine Gold Accent & Dangling Emerald Bookmark -->
+    <line x1="100" y1="70" x2="100" y2="124" stroke="url(#c_gold)" stroke-width="2"/>
+    <path d="M100,72 C98,85 103,105 97,122 C94,130 91,136 94,142 L99,138 L103,143 C101,136 100,128 102,120 Z"
+          fill="url(#c_emerald)" stroke="#064E3B" stroke-width="0.8" filter="url(#c_glow)"/>
 
-    <!-- Open Book Pages Left -->
-    <path d="M46,118 C66,124 88,124 98,130 L98,64 C88,58 66,58 46,52 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
-    <!-- Page Turn Swirl Left -->
-    <path d="M52,112 C70,118 88,118 98,124 L98,60 C88,54 70,54 52,48 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/>
+    <!-- Text Lines & Illuminations -->
+    <line x1="64" y1="78" x2="90" y2="76" stroke="#78350F" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="64" y1="84" x2="90" y2="82" stroke="#78350F" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="64" y1="90" x2="90" y2="88" stroke="#78350F" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="64" y1="96" x2="84" y2="94" stroke="#78350F" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="110" y1="76" x2="136" y2="78" stroke="#78350F" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="110" y1="82" x2="136" y2="84" stroke="#78350F" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="110" y1="88" x2="136" y2="90" stroke="#78350F" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="110" y1="94" x2="130" y2="96" stroke="#78350F" stroke-width="1.2" stroke-linecap="round"/>
 
-    <!-- Open Book Pages Right -->
-    <path d="M154,118 C134,124 112,124 102,130 L102,64 C112,58 134,58 154,52 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
-    <path d="M148,112 C130,118 112,118 102,124 L102,60 C112,54 130,54 148,48 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.8"/>
+    <!-- Floating Magic Glyphs & Sparkles -->
+    <circle cx="50" cy="52" r="2" fill="#FDE68A" filter="url(#c_glow)"/>
+    <circle cx="150" cy="50" r="2.2" fill="#FDE68A" filter="url(#c_glow)"/>
+    <circle cx="75" cy="40" r="1.5" fill="#6EE7B7"/>
+    <circle cx="125" cy="38" r="1.5" fill="#6EE7B7"/>
 
-    <!-- Book Spine Ribs -->
-    <line x1="100" y1="60" x2="100" y2="134" stroke="#92400E" stroke-width="2.5"/>
-
-    <!-- Glowing Text Script Lines Left & Right -->
-    <g stroke="url(#cm_emerald)" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
-      <line x1="58" y1="68" x2="88" y2="72"/>
-      <line x1="58" y1="78" x2="86" y2="82"/>
-      <line x1="58" y1="88" x2="88" y2="92"/>
-      <line x1="58" y1="98" x2="80" y2="102"/>
-      <line x1="112" y1="72" x2="142" y2="68"/>
-      <line x1="114" y1="82" x2="142" y2="78"/>
-      <line x1="112" y1="92" x2="142" y2="88"/>
-      <line x1="120" y1="102" x2="142" y2="98"/>
-    </g>
-
-    <!-- Golden Silk Bookmark Ribbon -->
-    <path d="M100,58 L100,146 L108,140 L116,146 L116,62 Z" fill="url(#cm_gold_shine)" stroke="#B45309" stroke-width="0.8"/>
-
-    <!-- Tiny Glowing Sparkles -->
-    <circle cx="100" cy="46" r="3" fill="#6EE7B7" filter="url(#cm_glow)"/>
-    <circle cx="72" cy="42" r="1.8" fill="#FDE68A"/>
-    <circle cx="128" cy="42" r="1.8" fill="#FDE68A"/>
-
-
-    <!-- Bottom Bronze Banner -->
-    <path d="M56,162 L144,162 L138,176 L62,176 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8" font-weight="900"
-          fill="#451A03" text-anchor="middle" letter-spacing="1.5">NOTE</text>
+    <!-- Nameplate Banner -->
+    <path d="M46,156 L154,156 L146,172 L54,172 Z" fill="url(#c_bronze)" stroke="#451A03" stroke-width="1.5"/>
+    <text x="100" y="168" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#381E05" text-anchor="middle" letter-spacing="1.5">PAGE TURNER</text>
   </g>
 </svg>

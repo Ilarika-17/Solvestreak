@@ -1,109 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="rr_silver_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="r_silver" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="25%" stop-color="#CBD5E1"/>
-      <stop offset="50%" stop-color="#64748B"/>
-      <stop offset="75%" stop-color="#94A3B8"/>
-      <stop offset="100%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="75%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="rr_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="30%" stop-color="#FCD34D"/>
-      <stop offset="70%" stop-color="#D97706"/>
+    <linearGradient id="r_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="30%" stop-color="#FDE047"/>
+      <stop offset="65%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="rr_inner_slate" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="r_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1E293B"/>
-      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="rr_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7"/>
-      <stop offset="40%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
+    <linearGradient id="r_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="25%" stop-color="#6EE7B7"/>
+      <stop offset="60%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="rr_core_glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
-      <stop offset="70%" stop-color="#047857" stop-opacity="0.12"/>
+    <radialGradient id="r_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="rr_drop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
+    <filter id="r_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.8"/>
     </filter>
-    <filter id="rr_glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="r_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#r_shadow)">
+    <!-- Escutcheon Padlock Shield Silhouette -->
+    <path d="M100,10 C150,10 180,35 180,85 C180,140 145,178 100,192 C55,178 20,140 20,85 C20,35 50,10 100,10 Z"
+          fill="url(#r_silver)" stroke="#1E293B" stroke-width="2.5"/>
+    <path d="M100,18 C144,18 170,40 170,85 C170,134 140,168 100,180 C60,168 30,134 30,85 C30,40 56,18 100,18 Z"
+          fill="url(#r_obsidian)" stroke="url(#r_gold_accent)" stroke-width="1.8"/>
 
-  </defs>
-  <g filter="url(#rr_drop)">
-    <!-- Faceted Octagonal Silver & Antique Gold Outer Rim -->
-    <polygon points="100,6 166,34 194,100 166,166 100,194 34,166 6,100 34,34"
-             fill="url(#rr_silver_rim)" stroke="#1E293B" stroke-width="2.5"/>
-    <!-- Antique Gold Stepped Inset -->
-    <polygon points="100,12 162,38 188,100 162,162 100,188 38,162 12,100 38,38"
-             fill="none" stroke="url(#rr_gold_accent)" stroke-width="1.8"/>
-    <!-- Deep Slate Core Plate -->
-    <polygon points="100,18 158,42 182,100 158,158 100,182 42,158 18,100 42,42"
-             fill="url(#rr_inner_slate)" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="100" cy="100" r="76" fill="url(#rr_core_glow)"/>
+    <!-- Heavy Cast-Iron Escutcheon Keyhole Plate -->
+    <ellipse cx="100" cy="100" rx="36" ry="46" fill="#050B14" stroke="url(#r_silver)" stroke-width="2"/>
+    <!-- Keyhole Opening -->
+    <circle cx="100" cy="92" r="10" fill="#000" stroke="url(#r_emerald)" stroke-width="1.5"/>
+    <polygon points="94,94 106,94 110,116 90,116" fill="#000" stroke="url(#r_emerald)" stroke-width="1.5"/>
 
-    <!-- 8 Emerald Faceted Corner Jewels -->
-    <polygon points="100,8 104,14 100,20 96,14" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="166,36 172,40 168,46 162,42" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="192,100 186,104 180,100 186,96" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="166,164 162,170 156,166 160,160" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="100,192 96,186 100,180 104,186" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="34,164 40,160 44,166 38,170" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="8,100 14,96 20,100 14,104" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-    <polygon points="34,36 38,30 44,34 40,40" fill="url(#rr_emerald)" stroke="#064E3B" stroke-width="0.6"/>
-
-    <!-- Central Artwork -->
-    
-    <!-- Glowing Emerald Crystal Facets -->
-    <g transform="translate(100, 94)" filter="url(#rr_glow)">
-      <!-- Giant Crystal Cluster -->
-      <polygon points="0,-46 26,-12 18,36 -18,36 -26,-12" fill="url(#rr_emerald)" stroke="#FFF" stroke-width="1.8"/>
-      <!-- Inner Crystal Facet Planes -->
-      <polygon points="0,-46 0,36 18,36 26,-12" fill="#047857" opacity="0.6"/>
-      <polygon points="0,-46 -12,-16 0,-2 12,-16" fill="#A7F3D0" opacity="0.8"/>
-      <!-- Keyhole Cavity in Center of Crystal -->
-      <circle cx="0" cy="6" r="6" fill="#020617"/>
-      <polygon points="-3,6 3,6 5,20 -5,20" fill="#020617"/>
-    </g>
-
-    <!-- Master Antique Gold Skeleton Key Turning in Crystal -->
-    <g transform="rotate(-35 100 94)" filter="url(#rr_glow)">
-      <!-- Key Bow / Handle (Filigree Quatrefoil) -->
-      <circle cx="50" cy="94" r="16" fill="none" stroke="url(#rr_gold_accent)" stroke-width="3"/>
-      <circle cx="50" cy="94" r="9" fill="none" stroke="url(#rr_gold_accent)" stroke-width="1.5"/>
-      <circle cx="50" cy="84" r="3" fill="url(#rr_emerald)"/>
-      <circle cx="50" cy="104" r="3" fill="url(#rr_emerald)"/>
-      <circle cx="40" cy="94" r="3" fill="url(#rr_emerald)"/>
-      <circle cx="60" cy="94" r="3" fill="url(#rr_emerald)"/>
-
+    <!-- Master Skeleton Key Forged in Gold & Silver Piercing Keyhole -->
+    <g transform="rotate(-32 100 95)" filter="url(#r_glow)">
+      <!-- Key Bow (Heart of Code) -->
+      <circle cx="100" cy="46" r="16" fill="none" stroke="url(#r_gold_accent)" stroke-width="4"/>
+      <circle cx="100" cy="46" r="8" fill="url(#r_emerald)"/>
       <!-- Key Shaft -->
-      <line x1="66" y1="94" x2="114" y2="94" stroke="url(#rr_gold_accent)" stroke-width="4.5" stroke-linecap="round"/>
-
-      <!-- Key Bit / Teeth Engaging the Lock -->
-      <path d="M104,94 L104,106 L112,106 L112,94 M108,102 L116,102" stroke="url(#rr_gold_accent)" stroke-width="3.5" fill="none" stroke-linecap="square"/>
+      <rect x="97" y="60" width="6" height="75" rx="2" fill="url(#r_silver)" stroke="#1E293B" stroke-width="1"/>
+      <!-- Key Bit / Wards (Code Shape) -->
+      <path d="M103,115 L118,115 L118,122 L110,122 L110,128 L118,128 L118,135 L103,135 Z" fill="url(#r_gold_accent)" stroke="#451A03" stroke-width="1"/>
     </g>
 
-    <!-- Burst of Green and Golden Particle Sparkles -->
-    <circle cx="70" cy="58" r="2.5" fill="#FDE68A" filter="url(#rr_glow)"/>
-    <circle cx="138" cy="64" r="3" fill="#6EE7B7" filter="url(#rr_glow)"/>
-    <circle cx="64" cy="130" r="2" fill="#6EE7B7"/>
-    <circle cx="136" cy="132" r="2.5" fill="#FDE68A"/>
+    <!-- Radiating Emerald Unlock Sparks -->
+    <g filter="url(#r_glow)">
+      <circle cx="65" cy="75" r="2.5" fill="#34D399"/>
+      <circle cx="135" cy="75" r="2.5" fill="#34D399"/>
+      <circle cx="58" cy="120" r="2" fill="#6EE7B7"/>
+      <circle cx="142" cy="120" r="2" fill="#6EE7B7"/>
+    </g>
 
-
-    <!-- Bottom Antique Gold Inscription Plaque -->
-    <path d="M52,160 L148,160 L142,176 L58,176 Z" fill="url(#rr_gold_accent)" stroke="#451A03" stroke-width="1.4"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8.5" font-weight="900"
-          fill="#1E293B" text-anchor="middle" letter-spacing="2">UNLOCKER</text>
+    <!-- Nameplate Banner -->
+    <path d="M44,158 L156,158 L148,174 L52,174 Z" fill="url(#r_silver)" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="100" y="170" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#0F172A" text-anchor="middle" letter-spacing="1.5">THE UNLOCKER</text>
   </g>
 </svg>

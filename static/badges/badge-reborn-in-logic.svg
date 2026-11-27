@@ -1,95 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="ep_gold_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="20%" stop-color="#FCD34D"/>
-      <stop offset="45%" stop-color="#D97706"/>
-      <stop offset="70%" stop-color="#FBBF24"/>
+    <linearGradient id="e_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="20%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#EAB308"/>
+      <stop offset="70%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="ep_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="e_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="30%" stop-color="#E2E8F0"/>
-      <stop offset="70%" stop-color="#94A3B8"/>
+      <stop offset="25%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="75%" stop-color="#94A3B8"/>
       <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="ep_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="e_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1E293B"/>
       <stop offset="50%" stop-color="#0F172A"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="ep_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#A7F3D0"/>
-      <stop offset="30%" stop-color="#34D399"/>
-      <stop offset="70%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
+    <linearGradient id="e_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="25%" stop-color="#6EE7B7"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="85%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="ep_radiant_aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.15"/>
+    <radialGradient id="e_aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.25"/>
+      <stop offset="80%" stop-color="#38BDF8" stop-opacity="0.1"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="ep_drop" x="-25%" y="-25%" width="150%" height="150%">
-      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.75"/>
+    <filter id="e_shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.85"/>
     </filter>
-    <filter id="ep_glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="e_glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#e_shadow)">
+    <!-- Phoenix Crest Silhouette with Rising Wingtips -->
+    <polygon points="100,6 130,22 178,14 165,55 195,95 160,135 170,172 125,165 100,195 75,165 30,172 40,135 5,95 35,55 22,14 70,22"
+             fill="url(#e_gold)" stroke="#381E05" stroke-width="2.5"/>
+    <circle cx="100" cy="100" r="76" fill="url(#e_obsidian)" stroke="url(#e_emerald)" stroke-width="2"/>
+    <circle cx="100" cy="100" r="76" fill="url(#e_aura)"/>
 
-  </defs>
-  <g filter="url(#ep_drop)">
-    <!-- 12-Point Star Shield Frame: Pure Gold & Platinum -->
-    <polygon points="100,4 124,20 152,12 166,38 194,52 188,80 200,100 188,120 194,148 166,162 152,188 124,180 100,196 76,180 48,188 34,162 6,148 12,120 0,100 12,80 6,52 34,38 48,12 76,20"
-             fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="2.5"/>
+    <!-- Burning Obsidian Code Ashes at Base -->
+    <polygon points="55,145 100,135 145,145 130,155 70,155" fill="#0A0F0D" stroke="#78350F" stroke-width="1"/>
+    <line x1="65" y1="148" x2="135" y2="148" stroke="url(#e_emerald)" stroke-width="2" stroke-linecap="round" filter="url(#e_glow)"/>
 
-    <!-- Inner Platinum Stepped Rim -->
-    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#ep_platinum)" stroke-width="2.5"/>
-    <circle cx="100" cy="100" r="77" fill="url(#ep_obsidian)" stroke="#047857" stroke-width="1.8"/>
-    <circle cx="100" cy="100" r="77" fill="url(#ep_radiant_aura)"/>
+    <!-- Blazing Phoenix Rising with Sweeping Emerald Wings -->
+    <g filter="url(#e_glow)">
+      <!-- Left Sweeping Wing -->
+      <path d="M96,115 C75,95 40,75 32,45 C52,65 65,90 92,105 Z" fill="url(#e_emerald)" stroke="#FFF" stroke-width="1"/>
+      <path d="M96,120 C80,105 52,90 44,70 C60,85 75,102 94,112 Z" fill="url(#e_gold)"/>
+      <!-- Right Sweeping Wing -->
+      <path d="M104,115 C125,95 160,75 168,45 C148,65 135,90 108,105 Z" fill="url(#e_emerald)" stroke="#FFF" stroke-width="1"/>
+      <path d="M104,120 C120,105 148,90 156,70 C140,85 125,102 106,112 Z" fill="url(#e_gold)"/>
 
-    <!-- 4 Brilliant Emerald Corner Gems -->
-    <circle cx="100" cy="18" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-    <circle cx="182" cy="100" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-    <circle cx="100" cy="182" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
-    <circle cx="18" cy="100" r="3.5" fill="url(#ep_emerald)" stroke="#FFF" stroke-width="0.8" filter="url(#ep_glow)"/>
+      <!-- Phoenix Majestic Head & Crest Feathers -->
+      <path d="M100,55 C95,65 92,75 92,90 L108,90 C108,75 105,65 100,55 Z" fill="url(#e_gold)"/>
+      <polygon points="100,48 95,58 105,58" fill="#FDE047"/>
+      <circle cx="97" cy="62" r="1.5" fill="#EF4444"/>
+      <circle cx="103" cy="62" r="1.5" fill="#EF4444"/>
 
-    <!-- Central Artwork -->
-    
-    <!-- Emerald Flames of Rebirth Rising from Abyss -->
-    <g filter="url(#ep_glow)">
-      <path d="M68,142 C64,124 72,112 84,106 C78,118 84,130 92,138 Z" fill="url(#ep_emerald)"/>
-      <path d="M132,142 C136,124 128,112 116,106 C122,118 116,130 108,138 Z" fill="url(#ep_emerald)"/>
-      <path d="M100,146 C90,132 94,118 100,108 C106,118 110,132 100,146 Z" fill="#6EE7B7"/>
+      <!-- Rising Golden Embers -->
+      <circle cx="50" cy="38" r="2.5" fill="#FDE047"/>
+      <circle cx="150" cy="38" r="2.5" fill="#FDE047"/>
+      <circle cx="100" cy="32" r="3" fill="#FFF"/>
     </g>
 
-    <!-- Colossal Golden Phoenix Wings (Spread Wide & Majestic) -->
-    <g filter="url(#ep_glow)">
-      <!-- Left Wing Multi-Tier Feathers -->
-      <path d="M96,92 C78,64 50,44 28,48 C36,66 50,86 70,100 C54,88 44,96 50,110 C62,114 78,114 92,108 Z"
-            fill="url(#ep_gold_rim)" stroke="#78350F" stroke-width="1.5"/>
-      <!-- Right Wing Multi-Tier Feathers -->
-      <path d="M104,92 C122,64 150,44 172,48 C164,66 150,86 130,100 C146,88 156,96 150,110 C138,114 122,114 108,108 Z"
-            fill="url(#ep_gold_rim)" stroke="#78350F" stroke-width="1.5"/>
-
-      <!-- Phoenix Body & Crest -->
-      <path d="M100,64 C92,76 90,102 94,124 C97,136 100,144 100,144 C100,144 103,136 106,124 C110,102 108,76 100,64 Z"
-            fill="url(#ep_gold_rim)" stroke="#B45309" stroke-width="1.2"/>
-      <ellipse cx="100" cy="58" rx="8" ry="9" fill="url(#ep_gold_rim)" stroke="#B45309" stroke-width="1"/>
-      <polygon points="100,42 104,52 96,52" fill="#FDE68A"/>
-      <polygon points="98,52 92,46 95,54" fill="#FDE68A"/>
-      <polygon points="102,52 108,46 105,54" fill="#FDE68A"/>
-      <circle cx="98" cy="57" r="1.5" fill="#047857"/>
-    </g>
-
-
-    <!-- Bottom Golden Crest Banner -->
-    <path d="M48,158 L152,158 L144,176 L56,176 Z" fill="url(#ep_gold_rim)" stroke="#451A03" stroke-width="1.5"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
-          fill="#451A03" text-anchor="middle" letter-spacing="2.5">REBORN</text>
+    <!-- Nameplate Banner -->
+    <path d="M40,158 L160,158 L152,176 L48,176 Z" fill="url(#e_gold)" stroke="#381E05" stroke-width="1.8"/>
+    <text x="100" y="171" font-family="'Cinzel', Georgia, serif" font-size="8" font-weight="900" fill="#2D1503" text-anchor="middle" letter-spacing="1.5">REBORN IN LOGIC</text>
   </g>
 </svg>

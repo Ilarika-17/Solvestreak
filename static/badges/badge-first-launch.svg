@@ -1,100 +1,91 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="cm_bronze_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE68A"/>
-      <stop offset="20%" stop-color="#D97706"/>
-      <stop offset="50%" stop-color="#92400E"/>
-      <stop offset="80%" stop-color="#D97706"/>
+    <linearGradient id="c_bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="20%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="80%" stop-color="#92400E"/>
       <stop offset="100%" stop-color="#451A03"/>
     </linearGradient>
-    <linearGradient id="cm_bronze_inner" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2E1C0C"/>
-      <stop offset="50%" stop-color="#1B1107"/>
-      <stop offset="100%" stop-color="#0E0803"/>
+    <linearGradient id="c_copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="30%" stop-color="#FB923C"/>
+      <stop offset="60%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
     </linearGradient>
-    <linearGradient id="cm_gold_shine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="35%" stop-color="#FBBF24"/>
-      <stop offset="70%" stop-color="#D97706"/>
+    <linearGradient id="c_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="25%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="cm_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7"/>
+    <linearGradient id="c_dark_core" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#241408"/>
+      <stop offset="50%" stop-color="#140A04"/>
+      <stop offset="100%" stop-color="#080402"/>
+    </linearGradient>
+    <linearGradient id="c_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
       <stop offset="40%" stop-color="#10B981"/>
       <stop offset="100%" stop-color="#047857"/>
     </linearGradient>
-    <radialGradient id="cm_ember_glow" cx="50%" cy="50%" r="50%">
+    <radialGradient id="c_amber_glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
-      <stop offset="60%" stop-color="#B45309" stop-opacity="0.15"/>
+      <stop offset="70%" stop-color="#B45309" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="cm_drop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.6"/>
+    <filter id="c_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.75"/>
     </filter>
-    <filter id="cm_glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="c_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+</defs>
+  <g filter="url(#c_shadow)">
+    <!-- Arched Launch Gantry Silhouette -->
+    <path d="M45,188 L35,160 L35,65 Q100,8 165,65 L165,160 L155,188 Z" fill="url(#c_bronze)" stroke="#381E05" stroke-width="2.5"/>
+    <path d="M48,158 L48,68 Q100,20 152,68 L152,158 Z" fill="url(#c_dark_core)" stroke="#92400E" stroke-width="1.8"/>
+    <path d="M48,158 L48,68 Q100,20 152,68 L152,158 Z" fill="url(#c_amber_glow)"/>
 
-  </defs>
-  <g filter="url(#cm_drop)">
-    <!-- Bronze Outer Medallion -->
-    <circle cx="100" cy="100" r="92" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="2.5"/>
-    <!-- Reeded Bevel Edge -->
-    <circle cx="100" cy="100" r="85" fill="none" stroke="#FDE68A" stroke-width="0.8" opacity="0.6" stroke-dasharray="3,2"/>
-    <!-- Inner Bronze Core -->
-    <circle cx="100" cy="100" r="80" fill="url(#cm_bronze_inner)" stroke="#92400E" stroke-width="2"/>
-    <circle cx="100" cy="100" r="80" fill="url(#cm_ember_glow)"/>
-    <!-- 8 Stud Rivets -->
-    <circle cx="100" cy="12" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="188" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="162" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="100" cy="188" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="162" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="12" cy="100" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
-    <circle cx="38" cy="38" r="2.2" fill="#FDE68A" stroke="#78350F" stroke-width="0.6"/>
+    <!-- Gantry Structural Struts & Rivets -->
+    <line x1="48" y1="90" x2="152" y2="90" stroke="#78350F" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <line x1="48" y1="125" x2="152" y2="125" stroke="#78350F" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <circle cx="42" cy="70" r="2.2" fill="#FDE68A"/>
+    <circle cx="158" cy="70" r="2.2" fill="#FDE68A"/>
+    <circle cx="42" cy="120" r="2.2" fill="#FDE68A"/>
+    <circle cx="158" cy="120" r="2.2" fill="#FDE68A"/>
 
-    <!-- Central Artwork -->
-    
     <!-- Launch Platform Base -->
-    <rect x="70" y="142" width="60" height="7" rx="2" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1"/>
-    <line x1="80" y1="142" x2="74" y2="152" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="120" y1="142" x2="126" y2="152" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="100" y1="142" x2="100" y2="152" stroke="#92400E" stroke-width="2"/>
+    <rect x="65" y="140" width="70" height="8" rx="2" fill="url(#c_copper)" stroke="#451A03" stroke-width="1.2"/>
+    <line x1="72" y1="148" x2="65" y2="158" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="128" y1="148" x2="135" y2="158" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
 
-    <!-- Emerald Flame Exhaust -->
-    <path d="M92,126 C90,138 86,146 100,154 C114,146 110,138 108,126 Z" fill="url(#cm_emerald)" filter="url(#cm_glow)"/>
-    <path d="M95,126 C94,134 92,140 100,146 C108,140 106,134 105,126 Z" fill="#A7F3D0" filter="url(#cm_glow)"/>
+    <!-- Blazing Rocket Exhaust & Plume -->
+    <path d="M90,122 C84,136 78,145 100,156 C122,145 116,136 110,122 Z" fill="url(#c_copper)" filter="url(#c_glow)"/>
+    <path d="M93,122 C90,132 88,140 100,148 C112,140 110,132 107,122 Z" fill="#FDE68A" filter="url(#c_glow)"/>
+    <path d="M96,122 L100,138 L104,122 Z" fill="#FFF"/>
 
-    <!-- Rocket Body -->
-    <path d="M100,42 C92,62 88,96 88,124 L112,124 C112,96 108,62 100,42 Z" fill="url(#cm_gold_shine)" stroke="#78350F" stroke-width="1.5"/>
-    <!-- Rocket Nose Cone Tip -->
-    <path d="M100,42 C96,52 94,62 100,62 C106,62 104,52 100,42 Z" fill="url(#cm_emerald)"/>
-    <!-- Rocket Fins -->
-    <path d="M88,104 L72,128 L88,124 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
-    <path d="M112,104 L128,128 L112,124 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
-    <!-- Porthole Window -->
-    <circle cx="100" cy="80" r="10" fill="url(#cm_bronze_rim)" stroke="#78350F" stroke-width="1.2"/>
-    <circle cx="100" cy="80" r="7.5" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
-    <circle cx="100" cy="80" r="4.5" fill="#34D399" filter="url(#cm_glow)"/>
+    <!-- Saturn V Style Multi-Stage Rocket -->
+    <path d="M100,32 C92,54 88,88 88,120 L112,120 C112,88 108,54 100,32 Z" fill="url(#c_gold)" stroke="#78350F" stroke-width="1.5"/>
+    <!-- Emerald Nose Cone -->
+    <path d="M100,32 C95,44 93,54 100,54 C107,54 105,44 100,32 Z" fill="url(#c_emerald)" stroke="#064E3B" stroke-width="0.8"/>
+    <!-- Fins -->
+    <path d="M88,98 L70,124 L88,120 Z" fill="url(#c_copper)" stroke="#451A03" stroke-width="1.2"/>
+    <path d="M112,98 L130,124 L112,120 Z" fill="url(#c_copper)" stroke="#451A03" stroke-width="1.2"/>
+    <!-- Porthole with Emerald Glow -->
+    <circle cx="100" cy="74" r="10" fill="url(#c_bronze)" stroke="#78350F" stroke-width="1.2"/>
+    <circle cx="100" cy="74" r="7" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+    <circle cx="100" cy="74" r="4" fill="#34D399" filter="url(#c_glow)"/>
 
-    <!-- Golden Stars Trail -->
-    <polygon points="62,60 64,65 69,65 65,68 66,73 62,70 58,73 59,68 55,65 60,65" fill="#FDE68A" filter="url(#cm_glow)"/>
-    <polygon points="138,55 140,60 145,60 141,63 142,68 138,65 134,68 135,63 131,60 136,60" fill="#FDE68A" filter="url(#cm_glow)"/>
-    <circle cx="58" cy="100" r="2" fill="#FBBF24"/>
-    <circle cx="142" cy="95" r="2.2" fill="#FBBF24"/>
-    <circle cx="70" cy="40" r="1.5" fill="#FDE68A"/>
-    <circle cx="130" cy="38" r="1.5" fill="#FDE68A"/>
+    <!-- Constellation Stars -->
+    <polygon points="65,55 67,59 72,59 68,62 69,67 65,64 61,67 62,62 58,59 63,59" fill="#FDE68A" filter="url(#c_glow)"/>
+    <polygon points="135,50 137,54 142,54 138,57 139,62 135,59 131,62 132,57 128,54 133,54" fill="#FDE68A" filter="url(#c_glow)"/>
+    <circle cx="60" cy="95" r="1.8" fill="#FBBF24"/>
+    <circle cx="140" cy="90" r="1.8" fill="#FBBF24"/>
 
-
-    <!-- Bottom Bronze Banner -->
-    <path d="M56,162 L144,162 L138,176 L62,176 Z" fill="url(#cm_bronze_rim)" stroke="#451A03" stroke-width="1.2"/>
-    <text x="100" y="172.5" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="8" font-weight="900"
-          fill="#451A03" text-anchor="middle" letter-spacing="1.5">LAUNCH</text>
+    <!-- Nameplate Banner -->
+    <path d="M48,162 L152,162 L144,178 L56,178 Z" fill="url(#c_bronze)" stroke="#451A03" stroke-width="1.5"/>
+    <text x="100" y="174" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#381E05" text-anchor="middle" letter-spacing="1.5">FIRST LAUNCH</text>
   </g>
 </svg>

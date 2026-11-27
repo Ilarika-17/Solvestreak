@@ -1,110 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg badge-early-bird">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-    <linearGradient id="eb_gold_rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF9DB"/>
-      <stop offset="25%" stop-color="#E5BE53"/>
-      <stop offset="50%" stop-color="#9C771C"/>
-      <stop offset="75%" stop-color="#F5D77F"/>
-      <stop offset="100%" stop-color="#6B4F0F"/>
+    <linearGradient id="c_bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="20%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="80%" stop-color="#92400E"/>
+      <stop offset="100%" stop-color="#451A03"/>
     </linearGradient>
-
-    <!-- Dawn Sky Gradient: Amber to Golden Dawn -->
-    <radialGradient id="eb_dawn_sky" cx="50%" cy="65%" r="65%">
-      <stop offset="0%" stop-color="#FFECB3"/>
-      <stop offset="35%" stop-color="#FFA726"/>
-      <stop offset="70%" stop-color="#E65100"/>
-      <stop offset="90%" stop-color="#4E2602"/>
-      <stop offset="100%" stop-color="#1A0D01"/>
+    <linearGradient id="c_copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="30%" stop-color="#FB923C"/>
+      <stop offset="60%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
+    </linearGradient>
+    <linearGradient id="c_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="25%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="c_dark_core" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#241408"/>
+      <stop offset="50%" stop-color="#140A04"/>
+      <stop offset="100%" stop-color="#080402"/>
+    </linearGradient>
+    <linearGradient id="c_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="40%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="c_amber_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#B45309" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Radiant Rising Sun -->
-    <linearGradient id="eb_sun" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#FF6F00"/>
-      <stop offset="50%" stop-color="#FFD54F"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
-    </linearGradient>
-
-    <linearGradient id="eb_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="50%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#064E3B"/>
-    </linearGradient>
-
-    <filter id="eb_shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.6"/>
+    <filter id="c_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.75"/>
     </filter>
-    <filter id="eb_glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="c_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-  </defs>
+</defs>
+  <g filter="url(#c_shadow)">
+    <!-- 12-Ray Radiant Dawn Sunburst Frame -->
+    <polygon points="100,8 108,24 125,12 128,30 148,22 144,40 165,37 156,54 177,57 163,73 182,82 164,95 180,108 160,118 174,133 152,140 162,157 140,160 146,178 126,176 127,194 109,187 100,200 91,187 73,194 74,176 54,178 60,160 38,157 48,140 26,133 40,118 20,108 36,95 18,82 37,73 23,57 44,54 35,37 56,40 52,22 72,30 75,12 92,24"
+             fill="url(#c_bronze)" stroke="#381E05" stroke-width="2"/>
 
-  <g filter="url(#eb_shadow)">
-    <!-- Classical Circular Coin Medallion -->
-    <circle cx="100" cy="94" r="76" fill="url(#eb_gold_rim)" stroke="#4A3403" stroke-width="1.8"/>
-    <!-- Reeded Coin Milled Edge -->
-    <circle cx="100" cy="94" r="72" fill="none" stroke="#FFF7C2" stroke-width="1.2" stroke-dasharray="2.5,2.5"/>
-    <circle cx="100" cy="94" r="69" fill="#2E1C03"/>
-    <circle cx="100" cy="94" r="66" fill="url(#eb_dawn_sky)" stroke="url(#eb_gold_rim)" stroke-width="1.2"/>
+    <!-- Reeded Bevel Ring -->
+    <circle cx="100" cy="100" r="82" fill="none" stroke="#FDE68A" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <circle cx="100" cy="100" r="76" fill="#1C1004" stroke="#D97706" stroke-width="1.8"/>
 
-    <!-- Radiant Sun Rays Expanding from Horizon -->
-    <g stroke="#FFE082" stroke-width="1.5" opacity="0.6" stroke-linecap="round">
-      <line x1="100" y1="90" x2="100" y2="40"/>
-      <line x1="100" y1="90" x2="124" y2="44"/>
-      <line x1="100" y1="90" x2="144" y2="56"/>
-      <line x1="100" y1="90" x2="154" y2="76"/>
-      <line x1="100" y1="90" x2="76" y2="44"/>
-      <line x1="100" y1="90" x2="56" y2="56"/>
-      <line x1="100" y1="90" x2="46" y2="76"/>
+    <!-- Radiant Morning Dawn Horizon -->
+    <!-- Sky Gradient Layer -->
+    <path d="M26,105 C26,58 60,26 100,26 C140,26 174,58 174,105 Z" fill="url(#c_copper)" opacity="0.6"/>
+
+    <!-- Rising 24K Golden Sun with Spreading Rays -->
+    <circle cx="100" cy="105" r="28" fill="url(#c_gold)" filter="url(#c_glow)"/>
+    <circle cx="100" cy="105" r="22" fill="#FFFDF0"/>
+
+    <!-- Radial Sunlight Rays -->
+    <g stroke="url(#c_gold)" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#c_glow)">
+      <line x1="100" y1="72" x2="100" y2="45"/>
+      <line x1="124" y1="81" x2="142" y2="63"/>
+      <line x1="76" y1="81" x2="58" y2="63"/>
+      <line x1="133" y1="105" x2="160" y2="105"/>
+      <line x1="67" y1="105" x2="40" y2="105"/>
     </g>
 
-    <!-- Rising Sun on Horizon -->
-    <ellipse cx="100" cy="98" rx="42" ry="38" fill="url(#eb_sun)" filter="url(#eb_glow)"/>
+    <!-- Morning Alarm Bells Accents at Flanks -->
+    <circle cx="48" cy="72" r="8" fill="url(#c_bronze)" stroke="#451A03" stroke-width="1"/>
+    <circle cx="152" cy="72" r="8" fill="url(#c_bronze)" stroke="#451A03" stroke-width="1"/>
 
-    <!-- Morning Mist / Horizon Arc -->
-    <path d="M42,98 C60,90 140,90 158,98 L158,130 C140,148 60,148 42,130 Z" fill="#2E1C03" opacity="0.85"/>
-
-    <!-- Soaring Early Bird Swallow Silhouette in Flight -->
-    <g fill="#1A0D01" stroke="#FFE57F" stroke-width="0.7">
-      <!-- Swallow body & wings soaring upwards towards the dawn -->
-      <path d="M96,62 C92,54 82,46 70,44 C78,50 84,56 86,64 C78,66 70,72 64,80 C74,76 84,74 92,72 L96,70 C100,72 108,76 114,84 C112,76 106,70 100,68 C106,62 116,56 124,52 C114,52 104,58 98,62 Z"/>
-      <!-- Tail forked shape -->
-      <path d="M92,72 L86,88 L94,76 L100,88 L96,70 Z"/>
+    <!-- Silhouette of Graceful Swallow in Flight Across Dawn Sky -->
+    <g transform="translate(100, 72)" filter="url(#c_shadow)">
+      <!-- Swallow Body -->
+      <ellipse cx="0" cy="0" rx="4" ry="12" fill="#1E293B"/>
+      <!-- Outstretched Wings -->
+      <path d="M0,-4 Q-18,-18 -32,-8 Q-16,-6 0,2 Q16,-6 32,-8 Q18,-18 0,-4 Z" fill="#0F172A"/>
+      <!-- Forked Tail Feathers -->
+      <polygon points="-2,10 -6,22 0,16 6,22 2,10" fill="#0F172A"/>
     </g>
 
-    <!-- Alarm Clock Emblem at Base (Hands at 07:00 AM) -->
-    <g filter="url(#eb_shadow)">
-      <circle cx="100" cy="116" r="16" fill="#FFFBEB" stroke="url(#eb_gold_rim)" stroke-width="1.8"/>
-      <!-- Clock Bell Ears -->
-      <path d="M87,104 C85,101 88,98 91,100" fill="none" stroke="url(#eb_gold_rim)" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M113,104 C115,101 112,98 109,100" fill="none" stroke="url(#eb_gold_rim)" stroke-width="2.5" stroke-linecap="round"/>
-      <!-- Clock Hands pointing to 7:00 -->
-      <line x1="100" y1="116" x2="100" y2="106" stroke="#1A0D01" stroke-width="1.8" stroke-linecap="round"/>
-      <line x1="100" y1="116" x2="93" y2="123" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
-      <circle cx="100" cy="116" r="2" fill="#D4AF37"/>
-    </g>
+    <!-- Emerald Dawn Dewdrops -->
+    <circle cx="55" cy="120" r="2.5" fill="url(#c_emerald)" filter="url(#c_glow)"/>
+    <circle cx="145" cy="120" r="2.5" fill="url(#c_emerald)" filter="url(#c_glow)"/>
 
-    <!-- Emerald Leaf Sprigs flanking base -->
-    <path d="M68,126 C62,120 62,112 70,114 C74,122 72,126 68,126 Z" fill="url(#eb_emerald)" stroke="#064E3B" stroke-width="0.5"/>
-    <path d="M60,114 C54,108 56,100 64,102 C66,110 64,114 60,114 Z" fill="url(#eb_emerald)" stroke="#064E3B" stroke-width="0.5"/>
-    <path d="M132,126 C138,120 138,112 130,114 C126,122 128,126 132,126 Z" fill="url(#eb_emerald)" stroke="#064E3B" stroke-width="0.5"/>
-    <path d="M140,114 C146,108 144,100 136,102 C134,110 136,114 140,114 Z" fill="url(#eb_emerald)" stroke="#064E3B" stroke-width="0.5"/>
-
-    <!-- Gold Inscription Scroll Plaque -->
-    <path d="M44,146 L156,146 C162,146 166,150 164,156 L158,174 C157,178 153,180 148,180 L52,180 C47,180 43,178 42,174 L36,156 C34,150 38,146 44,146 Z"
-          fill="url(#eb_gold_rim)" stroke="#FFF9DB" stroke-width="1.4" filter="url(#eb_shadow)"/>
-
-    <path d="M48,149 L152,149 C155,149 157,151 156,155 L151,170 C150,173 147,175 143,175 L57,175 C53,175 50,173 49,170 L44,155 C43,151 45,149 48,149 Z"
-          fill="none" stroke="#4A3403" stroke-width="0.8"/>
-
-    <text x="100" y="164" font-family="'Manrope', sans-serif" font-size="11.5" font-weight="900"
-          fill="#FFFDF0" text-anchor="middle" letter-spacing="1.2"
-          stroke="#4A3403" stroke-width="0.8" style="paint-order: stroke fill;">EARLY BIRD</text>
-
-    <text x="100" y="174" font-family="'JetBrains Mono', sans-serif" font-size="6.5" font-weight="800"
-          fill="#064E3B" text-anchor="middle" letter-spacing="1.8">MORNING CHAMPION</text>
+    <!-- Nameplate Banner -->
+    <path d="M48,156 L152,156 L144,172 L56,172 Z" fill="url(#c_bronze)" stroke="#451A03" stroke-width="1.5"/>
+    <text x="100" y="168" font-family="'Cinzel', Georgia, serif" font-size="8.5" font-weight="900" fill="#381E05" text-anchor="middle" letter-spacing="1.5">EARLY BIRD</text>
   </g>
 </svg>

@@ -4,6 +4,40 @@
 {% block page_subtitle %}Your journey. Your milestones. Your legacy.{% endblock %}
 
 {% block content %}
+<!-- Overview Statistics: Unlocked, Available, Completion % -->
+<section class="gallery-overview-stats" aria-label="Achievement Gallery Statistics">
+    <div class="gallery-stat-card card">
+        <div class="gallery-stat-icon-wrap" aria-hidden="true">
+            <i data-lucide="unlock"></i>
+        </div>
+        <div class="gallery-stat-info">
+            <span class="gallery-stat-value">{{ gallery_summary.unlocked_count if gallery_summary else 0 }}</span>
+            <span class="gallery-stat-label">Total Badges Unlocked</span>
+        </div>
+    </div>
+    <div class="gallery-stat-card card">
+        <div class="gallery-stat-icon-wrap" aria-hidden="true">
+            <i data-lucide="award"></i>
+        </div>
+        <div class="gallery-stat-info">
+            <span class="gallery-stat-value">{{ gallery_summary.total_count if gallery_summary else 56 }}</span>
+            <span class="gallery-stat-label">Total Available Badges</span>
+        </div>
+    </div>
+    <div class="gallery-stat-card card">
+        <div class="gallery-stat-icon-wrap" aria-hidden="true">
+            <i data-lucide="percent"></i>
+        </div>
+        <div class="gallery-stat-info">
+            <span class="gallery-stat-value">{{ gallery_summary.percentage if gallery_summary else 0 }}%</span>
+            <span class="gallery-stat-label">Overall Completion</span>
+        </div>
+        <div class="gallery-stat-progress-bar" aria-hidden="true">
+            <div class="gallery-stat-progress-fill" style="width: {{ gallery_summary.percentage if gallery_summary else 0 }}%;"></div>
+        </div>
+    </div>
+</section>
+
 {#- Category A: Consecutive Streak Medals -- existing section, heading,
    description and underlying functionality (streaks.py / _badge_grid.html)
    completely unchanged; only a count badge and a divider were added below

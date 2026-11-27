@@ -1,100 +1,210 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-
-    <linearGradient id="lg_radiant_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <!-- Radiant Gold Gradients -->
+    <linearGradient id="es_gold_light" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFDF0"/>
-      <stop offset="20%" stop-color="#FDE047"/>
-      <stop offset="45%" stop-color="#EAB308"/>
-      <stop offset="70%" stop-color="#D97706"/>
+      <stop offset="25%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#EAB308"/>
+      <stop offset="75%" stop-color="#D97706"/>
       <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-    <linearGradient id="lg_pure_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="25%" stop-color="#F1F5F9"/>
-      <stop offset="50%" stop-color="#CBD5E1"/>
-      <stop offset="75%" stop-color="#94A3B8"/>
-      <stop offset="100%" stop-color="#475569"/>
+    <linearGradient id="es_gold_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#451A03"/>
     </linearGradient>
-    <linearGradient id="lg_obsidian_void" x1="0%" y1="0%" x2="0%" y2="100%">
+
+    <!-- Pure Platinum Gradients -->
+    <linearGradient id="es_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#F8FAFC"/>
+      <stop offset="60%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+
+    <!-- Obsidian Void Background -->
+    <linearGradient id="es_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="50%" stop-color="#020617"/>
+      <stop offset="45%" stop-color="#050B08"/>
       <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <linearGradient id="lg_emerald_divine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D1FAE5"/>
+
+    <!-- Divine Emerald Gradients -->
+    <linearGradient id="es_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
       <stop offset="25%" stop-color="#6EE7B7"/>
       <stop offset="55%" stop-color="#10B981"/>
       <stop offset="85%" stop-color="#047857"/>
       <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="lg_celestial_halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
-      <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.3"/>
-      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.15"/>
+    <linearGradient id="es_emerald_glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <!-- Parchment Page Gradient -->
+    <linearGradient id="es_parchment" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2D9C8"/>
+      <stop offset="25%" stop-color="#FFFDF7"/>
+      <stop offset="50%" stop-color="#F5EEDB"/>
+      <stop offset="75%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#E2D9C8"/>
+    </linearGradient>
+
+    <!-- Radial Celestial Aura -->
+    <radialGradient id="es_celestial_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.5"/>
+      <stop offset="35%" stop-color="#F59E0B" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="lg_shadow_deep" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.85"/>
+
+    <!-- Dimensional Drop Shadows & Glow Filters -->
+    <filter id="es_deep_shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.85"/>
     </filter>
-    <filter id="lg_glow_divine" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+    <filter id="es_divine_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-
+    <filter id="es_gem_sparkle" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <g filter="url(#lg_shadow_deep)">
-    <!-- Multi-Layered Imperial Outer Crown Sunburst Frame (Platinum & Radiant Gold) -->
-    <!-- 16-Spike Celestial Sunburst Points -->
-    <polygon points="100,0 108,18 138,4 136,24 170,16 160,38 194,40 176,62 200,74 180,92 200,108 176,120 194,142 166,146 174,174 146,168 140,196 118,182 100,200 82,182 60,196 54,168 26,174 34,146 6,142 24,120 0,108 20,92 0,74 24,62 6,40 40,38 30,16 64,24 62,4 92,18"
-             fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="2.5"/>
 
-    <!-- Layer 2: Platinum Reeded Edge Ring -->
-    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#lg_pure_platinum)" stroke-width="3"/>
-    <circle cx="100" cy="100" r="77" fill="url(#lg_obsidian_void)" stroke="url(#lg_emerald_divine)" stroke-width="2"/>
-    <circle cx="100" cy="100" r="77" fill="url(#lg_celestial_halo)"/>
+  <g filter="url(#es_deep_shadow)">
+    <!-- 1. Multi-Tiered Legendary Outer Silhouette: 16-Spike Celestial Sunburst & Gothic Arched Crest -->
+    <polygon points="100,2 107,18 126,6 128,24 148,15 145,34 167,30 159,49 181,51 168,68 189,76 172,91 190,103 171,114 186,130 165,137 176,155 153,157 159,177 138,172 138,193 119,183 113,200 97,192 87,200 81,183 62,193 62,172 41,177 47,157 24,155 35,137 14,130 29,114 10,103 28,91 11,76 32,68 19,51 41,49 33,30 55,34 52,15 72,24 74,6 93,18"
+             fill="url(#es_gold_light)" stroke="#382909" stroke-width="2"/>
 
-    <!-- 8 Radiant Brilliant-Cut Emerald Gemstones Embedded in Frame -->
-    <polygon points="100,6 105,13 100,20 95,13" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="166,34 173,38 168,45 161,41" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="194,100 187,105 180,100 187,95" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="166,166 161,173 155,168 160,161" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="100,194 95,187 100,180 105,187" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="34,166 40,161 45,168 39,173" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="6,100 13,95 20,100 13,105" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="34,34 39,27 45,32 40,39" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
+    <!-- 2. Platinum Stepped Reeded Ring -->
+    <circle cx="100" cy="100" r="83" fill="none" stroke="url(#es_platinum)" stroke-width="3.5"/>
+    <circle cx="100" cy="100" r="79.5" fill="none" stroke="#382909" stroke-width="1" stroke-dasharray="2.5,2"/>
 
-    <!-- Central Artwork -->
-    
-    <g filter="url(#lg_glow_divine)">
-      <!-- Golden Roots Spread Outward in Radiance -->
-      <path d="M100,122 C90,132 70,140 48,146 M100,122 C110,132 130,140 152,146 M100,126 L100,148"
-            stroke="url(#lg_radiant_gold)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <!-- 3. Inner Obsidian Sanctuary & Celestial Glow -->
+    <circle cx="100" cy="100" r="77" fill="url(#es_obsidian)" stroke="url(#es_emerald)" stroke-width="2.5"/>
+    <circle cx="100" cy="100" r="77" fill="url(#es_celestial_halo)"/>
 
-      <!-- Mighty Platinum & Gold Trunk -->
-      <path d="M93,82 L90,126 L110,126 L107,82 Z" fill="url(#lg_pure_platinum)" stroke="url(#lg_radiant_gold)" stroke-width="2"/>
-
-      <!-- Great Spreading Platinum Branches -->
-      <path d="M93,84 C80,72 60,66 46,64 M107,84 C120,72 140,66 154,64 M98,82 L86,58 M102,82 L114,58 M100,82 L100,48"
-            stroke="url(#lg_pure_platinum)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-
-      <!-- Divine Emerald Foliage Cloud -->
-      <circle cx="46" cy="60" r="18" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
-      <circle cx="154" cy="60" r="18" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
-      <circle cx="84" cy="46" r="20" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
-      <circle cx="116" cy="46" r="20" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
-      <circle cx="100" cy="36" r="22" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.5"/>
+    <!-- 4. Corner & Cardinal Embedded Emerald Cabochons (8 Gems) -->
+    <g filter="url(#es_gem_sparkle)">
+      <polygon points="100,7 105,14 100,21 95,14" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <polygon points="166,35 173,39 168,46 161,42" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <polygon points="193,100 186,105 179,100 186,95" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <polygon points="165,165 160,172 154,167 159,160" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <polygon points="100,193 95,186 100,179 105,186" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <polygon points="35,165 41,160 46,167 40,172" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <polygon points="7,100 14,95 21,100 14,105" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <polygon points="35,35 40,28 46,33 41,40" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
     </g>
 
-    <text x="100" y="152" font-family="'Cinzel', serif" font-size="8.5" font-weight="900"
-          fill="#34D399" text-anchor="middle" letter-spacing="1.5">20 TOPICS &bull; 200 NOTES</text>
+    <!-- 5. Stylized Radiant Tree of Knowledge Surrounding the Centre -->
+    <g filter="url(#es_divine_glow)">
+      <!-- Golden Roots branching gracefully -->
+      <path d="M100,122 C92,130 75,136 50,140 M100,122 C108,130 125,136 150,140 M100,125 L100,144"
+            stroke="url(#es_gold_light)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Arching Golden Branches forming Canopy Frame -->
+      <path d="M92,72 C80,56 60,50 42,48 M108,72 C120,56 140,50 158,48 M96,68 L82,42 M104,68 L118,42"
+            stroke="url(#es_gold_light)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <!-- Luminous Emerald Foliage Buds -->
+      <circle cx="42" cy="48" r="6" fill="url(#es_emerald)" stroke="#FFF" stroke-width="1"/>
+      <circle cx="158" cy="48" r="6" fill="url(#es_emerald)" stroke="#FFF" stroke-width="1"/>
+      <circle cx="82" cy="42" r="5" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <circle cx="118" cy="42" r="5" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.8"/>
+      <circle cx="62" cy="38" r="4.5" fill="url(#es_gold_light)" filter="url(#es_gem_sparkle)"/>
+      <circle cx="138" cy="38" r="4.5" fill="url(#es_gold_light)" filter="url(#es_gem_sparkle)"/>
+    </g>
 
+    <!-- 6. Celestial Imperial Crown of Wisdom at the Apex -->
+    <g id="es-crown" filter="url(#es_divine_glow)">
+      <!-- Crown Base Rim -->
+      <path d="M82,36 L118,36 L116,40 L84,40 Z" fill="url(#es_platinum)" stroke="#382909" stroke-width="0.8"/>
+      <!-- Crown Spikes and Fleur-de-lis -->
+      <path d="M84,36 L82,24 L89,31 L100,19 L111,31 L118,24 L116,36 Z" fill="url(#es_gold_light)" stroke="#382909" stroke-width="1"/>
+      <!-- Central Crown Jewel -->
+      <polygon points="100,21 103,26 100,31 97,26" fill="url(#es_emerald)" stroke="#FFF" stroke-width="0.6"/>
+      <circle cx="82" cy="24" r="1.5" fill="#FFF"/>
+      <circle cx="118" cy="24" r="1.5" fill="#FFF"/>
+    </g>
 
-    <!-- Bottom Imperial Banner (Platinum & Radiant Aurum) -->
-    <path d="M42,156 L158,156 L148,178 L52,178 Z" fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="1.8"/>
-    <text x="100" y="173" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
-          fill="#000" text-anchor="middle" letter-spacing="3">SCHOLAR</text>
+    <!-- 7. Central Ornate Open Grimoire of Ultimate Knowledge -->
+    <g id="es-book" filter="url(#es_deep_shadow)">
+      <!-- Book Leather Binding Cover Backing -->
+      <path d="M54,76 C76,73 98,78 100,82 C102,78 124,73 146,76 L144,124 C122,121 102,126 100,128 C98,126 78,121 56,124 Z"
+            fill="#3B1D08" stroke="url(#es_gold_light)" stroke-width="2"/>
+
+      <!-- Stacked Gilded Page Edges -->
+      <path d="M57,75 C77,72 97,76 100,79 C103,76 123,72 143,75 L141,121 C121,118 103,123 100,125 C97,123 79,118 59,121 Z"
+            fill="url(#es_gold_light)" opacity="0.9"/>
+
+      <!-- Left Page Surface with realistic arching -->
+      <path d="M60,74 C78,71 97,74 99,78 L99,121 C97,118 78,115 60,118 Z"
+            fill="url(#es_parchment)" stroke="#C4B59D" stroke-width="0.8"/>
+      <!-- Right Page Surface with realistic arching -->
+      <path d="M101,78 C103,74 122,71 140,74 L140,118 C122,115 103,118 101,121 Z"
+            fill="url(#es_parchment)" stroke="#C4B59D" stroke-width="0.8"/>
+
+      <!-- Centre Spine Shading and Gold Rib -->
+      <line x1="100" y1="77" x2="100" y2="124" stroke="url(#es_gold_dark)" stroke-width="2"/>
+
+      <!-- Flowing Silk Emerald Ribbon Bookmark -->
+      <path d="M100,77 C97,88 103,105 96,120 C92,128 88,135 91,142 L97,137 L102,143 C100,135 99,126 102,118 Z"
+            fill="url(#es_emerald)" stroke="#064E3B" stroke-width="0.8" filter="url(#es_divine_glow)"/>
+
+      <!-- Delicate Inscribed Script / Code Runes on Pages -->
+      <!-- Left Page Lines -->
+      <line x1="66" y1="83" x2="93" y2="81" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="66" y1="89" x2="93" y2="87" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="66" y1="95" x2="93" y2="93" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="66" y1="101" x2="93" y2="99" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="66" y1="107" x2="86" y2="105" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Right Page Lines -->
+      <line x1="107" y1="81" x2="134" y2="83" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="107" y1="87" x2="134" y2="89" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="107" y1="93" x2="134" y2="95" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="107" y1="99" x2="134" y2="101" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="107" y1="105" x2="128" y2="107" stroke="#5A4731" stroke-width="1.2" stroke-linecap="round"/>
+
+      <!-- Illuminated Capital Letter / Glyph on Left Page -->
+      <rect x="65" y="80" width="8" height="8" rx="1" fill="url(#es_gold_light)"/>
+      <text x="69" y="87" font-family="'Cinzel', serif" font-size="7" font-weight="900" fill="#451A03" text-anchor="middle">&#x3A9;</text>
+    </g>
+
+    <!-- 8. Floating Celestial Wisdom Particles -->
+    <g filter="url(#es_gem_sparkle)">
+      <polygon points="52,66 54,69 57,69 55,71 56,74 53,72 50,74 51,71 49,69 52,69" fill="#FDE047"/>
+      <polygon points="148,66 150,69 153,69 151,71 152,74 149,72 146,74 147,71 145,69 148,69" fill="#FDE047"/>
+      <circle cx="50" cy="100" r="2" fill="#6EE7B7"/>
+      <circle cx="150" cy="100" r="2" fill="#6EE7B7"/>
+      <circle cx="78" cy="62" r="1.5" fill="#FDE047"/>
+      <circle cx="122" cy="62" r="1.5" fill="#FDE047"/>
+    </g>
+
+    <!-- 9. Prestigious Engraved Title Scroll / Nameplate -->
+    <g id="es-banner">
+      <!-- Ribbon Shadow -->
+      <path d="M38,154 L162,154 L154,178 L46,178 Z" fill="#0A0F0D"/>
+      <!-- Ribbon Back Folds -->
+      <polygon points="34,158 46,152 46,174 34,180" fill="#78350F" stroke="#382909" stroke-width="1"/>
+      <polygon points="166,158 154,152 154,174 166,180" fill="#78350F" stroke="#382909" stroke-width="1"/>
+      <!-- Main Ribbon Banner Plate -->
+      <path d="M42,152 L158,152 L152,176 L48,176 Z"
+            fill="url(#es_gold_light)" stroke="#382909" stroke-width="2"/>
+      <!-- Inner Inset Border -->
+      <path d="M47,155 L153,155 L148,173 L52,173 Z"
+            fill="none" stroke="#78350F" stroke-width="0.8"/>
+      <!-- Studs on Banner -->
+      <circle cx="48" cy="164" r="1.8" fill="#FFF" stroke="#78350F" stroke-width="0.5"/>
+      <circle cx="152" cy="164" r="1.8" fill="#FFF" stroke="#78350F" stroke-width="0.5"/>
+      <!-- Engraved Banner Text -->
+      <text x="100" y="167" font-family="'Cinzel', 'Trajan Pro', Georgia, serif" font-size="8.8" font-weight="900"
+            fill="#2D1503" text-anchor="middle" letter-spacing="2.2">ETERNAL SCHOLAR</text>
+    </g>
   </g>
 </svg>

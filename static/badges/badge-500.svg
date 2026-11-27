@@ -1,92 +1,228 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
 
-    <linearGradient id="lg_radiant_gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFDF0"/>
-      <stop offset="20%" stop-color="#FDE047"/>
-      <stop offset="45%" stop-color="#EAB308"/>
-      <stop offset="70%" stop-color="#D97706"/>
-      <stop offset="100%" stop-color="#78350F"/>
+    <!-- Bronze & Amber Metallic Palette -->
+    <linearGradient id="sm_bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="25%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#B45309"/>
+      <stop offset="75%" stop-color="#78350F"/>
+      <stop offset="100%" stop-color="#451A03"/>
     </linearGradient>
-    <linearGradient id="lg_pure_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="sm_amber_flame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="20%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="80%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+
+    <!-- Polished Silver & Solar Gold Palette -->
+    <linearGradient id="sm_silver" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
       <stop offset="25%" stop-color="#F1F5F9"/>
       <stop offset="50%" stop-color="#CBD5E1"/>
       <stop offset="75%" stop-color="#94A3B8"/>
       <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="lg_obsidian_void" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="50%" stop-color="#020617"/>
-      <stop offset="100%" stop-color="#000000"/>
+    <linearGradient id="sm_silver_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1E293B"/>
     </linearGradient>
-    <linearGradient id="lg_emerald_divine" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="sm_solar_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="25%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+
+    <!-- Antique 24K Gold & Champagne Palette -->
+    <linearGradient id="sm_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="20%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#EAB308"/>
+      <stop offset="70%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="sm_champagne" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#FEF3C7"/>
+      <stop offset="65%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+
+    <!-- Deep Obsidian & Platinum Palette -->
+    <linearGradient id="sm_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="sm_platinum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#F8FAFC"/>
+      <stop offset="60%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="sm_electric" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="30%" stop-color="#38BDF8"/>
+      <stop offset="70%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+
+    <!-- Black Titanium & Cosmic Imperial Palette -->
+    <linearGradient id="sm_titanium" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="40%" stop-color="#1E293B"/>
+      <stop offset="80%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="sm_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#D1FAE5"/>
-      <stop offset="25%" stop-color="#6EE7B7"/>
-      <stop offset="55%" stop-color="#10B981"/>
-      <stop offset="85%" stop-color="#047857"/>
+      <stop offset="30%" stop-color="#34D399"/>
+      <stop offset="70%" stop-color="#059669"/>
       <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-    <radialGradient id="lg_celestial_halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
-      <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.3"/>
-      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    <linearGradient id="sm_royal_purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#581C87"/>
+      <stop offset="50%" stop-color="#3B0764"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+
+    <!-- Radial Halos & Shimmers -->
+    <radialGradient id="sm_amber_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#B45309" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="lg_shadow_deep" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.85"/>
+    <radialGradient id="sm_solar_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sm_gold_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.55"/>
+      <stop offset="40%" stop-color="#10B981" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sm_cyan_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sm_cosmic_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.55"/>
+      <stop offset="35%" stop-color="#EC4899" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#8B5CF6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Drop Shadows & Glow Filters -->
+    <filter id="sm_shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.85"/>
     </filter>
-    <filter id="lg_glow_divine" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+    <filter id="sm_glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="sm_specular" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="blur"/>
+      <feSpecularLighting in="blur" surfaceScale="2" specularConstant="1.2" specularExponent="20" lighting-color="#FFF" result="spec">
+        <fePointLight x="60" y="40" z="80"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specOut"/>
       <feMerge>
-        <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="specOut"/>
       </feMerge>
     </filter>
 
   </defs>
-  <g filter="url(#lg_shadow_deep)">
-    <!-- Multi-Layered Imperial Outer Crown Sunburst Frame (Platinum & Radiant Gold) -->
-    <!-- 16-Spike Celestial Sunburst Points -->
-    <polygon points="100,0 108,18 138,4 136,24 170,16 160,38 194,40 176,62 200,74 180,92 200,108 176,120 194,142 166,146 174,174 146,168 140,196 118,182 100,200 82,182 60,196 54,168 26,174 34,146 6,142 24,120 0,108 20,92 0,74 24,62 6,40 40,38 30,16 64,24 62,4 92,18"
-             fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="2.5"/>
+  <g filter="url(#sm_shadow)">
+    <!-- Supreme Black Titanium & 24K Gold 16-Spike Celestial Sunburst Frame -->
+    <polygon points="100,2 107,18 126,6 128,24 148,15 145,34 167,30 159,49 181,51 168,68 189,76 172,91 190,103 171,114 186,130 165,137 176,155 153,157 159,177 138,172 138,193 119,183 113,200 97,192 87,200 81,183 62,193 62,172 41,177 47,157 24,155 35,137 14,130 29,114 10,103 28,91 11,76 32,68 19,51 41,49 33,30 55,34 52,15 72,24 74,6 93,18"
+             fill="url(#sm_titanium)" stroke="url(#sm_gold)" stroke-width="2.8"/>
 
-    <!-- Layer 2: Platinum Reeded Edge Ring -->
-    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#lg_pure_platinum)" stroke-width="3"/>
-    <circle cx="100" cy="100" r="77" fill="url(#lg_obsidian_void)" stroke="url(#lg_emerald_divine)" stroke-width="2"/>
-    <circle cx="100" cy="100" r="77" fill="url(#lg_celestial_halo)"/>
+    <!-- Concentric 24K Gold & Platinum Diamond Bezel Rings -->
+    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#sm_gold)" stroke-width="3"/>
+    <circle cx="100" cy="100" r="76" fill="url(#sm_royal_purple)" stroke="url(#sm_platinum)" stroke-width="2"/>
+    <circle cx="100" cy="100" r="76" fill="url(#sm_cosmic_glow)"/>
 
-    <!-- 8 Radiant Brilliant-Cut Emerald Gemstones Embedded in Frame -->
-    <polygon points="100,6 105,13 100,20 95,13" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="166,34 173,38 168,45 161,41" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="194,100 187,105 180,100 187,95" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="166,166 161,173 155,168 160,161" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="100,194 95,187 100,180 105,187" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="34,166 40,161 45,168 39,173" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="6,100 13,95 20,100 13,105" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-    <polygon points="34,34 39,27 45,32 40,39" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="0.8" filter="url(#lg_glow_divine)"/>
-
-    <!-- Central Artwork -->
-    
-    <!-- Radiant Diamond Jewels & Titanium Halo -->
-    <g filter="url(#lg_glow_divine)">
-      <circle cx="100" cy="80" r="42" fill="none" stroke="url(#lg_radiant_gold)" stroke-width="2.5" stroke-dasharray="8,6"/>
-      <!-- Imperial Crown Peaks -->
-      <path d="M68,76 L60,48 L78,64 L100,34 L122,64 L140,48 L132,76 Z"
-            fill="url(#lg_pure_platinum)" stroke="url(#lg_radiant_gold)" stroke-width="2"/>
-      <circle cx="100" cy="34" r="5" fill="url(#lg_emerald_divine)" stroke="#FFF" stroke-width="1.2"/>
+    <!-- 8 Cardinal Brilliant Diamond Jewels -->
+    <g fill="#FFFFFF" filter="url(#sm_glow)">
+      <polygon points="100,7 104,14 100,21 96,14"/>
+      <polygon points="166,35 172,39 167,46 161,42"/>
+      <polygon points="193,100 186,104 180,100 186,96"/>
+      <polygon points="165,165 161,171 155,166 159,160"/>
+      <polygon points="100,193 96,186 100,180 104,186"/>
+      <polygon points="35,165 41,160 46,166 40,171"/>
+      <polygon points="7,100 14,96 20,100 14,104"/>
+      <polygon points="34,35 40,42 35,46 29,39"/>
     </g>
 
-    <!-- Big Bold Streak Number: 500 -->
-    <text x="100" y="122" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="34" font-weight="900"
-          fill="url(#lg_pure_platinum)" stroke="#000" stroke-width="2" text-anchor="middle" filter="url(#lg_glow_divine)">500</text>
-    <text x="100" y="138" font-family="'Cinzel', serif" font-size="9.5" font-weight="900"
-          fill="#FDE047" text-anchor="middle" letter-spacing="3">LEGENDARY</text>
+    <!-- Imperial Sovereign Crown of 500-Day Supreme Mastery -->
+    <g filter="url(#sm_glow)">
+      <!-- Crown Base Circlet -->
+      <path d="M58,84 L142,84 L146,96 L54,96 Z" fill="url(#sm_gold)" stroke="#FFFDF0" stroke-width="1.2"/>
+      <circle cx="70" cy="90" r="2.5" fill="#EF4444" stroke="#FFF" stroke-width="0.5"/>
+      <circle cx="85" cy="90" r="2.5" fill="#10B981" stroke="#FFF" stroke-width="0.5"/>
+      <circle cx="100" cy="90" r="3" fill="#3B82F6" stroke="#FFF" stroke-width="0.5"/>
+      <circle cx="115" cy="90" r="2.5" fill="#10B981" stroke="#FFF" stroke-width="0.5"/>
+      <circle cx="130" cy="90" r="2.5" fill="#EF4444" stroke="#FFF" stroke-width="0.5"/>
 
+      <!-- 5 Imperial Crown Spires -->
+      <!-- Left Outer Spire -->
+      <polygon points="58,84 64,56 72,84" fill="url(#sm_gold)" stroke="#FFFDF0" stroke-width="0.8"/>
+      <circle cx="64" cy="54" r="3" fill="#FFF" filter="url(#sm_glow)"/>
+      <!-- Left Inner Spire -->
+      <polygon points="76,84 84,48 92,84" fill="url(#sm_gold)" stroke="#FFFDF0" stroke-width="0.8"/>
+      <circle cx="84" cy="46" r="3" fill="#FFF" filter="url(#sm_glow)"/>
+      <!-- Supreme Centre Spire with Cross Pattée -->
+      <polygon points="90,84 100,38 110,84" fill="url(#sm_gold)" stroke="#FFFDF0" stroke-width="1"/>
+      <!-- Imperial Cross Summit -->
+      <path d="M100,26 L96,30 L98,34 L94,36 L98,38 L96,42 L100,40 L104,42 L102,38 L106,36 L102,34 L104,30 Z"
+            fill="url(#sm_gold)" stroke="#FFF" stroke-width="0.8" filter="url(#sm_glow)"/>
+      <circle cx="100" cy="35" r="2.5" fill="#FFF" filter="url(#sm_glow)"/>
+      <!-- Right Inner Spire -->
+      <polygon points="108,84 116,48 124,84" fill="url(#sm_gold)" stroke="#FFFDF0" stroke-width="0.8"/>
+      <circle cx="116" cy="46" r="3" fill="#FFF" filter="url(#sm_glow)"/>
+      <!-- Right Outer Spire -->
+      <polygon points="128,84 136,56 142,84" fill="url(#sm_gold)" stroke="#FFFDF0" stroke-width="0.8"/>
+      <circle cx="136" cy="54" r="3" fill="#FFF" filter="url(#sm_glow)"/>
+    </g>
 
-    <!-- Bottom Imperial Banner (Platinum & Radiant Aurum) -->
-    <path d="M42,156 L158,156 L148,178 L52,178 Z" fill="url(#lg_radiant_gold)" stroke="#382909" stroke-width="1.8"/>
-    <text x="100" y="173" font-family="'Cinzel', 'Trajan Pro', serif, sans-serif" font-size="9" font-weight="900"
-          fill="#000" text-anchor="middle" letter-spacing="3">LEGENDARY</text>
+    <!-- Eternal Cosmic Flame Burning in the Heart of the Crown -->
+    <g filter="url(#sm_glow)">
+      <!-- Outer Flame -->
+      <path d="M100,48 C116,68 126,92 126,110 C126,128 116,138 100,140 C84,138 74,128 74,110 C74,92 84,68 100,48 Z"
+            fill="url(#sm_gold)" opacity="0.95"/>
+      <!-- Middle Flame -->
+      <path d="M100,64 C110,80 118,98 118,112 C118,124 110,132 100,134 C90,132 82,124 82,112 C82,98 90,80 100,64 Z"
+            fill="#FEF08A"/>
+      <!-- White-Hot Core -->
+      <path d="M100,78 C106,90 110,104 110,114 C110,122 106,128 100,130 C94,128 90,122 90,114 C90,104 94,90 100,78 Z"
+            fill="#FFFFFF" filter="url(#sm_glow)"/>
+    </g>
+
+    <!-- Supreme Master Crest Banner for "500 DAYS" -->
+    <g filter="url(#sm_glow)">
+      <!-- Drop Shadow -->
+      <path d="M34,138 L166,138 L174,168 L100,176 L26,168 Z" fill="#020617"/>
+      <!-- Titanium & Gold Scroll Frame -->
+      <path d="M36,134 L164,134 L170,162 L100,170 L30,162 Z"
+            fill="url(#sm_gold)" stroke="#FFFDF0" stroke-width="2"/>
+      <!-- Black Titanium Inset Plaque -->
+      <path d="M40,137 L160,137 L164,159 L100,166 L36,159 Z"
+            fill="#090D16" stroke="url(#sm_gold)" stroke-width="1.2"/>
+      <!-- 4 Diamond Corner Studs on Plaque -->
+      <polygon points="46,143 49,146 46,149 43,146" fill="#FFF"/>
+      <polygon points="154,143 157,146 154,149 151,146" fill="#FFF"/>
+      <!-- Inscription -->
+      <text x="100" y="154" font-family="'Cinzel', 'Trajan Pro', 'Georgia', serif" font-size="14" font-weight="900" fill="#FFFDF0" text-anchor="middle" letter-spacing="2">500 DAYS</text>
+    </g>
+
+    <!-- Radiant Imperial Diamond Summit -->
+    <polygon points="100,170 106,178 100,186 94,178" fill="#FFF" filter="url(#sm_glow)"/>
   </g>
 </svg>

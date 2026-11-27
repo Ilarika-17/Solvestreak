@@ -1,119 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg badge-procrastinator">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" class="achievement-svg">
   <defs>
-    <!-- Steampunk Copper & Burnt Orange Gradient -->
-    <linearGradient id="pr_copper" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFD1B3"/>
-      <stop offset="25%" stop-color="#E2833E"/>
-      <stop offset="55%" stop-color="#A84E11"/>
-      <stop offset="80%" stop-color="#E2833E"/>
-      <stop offset="100%" stop-color="#5A2600"/>
+    <linearGradient id="r_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="75%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-
-    <!-- Dark Charcoal Armor -->
-    <linearGradient id="pr_charcoal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2D3139"/>
-      <stop offset="50%" stop-color="#1A1C22"/>
-      <stop offset="100%" stop-color="#0E1014"/>
+    <linearGradient id="r_gold_accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="30%" stop-color="#FDE047"/>
+      <stop offset="65%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
     </linearGradient>
-
-    <!-- Glowing Falling Sand Gradient -->
-    <linearGradient id="pr_sand" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="40%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#D97706"/>
+    <linearGradient id="r_obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-
-    <linearGradient id="pr_antique_gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF9D2"/>
-      <stop offset="40%" stop-color="#D4AF37"/>
-      <stop offset="100%" stop-color="#73520A"/>
+    <linearGradient id="r_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="25%" stop-color="#6EE7B7"/>
+      <stop offset="60%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#064E3B"/>
     </linearGradient>
-
-    <filter id="pr_shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.7"/>
+    <radialGradient id="r_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="r_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.8"/>
     </filter>
-    <filter id="pr_amber_glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="r_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-  </defs>
+</defs>
+  <g filter="url(#r_shadow)">
+    <!-- Dramatic Spiked Escutcheon Shield Silhouette -->
+    <polygon points="100,6 160,25 185,75 168,135 100,194 32,135 15,75 40,25" fill="url(#r_silver)" stroke="#1E293B" stroke-width="2.5"/>
+    <polygon points="100,15 152,32 175,76 160,130 100,182 40,130 25,76 48,32" fill="#180505" stroke="#DC2626" stroke-width="1.8"/>
 
-  <g filter="url(#pr_shadow)">
-    <!-- Heavy Octagonal Tactical Shield Frame -->
-    <polygon points="62,6 138,6 188,56 188,132 138,182 62,182 12,132 12,56"
-             fill="url(#pr_copper)" stroke="#260F00" stroke-width="1.8"/>
+    <!-- Clock Face Frozen at 11:58 (Final Clutch Seconds!) -->
+    <circle cx="100" cy="74" r="34" fill="#020617" stroke="url(#r_silver)" stroke-width="2"/>
+    <circle cx="100" cy="74" r="28" fill="none" stroke="#DC2626" stroke-width="1" stroke-dasharray="2,2"/>
 
-    <!-- Inner Charcoal Armor Plate -->
-    <polygon points="66,12 134,12 182,60 182,128 134,176 66,176 18,128 18,60"
-             fill="url(#pr_charcoal)" stroke="url(#pr_antique_gold)" stroke-width="1.2"/>
+    <!-- Hour Hand pointing almost to 12 -->
+    <line x1="100" y1="74" x2="98" y2="52" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Minute Hand pointing right at 11:58! -->
+    <line x1="100" y1="74" x2="96" y2="48" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" filter="url(#r_glow)"/>
+    <circle cx="100" cy="74" r="3" fill="#FBBF24"/>
 
-    <!-- Circular Dial Recess -->
-    <circle cx="100" cy="88" r="62" fill="#14171E" stroke="url(#pr_copper)" stroke-width="1.6"/>
-    <circle cx="100" cy="88" r="58" fill="#0C0E12"/>
-
-    <!-- Dramatic Steampunk Hourglass -->
-    <!-- Hourglass Upper & Lower Metal Caps -->
-    <path d="M72,44 L128,44 C130,44 132,46 130,50 L124,56 L76,56 L70,50 C68,46 70,44 72,44 Z"
-          fill="url(#pr_antique_gold)" stroke="#382502" stroke-width="1"/>
-    <path d="M76,120 L124,120 L130,126 C132,130 130,132 128,132 L72,132 C70,132 68,130 70,126 Z"
-          fill="url(#pr_antique_gold)" stroke="#382502" stroke-width="1"/>
-
-    <!-- Glass Bulbs -->
-    <!-- Upper Glass Bulb -->
-    <path d="M76,56 C76,74 94,84 98,87 L102,87 C106,84 124,74 124,56 Z"
-          fill="rgba(245, 158, 11, 0.12)" stroke="url(#pr_copper)" stroke-width="1.4"/>
-    <!-- Lower Glass Bulb -->
-    <path d="M98,89 C94,92 76,102 76,120 L124,120 C124,102 106,92 102,89 Z"
-          fill="rgba(245, 158, 11, 0.12)" stroke="url(#pr_copper)" stroke-width="1.4"/>
-
-    <!-- Remaining Sand in Upper Bulb (Almost Empty!) -->
-    <path d="M88,72 C92,72 96,78 98,87 L102,87 C104,78 108,72 112,72 C108,70 92,70 88,72 Z"
-          fill="url(#pr_sand)"/>
-
-    <!-- Falling Stream of Sand -->
-    <line x1="100" y1="87" x2="100" y2="114" stroke="#FDE047" stroke-width="2" filter="url(#pr_amber_glow)"/>
-
-    <!-- Accumulated Sand in Lower Bulb -->
-    <path d="M80,120 C84,110 96,108 100,108 C104,108 116,110 120,120 Z"
-          fill="url(#pr_sand)"/>
-
-    <!-- Ticking Clock Dial Integrated into Waist -->
-    <circle cx="100" cy="88" r="17" fill="#1C1917" stroke="url(#pr_antique_gold)" stroke-width="1.6"/>
-    <!-- 12 Hour Ticks -->
-    <g stroke="#F59E0B" stroke-width="1" opacity="0.7">
-      <line x1="100" y1="73" x2="100" y2="76"/>
-      <line x1="115" y1="88" x2="112" y2="88"/>
-      <line x1="100" y1="103" x2="100" y2="100"/>
-      <line x1="85" y1="88" x2="88" y2="88"/>
+    <!-- Dramatic Hourglass Below with Final Golden Sands Falling -->
+    <g transform="translate(0, 48)">
+      <path d="M85,58 L115,58 L112,64 L88,64 Z" fill="url(#r_gold_accent)" stroke="#451A03" stroke-width="1"/>
+      <path d="M85,112 L115,112 L112,106 L88,106 Z" fill="url(#r_gold_accent)" stroke="#451A03" stroke-width="1"/>
+      <path d="M88,64 C88,80 96,86 98,88 L98,89 C96,91 88,97 88,106 L112,106 C112,97 104,91 102,89 L102,88 C104,86 112,80 112,64 Z"
+            fill="#020617" stroke="url(#r_silver)" stroke-width="1.2"/>
+      <!-- Sand Stream -->
+      <line x1="100" y1="84" x2="100" y2="102" stroke="#FDE047" stroke-width="2" stroke-linecap="round" filter="url(#r_glow)"/>
+      <ellipse cx="100" cy="104" rx="10" ry="2.5" fill="#FDE047" filter="url(#r_glow)"/>
     </g>
 
-    <!-- Clock Hands at 11:50 (Final 10 Minutes Before Deadline!) -->
-    <!-- Hour Hand pointing near 12 -->
-    <line x1="100" y1="88" x2="99" y2="78" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-    <!-- Minute Hand pointing to 10 (11:50) -->
-    <line x1="100" y1="88" x2="89" y2="82" stroke="#EF4444" stroke-width="2" stroke-linecap="round" filter="url(#pr_amber_glow)"/>
-    <circle cx="100" cy="88" r="2.2" fill="#F59E0B"/>
+    <!-- Golden Success Flash Spanning from the Last Second -->
+    <polygon points="100,105 106,120 120,120 110,130 114,145 100,136 86,145 90,130 80,120 94,120" fill="url(#r_gold_accent)" filter="url(#r_glow)"/>
 
-    <!-- Warning Details / Flashing Pulse Hashes -->
-    <path d="M48,84 L40,88 L48,92" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M152,84 L160,88 L152,92" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- Golden Success Starburst Flash at Base -->
-    <polygon points="100,126 102.5,131 108,133.5 102.5,136 100,141 97.5,136 92,133.5 97.5,131"
-             fill="#FDE047" filter="url(#pr_amber_glow)"/>
-
-    <!-- Cut-Corner Copper Plaque -->
-    <polygon points="46,146 154,146 164,158 158,176 150,182 50,182 42,176 36,158"
-             fill="url(#pr_copper)" stroke="url(#pr_antique_gold)" stroke-width="1.6" filter="url(#pr_shadow)"/>
-
-    <text x="100" y="163" font-family="'Manrope', sans-serif" font-size="10.5" font-weight="900"
-          fill="#FFFDF0" text-anchor="middle" letter-spacing="1"
-          stroke="#260F00" stroke-width="0.8" style="paint-order: stroke fill;">THE PROCRASTINATOR</text>
-
-    <text x="100" y="174" font-family="'JetBrains Mono', sans-serif" font-size="6.5" font-weight="800"
-          fill="#FDE047" text-anchor="middle" letter-spacing="1.8">JUST IN TIME!</text>
+    <!-- Nameplate Banner -->
+    <path d="M42,160 L158,160 L150,176 L50,176 Z" fill="url(#r_silver)" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="100" y="172" font-family="'Cinzel', Georgia, serif" font-size="8" font-weight="900" fill="#0F172A" text-anchor="middle" letter-spacing="1.5">JUST IN TIME!</text>
   </g>
 </svg>
