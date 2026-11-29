@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solvestreak Policies</title>
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --border: #e4e0d8;
+  --text: #211f1c;
+  --muted: #6b6558;
+  --accent: #2f6f4f;
+  --accent-soft: #e6efe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15140f;
+    --surface: #1d1b16;
+    --border: #322f27;
+    --text: #ede9e1;
+    --muted: #a39d8d;
+    --accent: #6fcf9b;
+    --accent-soft: #223129;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0 16px;
+}
+h1 { font-size: 1.9rem; margin: 0 0 0.25rem; }
+h2 { font-size: 1.3rem; margin: 2.2rem 0 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+h2:first-of-type { border-top: none; padding-top: 0; }
+.muted { color: var(--muted); }
+.wrap { max-width: 680px; margin: 0 auto; padding: 2.5rem 0 4rem; }
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; gap: 0.5rem;
+  background: var(--bg);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+.nav a {
+  font-size: 0.85rem; color: var(--muted); text-decoration: none;
+  padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--border);
+}
+.nav a:hover { color: var(--accent); border-color: var(--accent); }
+.tag {
+  display: inline-block; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft); padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.5rem;
+}
+section { scroll-margin-top: 4rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.3rem; margin: 1rem 0; }
+.card h3 { font-size: 1rem; margin: 0 0 0.4rem; }
+.card p { margin: 0; font-size: 0.95rem; }
+code { font-family: ui-monospace, monospace; background: var(--accent-soft); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+.footer-note { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms of Service</a>
+  </nav>
+
+  <section id="privacy">
+    <span class="tag">Privacy Policy</span>
+    <h1>Solvestreak Privacy Policy</h1>
+    <p class="muted">Last updated November 2026. Solvestreak is a personal/academic coding-practice project, not a commercial product.</p>
+
+    <h2>What Solvestreak collects</h2>
+    <div class="card">
+      <h3>Google account info</h3>
+      <p>When you sign in with Google, Solvestreak receives your name and email address to identify your account. It does not receive your Google password.</p>
+    </div>
+    <div class="card">
+      <h3>LeetCode / GeeksforGeeks username</h3>
+      <p>If you choose to add one in Settings, Solvestreak uses it to read your public solved-problem statistics from LeetCode's and GeeksforGeeks' own public profile APIs, to figure out your weaker topics.</p>
+    </div>
+    <div class="card">
+      <h3>Google Calendar (optional, read access)</h3>
+      <p>If you use the deadline-aware study plan feature, Solvestreak reads your calendar's event titles and dates to detect upcoming deadlines (exams, assignments, vivas) and to see which days you're free. It does not create, edit, or delete anything in your calendar.</p>
+    </div>
+    <div class="card">
+      <h3>Study activity</h3>
+      <p>Generated notes, practice papers, solutions, achievement progress, and streak history are stored so you can revisit them later.</p>
+    </div>
+
+    <h2>How this data is used</h2>
+    <p>Solely to run the app's features for you: personalizing AI-generated notes and practice problems, computing your weak topics and achievements, and building your study plan. Calendar event titles are only scanned locally for deadline keywords (never sent to an AI provider) &mdash; only the resulting free/busy dates and assigned topic names are used to generate your daily tasks.</p>
+
+    <h2>Third-party AI providers</h2>
+    <p>Study content is generated using one of several third-party AI providers (Groq, Google Gemini, NVIDIA NIM, OpenRouter, Cloudflare Workers AI, or SambaNova, tried in order for reliability). These providers receive only the topic names and problem text needed to generate content &mdash; never your email, your calendar data, or your LeetCode/GFG username.</p>
+
+    <h2>What Solvestreak does not do</h2>
+    <p>It does not sell your data, share it with advertisers, or use it for anything beyond running the features described above.</p>
+
+    <h2>Data retention and deletion</h2>
+    <p>Your data is kept until you ask for it to be deleted. To request deletion of your account and all associated data, contact the developer at the email below.</p>
+
+    <h2>Contact</h2>
+    <p><code>CONTACT_EMAIL_PLACEHOLDER</code></p>
+  </section>
+
+  <section id="terms">
+    <span class="tag">Terms of Service</span>
+    <h1>Solvestreak Terms of Service</h1>
+    <p class="muted">Last updated November 2026.</p>
+
+    <h2>What this is</h2>
+    <p>Solvestreak is a personal/academic project: an AI-assisted coding-interview practice tool. It is provided as-is, for personal study use, with no uptime or accuracy guarantee.</p>
+
+    <h2>AI-generated content</h2>
+    <p>Notes, practice problems, and solutions are generated by third-party AI models and may occasionally contain mistakes. Use your own judgment when studying from them, the same way you would with any study material.</p>
+
+    <h2>Acceptable use</h2>
+    <p>Use Solvestreak only for your own personal study. Don't attempt to disrupt the service, access other users' data, or use it for anything unlawful.</p>
+
+    <h2>Availability</h2>
+    <p>As a small-scale project, Solvestreak may be unavailable, updated, or discontinued at any time without notice.</p>
+
+    <h2>Contact</h2>
+    <p><code>CONTACT_EMAIL_PLACEHOLDER</code></p>
+  </section>
+
+  <p class="footer-note muted">Solvestreak is an independent student/personal project and is not affiliated with LeetCode, GeeksforGeeks, or Google beyond standard API usage.</p>
+</div>
+</body>
+</html>
