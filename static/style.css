@@ -7988,16 +7988,43 @@ input[type="checkbox"]:checked::before {
 }
 
 @media (max-width: 768px) {
+    /* The dock now sits inline, directly under the page subtitle, instead
+       of floating as its own bar above the browser's own toolbar.
+       .topbar-title-row is "unwrapped" via display:contents so its
+       children (title, streak pill, dock) become direct flex items of
+       .topbar-copy, ordered alongside the subtitle paragraph -- this keeps
+       the dock in that same spot on every page, since it all comes from
+       this one shared base.html. None of this runs above 768px, so the
+       laptop/desktop layout is completely untouched. */
+    .topbar-copy {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .topbar-title-row {
+        display: contents;
+    }
+
+    .topbar h1 {
+        order: 1;
+    }
+
+    .streak-pill {
+        order: 2;
+    }
+
+    .breadcrumb {
+        order: 3;
+    }
+
     .dock {
-        position: fixed;
-        left: 50%;
-        top: auto;
-        z-index: 50;
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+        order: 4;
+        position: static;
         flex-direction: row;
-        transform: translateX(-50%);
+        margin: 0.85rem 0 0;
+        width: fit-content;
+        max-width: 100%;
         animation: dock-enter-mobile 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
-        max-width: calc(100vw - 32px);
     }
 
     .dock-items {
@@ -8019,15 +8046,14 @@ input[type="checkbox"]:checked::before {
         flex-shrink: 0;
     }
 
-    .account-menu {
-        left: auto;
-        right: 0;
-        bottom: calc(100% + 14px);
-        transform: none;
-    }
+    /* .account-menu now just uses its default (desktop) opening-downward
+       behavior -- the dock sits near the top of the page now instead of
+       pinned to the bottom edge, so there's always room below it and no
+       flip is needed anymore. This also fixes the earlier "dropdown opens
+       downward and I can't reach it" issue. */
 
     .content {
-        padding: 1rem 1rem calc(env(safe-area-inset-bottom, 0px) + 14px + 66px + 1.25rem);
+        padding: 1rem 1rem calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
     }
 
     .topbar {

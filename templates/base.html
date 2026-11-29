@@ -48,9 +48,11 @@
                              destination that used to live in the sidebar is
                              still here, restyled as liquid-glass capsules
                              (see dockMagnet in app.js for the magnetic
-                             magnification). On mobile it detaches back into
-                             a floating bottom bar -- see .dock's media query
-                             in style.css. -->
+                             magnification). On mobile it moves inline,
+                             directly under the page subtitle, via
+                             display:contents + order on .topbar-copy's
+                             children -- see .dock's media query in
+                             style.css. -->
                         <nav class="dock" id="dock" aria-label="Primary">
                             <div class="dock-item-wrap">
                                 <a class="dock-item dock-brand liquid-glass" href="/" aria-label="Solvestreak home">
